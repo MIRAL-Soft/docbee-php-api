@@ -13,9 +13,14 @@
         <testsuite name="Integration">
             <directory>tests/Integration</directory>
         </testsuite>
+        <testsuite name="IntegrationWrite">
+            <directory>tests/IntegrationWrite</directory>
+        </testsuite>
     </testsuites>
 
     <!-- Integration tests: run "composer test:integration" or "phpunit -testsuite Integration -testdox" -->
+    <!-- Write tests against the live tenant: "composer test:integration-write"; they skip unless
+         DOCBEE_ALLOW_WRITES=1, DOCBEE_WRITE_TEST_CUSTOMER_ID and DOCBEE_WRITE_TEST_TICKET_ID are set. -->
 
     <source>
         <include>
