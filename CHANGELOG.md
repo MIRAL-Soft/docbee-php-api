@@ -71,6 +71,13 @@ new parameter is optional and named. Behaviour changes a consumer can notice:
 - Read-only integration tests for `findByPhone()` (`DOCBEE_TEST_PHONE`,
   `DOCBEE_TEST_PHONE_OTHER_FORMAT`) and the open-ticket methods.
 
+### Fixed
+- **`ruleEngineConditions()`, `ruleEngineReactions()` and `ruleEngineSettings()` listed
+  nothing.** The server answers with the list keys `condition`, `reaction` and `setting`;
+  the resources expected `ruleEngineCondition`, `ruleEngineReaction` and `ruleEngineSetting`,
+  so `list()`, `listAll()` and `cursor()` always returned an empty result (live: an action
+  with 4 conditions listed 0). `create()`, `find()`, `update()` and `delete()` were not affected.
+
 ### Changed
 - The `find()` note in `AbstractResource` claimed `ticketStatus` is never returned by
   `GET /ticket/{id}`; it is, when requested explicitly (`fields=id,ticketStatus`).

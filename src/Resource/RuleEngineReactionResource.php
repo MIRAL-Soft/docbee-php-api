@@ -16,7 +16,8 @@ use miralsoft\docbee\api\Query\QueryBuilder;
 final class RuleEngineReactionResource extends AbstractResource
 {
     protected string $dtoClass = RuleEngineReactionDTO::class;
-    protected string $listKey  = 'ruleEngineReaction';
+    // The server answers {"reaction": [...]}, not "ruleEngineReaction" (live-verified 2026-11-05).
+    protected string $listKey  = 'reaction';
 
     public function __construct(HttpClientInterface $http, int $actionId)
     {

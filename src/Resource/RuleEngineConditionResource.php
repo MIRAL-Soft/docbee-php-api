@@ -16,7 +16,8 @@ use miralsoft\docbee\api\Query\QueryBuilder;
 final class RuleEngineConditionResource extends AbstractResource
 {
     protected string $dtoClass = RuleEngineConditionDTO::class;
-    protected string $listKey  = 'ruleEngineCondition';
+    // The server answers {"condition": [...]}, not "ruleEngineCondition" (live-verified 2026-11-05).
+    protected string $listKey  = 'condition';
 
     public function __construct(HttpClientInterface $http, int $actionId)
     {

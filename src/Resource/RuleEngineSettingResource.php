@@ -16,7 +16,8 @@ use miralsoft\docbee\api\Query\QueryBuilder;
 final class RuleEngineSettingResource extends AbstractResource
 {
     protected string $dtoClass = RuleEngineSettingDTO::class;
-    protected string $listKey  = 'ruleEngineSetting';
+    // The server answers {"setting": [...]}, not "ruleEngineSetting" (live-verified 2026-11-05).
+    protected string $listKey  = 'setting';
 
     public function __construct(HttpClientInterface $http, int $actionId)
     {
