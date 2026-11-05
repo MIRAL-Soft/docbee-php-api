@@ -47,7 +47,9 @@ final class ExporterLookupIntegrationTest extends IntegrationTestCase
     private function assertNumberIsFoundInEveryNotation(string $phone): void
     {
         $international = PhoneNumberNormalizer::normalize($phone);
-        $this->assertStringStartsWith('49', $international, 'The test numbers are expected to be German numbers.');
+        // Plain boolean assertions on purpose: assertStringStartsWith/assertContains would
+        // print the phone numbers into the test output when they fail (S-10).
+        $this->assertTrue(str_starts_with($international, '49'), 'The test numbers are expected to be German numbers.');
         $national = '0' . substr($international, 2);
 
         $notations = [
@@ -70,7 +72,7 @@ final class ExporterLookupIntegrationTest extends IntegrationTestCase
                     fn(?string $v) => $v === null ? '' : PhoneNumberNormalizer::normalize($v),
                     [$contact->getMobile(), $contact->getTelephone(), $contact->getTelefax()],
                 );
-                $this->assertContains($international, $stored, 'Every result must match exactly.');
+                $this->assertTrue(in_array($international, $stored, true), 'Every result must match exactly.');
             }
 
             $reference ??= $ids;
