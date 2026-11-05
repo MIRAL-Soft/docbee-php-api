@@ -31,6 +31,71 @@ use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
  */
 final class TicketResourceIntegrationTest extends IntegrationTestCase
 {
+    // ── Server-side filters (regression: the -eq / -neq forms are ignored by /ticket) ──
+
+    public function testFindByCustomerReturnsOnlyThatCustomersTickets(): void
+    {
+        $sample = $this->callApi(fn() => $this->client->tickets()->list(
+            \miralsoft\docbee\api\Query\QueryBuilder::new()->param('notClosed', 'true')->fields(['id', 'customer'])->limit(50)
+        ));
+        $customerId = null;
+        foreach ($sample as $ticket) {
+            if ($ticket->getCustomer() !== null) {
+                $customerId = $ticket->getCustomer();
+                break;
+            }
+        }
+        if ($customerId === null) {
+            $this->markTestSkipped('No ticket with a customer found.');
+        }
+
+        $tickets = $this->callApi(fn() => $this->client->tickets()->findByCustomer($customerId));
+        $this->assertNotEmpty($tickets);
+
+        // The default list response carries only id/ticketNumber/link, so load the customer.
+        $ids = array_slice(array_map(fn($t) => (int) $t->getId(), $tickets), 0, 50);
+        foreach ($this->loadByIds($ids, 'customer') as $ticket) {
+            $this->assertSame($customerId, $ticket->getCustomer(), "Ticket {$ticket->getId()} belongs to another customer.");
+        }
+    }
+
+    public function testIterateNonClosedSkipsTheGivenStatus(): void
+    {
+        $closed = $this->callApi(fn() => $this->client->ticketStatuses()->findClosed());
+        if ($closed === []) {
+            $this->markTestSkipped('The tenant has no CLOSED status.');
+        }
+        $closedId = (int) $closed[0]->getId();
+
+        $ids = [];
+        foreach ($this->callApi(fn() => $this->client->tickets()->iterateNonClosed($closedId)) as $ticket) {
+            $ids[] = (int) $ticket->getId();
+            if (count($ids) >= 50) {
+                break;
+            }
+        }
+        $this->assertNotEmpty($ids);
+
+        foreach ($this->loadByIds($ids, 'ticketStatus') as $ticket) {
+            $this->assertNotSame($closedId, $ticket->getTicketStatus(), "Ticket {$ticket->getId()} has the excluded status.");
+        }
+    }
+
+    /**
+     * Loads up to 50 tickets by ID with one extra field.
+     *
+     * @param list<int> $ids
+     * @return list<TicketDTO>
+     */
+    private function loadByIds(array $ids, string $field): array
+    {
+        $tickets = $this->callApi(fn() => $this->client->tickets()->list(
+            \miralsoft\docbee\api\Query\QueryBuilder::new()->param('ids', implode(',', $ids))->fields(['id', $field])->limit(50)
+        ));
+        $this->assertCount(count($ids), $tickets);
+        return $tickets;
+    }
+
     // ── Ticket ────────────────────────────────────────────────────────────────
 
     public function testTicketListReturnsArray(): void

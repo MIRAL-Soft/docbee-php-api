@@ -585,6 +585,12 @@ if ($client->tickets()->isOpen($ticketId)) {
 }
 ```
 
+> **Relation filters on `/ticket` use the plain parameter form.** `customer=`, `ticketStatus=`
+> and `notTicketStatuses=` filter server-side; the operator forms `customer-eq=`,
+> `ticketStatus-eq=` and `ticketStatus-neq=` are **silently ignored** and return unfiltered
+> tickets (live-verified on 2026-11-05). `findByCustomer()`, `findByTicketStatus()` and
+> `iterateNonClosed()` used the ignored forms until this was fixed. `owner-eq=` does filter.
+
 > **Open tickets: `notClosed=true`.** `findOpenByCustomer()` and `findOpenByCustomerContact()`
 > use the server-side list parameter `notClosed=true` with the plain `customer=` /
 > `customerContact=` parameters, and load only `TicketResource::OPEN_TICKET_FIELDS`

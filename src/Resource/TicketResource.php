@@ -52,6 +52,11 @@ final class TicketResource extends AbstractResource
     /**
      * Returns all tickets for a given customer.
      *
+     * Uses the plain `customer=<id>` and `ticketStatus=<id>` parameters. The operator
+     * forms `customer-eq=` and `ticketStatus-eq=` are silently ignored by `/ticket`
+     * (live-verified on 2026-11-05), which made this method return tickets of every
+     * customer until the fix.
+     *
      * @param int      $customerId     The customer's numeric ID.
      * @param int|null $ticketStatusId Optional ticket status ID to filter by.
      * @return list<TicketDTO>
@@ -59,9 +64,9 @@ final class TicketResource extends AbstractResource
      */
     public function findByCustomer(int $customerId, ?int $ticketStatusId = null): array
     {
-        $query = QueryBuilder::new()->filterEq('customer', $customerId);
+        $query = QueryBuilder::new()->param('customer', $customerId);
         if ($ticketStatusId !== null) {
-            $query->filterEq('ticketStatus', $ticketStatusId);
+            $query->param('ticketStatus', $ticketStatusId);
         }
         return $this->listAll($query);
     }
@@ -161,12 +166,15 @@ final class TicketResource extends AbstractResource
     /**
      * Returns all tickets with the given ticketStatus ID.
      *
+     * Uses the plain `ticketStatus=<id>` parameter; `ticketStatus-eq=` is silently
+     * ignored by `/ticket` (live-verified on 2026-11-05).
+     *
      * @return list<TicketDTO>
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
      */
     public function findByTicketStatus(int $ticketStatusId): array
     {
-        return $this->listAll(QueryBuilder::new()->filterEq('ticketStatus', $ticketStatusId));
+        return $this->listAll(QueryBuilder::new()->param('ticketStatus', $ticketStatusId));
     }
 
     /**
@@ -367,6 +375,10 @@ final class TicketResource extends AbstractResource
     /**
      * Returns a generator that yields all tickets that do not have the given status ID.
      *
+     * To get every ticket that is not closed regardless of how many closed statuses
+     * exist, prefer {@see findOpenByCustomer()} / {@see findOpenByCustomerContact()} or
+     * the `notClosed=true` parameter.
+     *
      * Memory-efficient — auto-paginates and yields one ticket at a time without
      * loading the entire dataset into memory.  Useful for iterating open/active
      * tickets in delta-sync scenarios.
@@ -382,7 +394,9 @@ final class TicketResource extends AbstractResource
      */
     public function iterateNonClosed(int $closedStatusId): Generator
     {
-        return $this->cursor(QueryBuilder::new()->filterNeq('ticketStatus', $closedStatusId));
+        // `ticketStatus-neq=` is silently ignored by /ticket (live-verified on 2026-11-05:
+        // 48 of 50 results were closed); `notTicketStatuses=` filters server-side.
+        return $this->cursor(QueryBuilder::new()->param('notTicketStatuses', $closedStatusId));
     }
 
     /**

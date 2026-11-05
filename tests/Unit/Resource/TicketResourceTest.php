@@ -100,7 +100,11 @@ final class TicketResourceTest extends TestCase
     {
         $this->http
             ->method('get')
-            ->with($this->stringContains('customer-eq=42'))
+            // Plain parameter: customer-eq= is ignored by /ticket (live-verified 2026-11-05).
+            ->with($this->logicalAnd(
+                $this->stringContains('customer=42'),
+                $this->logicalNot($this->stringContains('customer-eq=')),
+            ))
             ->willReturn([
                 'totalCount' => 1,
                 'ticket'     => [['id' => 10, 'customer' => 42]],
@@ -115,8 +119,9 @@ final class TicketResourceTest extends TestCase
         $this->http
             ->method('get')
             ->with($this->logicalAnd(
-                $this->stringContains('customer-eq=42'),
-                $this->stringContains('ticketStatus-eq=3'),
+                $this->stringContains('customer=42'),
+                $this->stringContains('ticketStatus=3'),
+                $this->logicalNot($this->stringContains('-eq=')),
             ))
             ->willReturn([
                 'totalCount' => 1,
@@ -131,7 +136,10 @@ final class TicketResourceTest extends TestCase
     {
         $this->http
             ->method('get')
-            ->with($this->stringContains('ticketStatus-eq=2'))
+            ->with($this->logicalAnd(
+                $this->stringContains('ticketStatus=2'),
+                $this->logicalNot($this->stringContains('ticketStatus-eq=')),
+            ))
             ->willReturn([
                 'totalCount' => 0,
                 'ticket'     => [],
@@ -213,11 +221,11 @@ final class TicketResourceTest extends TestCase
         $this->assertSame(3, $results[0]->getCustomerLocation());
     }
 
-    public function testIterateNonClosedFiltersWithNeqOperator(): void
+    public function testIterateNonClosedFiltersWithNotTicketStatuses(): void
     {
         $this->http
             ->method('get')
-            ->with($this->stringContains('ticketStatus-neq=5'))
+            ->with($this->stringContains('notTicketStatuses=5'))
             ->willReturn([
                 'totalCount' => 1,
                 'ticket'     => [['id' => 10, 'description' => 'Open ticket']],
@@ -229,9 +237,10 @@ final class TicketResourceTest extends TestCase
         $this->assertInstanceOf(TicketDTO::class, $results[0]);
     }
 
-    public function testIterateNonClosedDoesNotUseEqOperator(): void
+    public function testIterateNonClosedDoesNotUseIgnoredOperatorForms(): void
     {
-        // Regression guard: must use -neq, not -eq
+        // Regression guard: ticketStatus-neq= and ticketStatus-eq= are both ignored by /ticket
+        // (live-verified 2026-11-05: with -neq, 48 of 50 results were closed).
         $captured = [];
         $this->http
             ->method('get')
@@ -244,7 +253,8 @@ final class TicketResourceTest extends TestCase
 
         $this->assertNotEmpty($captured);
         foreach ($captured as $url) {
-            $this->assertStringContainsString('ticketStatus-neq=', $url);
+            $this->assertStringContainsString('notTicketStatuses=5', $url);
+            $this->assertStringNotContainsString('ticketStatus-neq=', $url);
             $this->assertStringNotContainsString('ticketStatus-eq=', $url);
         }
     }

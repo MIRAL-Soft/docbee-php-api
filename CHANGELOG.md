@@ -26,6 +26,10 @@ new parameter is optional and named. Behaviour changes a consumer can notice:
 4. **`FileResource::upload(array)` is deprecated** and triggers `E_USER_DEPRECATED`. It sends
    JSON, while `POST /file/upload` only accepts `multipart/form-data`, so it could not upload
    a file. Use `uploadContents()` / `uploadFromPath()`.
+5. **`TicketResource::findByCustomer()`, `findByTicketStatus()` and `iterateNonClosed()` now
+   filter.** They returned unfiltered tickets before (see Fixed). Code that worked around
+   that, for example by filtering the result again client-side, keeps working; code that
+   relied on the unfiltered result gets fewer tickets now.
 
 ### Added
 - **Multipart file upload.** `FileResource::uploadContents(string $contents, string $filename,
@@ -72,6 +76,13 @@ new parameter is optional and named. Behaviour changes a consumer can notice:
   `DOCBEE_TEST_PHONE_OTHER_FORMAT`) and the open-ticket methods.
 
 ### Fixed
+- **`TicketResource::findByCustomer()`, `findByTicketStatus()` and `iterateNonClosed()` did
+  not filter.** They sent `customer-eq=`, `ticketStatus-eq=` and `ticketStatus-neq=`, which
+  `/ticket` silently ignores, so they returned tickets of every customer and status (live:
+  `findByCustomer()` returned other customers' tickets, `iterateNonClosed()` returned tickets
+  with the excluded status, 48 of 50 with `-neq`). They now send the plain `customer=` and
+  `ticketStatus=` parameters and `notTicketStatuses=`. Unit tests asserted the broken form and
+  were corrected; new read-only integration tests check the results against the server.
 - **`ruleEngineConditions()`, `ruleEngineReactions()` and `ruleEngineSettings()` listed
   nothing.** The server answers with the list keys `condition`, `reaction` and `setting`;
   the resources expected `ruleEngineCondition`, `ruleEngineReaction` and `ruleEngineSetting`,
