@@ -67,4 +67,19 @@ interface HttpClientInterface
      * @throws DocbeeApiException
      */
     public function postRaw(string $path, array $data = []): string;
+
+    /**
+     * Performs a POST request with a `multipart/form-data` body and returns the decoded response.
+     *
+     * Used for file uploads. Every part's `contents` must be a string (not a stream or
+     * resource), so the body can be rebuilt unchanged when a rate-limited (429) request
+     * is retried. Like {@see post()}, a 5xx is never retried.
+     *
+     * @param list<array{name: string, contents: string, filename?: string, headers?: array<string, string>}> $multipart
+     *        Parts in Guzzle's `multipart` request-option format.
+     * @return array<string, mixed>
+     * @throws \InvalidArgumentException when a part's contents are not a string.
+     * @throws DocbeeApiException
+     */
+    public function postMultipart(string $path, array $multipart): array;
 }

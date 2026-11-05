@@ -181,6 +181,47 @@ final class HttpClient implements HttpClientInterface
         return (string) $response->getBody();
     }
 
+    /**
+     * Performs a POST request with a `multipart/form-data` body and returns the decoded response.
+     *
+     * The Content-Type header is left to Guzzle, which adds the required multipart
+     * boundary; sending the JSON content type here would make the body unreadable for
+     * the server. Guzzle builds a fresh body from `$multipart` on every attempt, which
+     * is why the parts must be strings: a stream would already be consumed when a 429
+     * is retried. A 5xx is not retried (see {@see post()}).
+     *
+     * Declared wider than the interface on purpose, so the runtime guard below stays
+     * meaningful for callers without static analysis.
+     *
+     * @param list<array<string, mixed>> $multipart
+     * @return array<string, mixed>
+     * @throws \InvalidArgumentException when a part's contents are not a string.
+     * @throws DocbeeApiException
+     */
+    public function postMultipart(string $path, array $multipart): array
+    {
+        foreach ($multipart as $part) {
+            if (!isset($part['contents']) || !is_string($part['contents'])) {
+                throw new \InvalidArgumentException(
+                    'HttpClient::postMultipart(): every part needs string contents so a retry can rebuild the body.'
+                );
+            }
+        }
+
+        $url      = $this->buildUrl($path);
+        $start    = hrtime(true);
+        $response = $this->withRetry(
+            fn() => $this->guzzle->post($url, $this->headersMultipart(['multipart' => $multipart])),
+            retryServerErrors: false,
+        );
+        $ms = $this->elapsed($start);
+
+        $this->logger->info("POST (multipart) " . UrlRedactor::redact($url) . " → {$response->getStatusCode()} ({$ms} ms)");
+        $this->throwIfError($response, $url);
+
+        return ResponseParser::parse($response, $url);
+    }
+
     // -------------------------------------------------------------------------
     // Internal helpers
     // -------------------------------------------------------------------------
@@ -242,6 +283,25 @@ final class HttpClient implements HttpClientInterface
             'headers' => [
                 'Authorization' => 'Bearer ' . $this->config->getToken(),
                 'Content-Type'  => 'application/json',
+            ],
+        ], $extra);
+    }
+
+    /**
+     * Returns Guzzle request options for a `multipart/form-data` request.
+     *
+     * Sets no Content-Type: Guzzle derives it from the `multipart` option, including the
+     * boundary. An explicit header would replace that and break the body.
+     *
+     * @param array<string, mixed> $extra
+     * @return array<string, mixed>
+     */
+    private function headersMultipart(array $extra = []): array
+    {
+        return array_merge([
+            'headers' => [
+                'Authorization' => 'Bearer ' . $this->config->getToken(),
+                'Accept'        => 'application/json',
             ],
         ], $extra);
     }

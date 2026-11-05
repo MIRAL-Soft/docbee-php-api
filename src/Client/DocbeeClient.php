@@ -38,6 +38,7 @@ use miralsoft\docbee\api\Resource\DueDateColorResource;
 use miralsoft\docbee\api\Resource\EnvVariableResource;
 use miralsoft\docbee\api\Resource\ErrorLogResource;
 use miralsoft\docbee\api\Resource\ExportProfileResource;
+use miralsoft\docbee\api\Resource\FileResource;
 use miralsoft\docbee\api\Resource\InvoiceResource;
 use miralsoft\docbee\api\Resource\MaterialItemResource;
 use miralsoft\docbee\api\Resource\MessageTemplateResource;
@@ -154,6 +155,7 @@ final class DocbeeClient
     private ?EnvVariableResource         $envVariables         = null;
     private ?ErrorLogResource            $errorLogs            = null;
     private ?ExportProfileResource       $exportProfiles       = null;
+    private ?FileResource                $files                = null;
     private ?InvoiceResource             $invoices             = null;
     private ?MaterialItemResource        $materialItems        = null;
     private ?MessageTemplateResource     $messageTemplates     = null;
@@ -407,6 +409,12 @@ final class DocbeeClient
     public function exportProfiles(): ExportProfileResource
     {
         return $this->exportProfiles ??= new ExportProfileResource($this->http);
+    }
+
+    /** Returns the file resource handler (upload, download). */
+    public function files(): FileResource
+    {
+        return $this->files ??= new FileResource($this->http);
     }
 
     /** Returns the invoice resource handler. */
