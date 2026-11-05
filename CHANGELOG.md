@@ -8,6 +8,73 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### WhatsApp exporter support (2026-11) - consumer notes
+
+Additions for the WhatsApp DocBee exporter. Existing method signatures are unchanged; every
+new parameter is optional and named. Behaviour changes a consumer can notice:
+
+1. **`DocbeeApiException::getRequestUrl()` is redacted.** Every query value outside
+   `fields`, `limit`, `offset`, `sortings`, `tableSortings` and `withSpecialItems` reads
+   `<redacted>`. The request log lines are redacted the same way. Code that parsed filter
+   values out of the URL must stop doing so.
+2. **Transport failures throw `ConnectionException`** (a subclass of `DocbeeApiException`,
+   so existing `catch (DocbeeApiException)` blocks still catch it), and the underlying Guzzle
+   exception is **no longer chained** as `getPrevious()`: its message ends with the full
+   request URL. The cURL error number is appended to the message instead.
+3. **`HttpClientInterface` has a new method, `postMultipart()`.** Classes implementing the
+   interface themselves must add it; PHPUnit mocks are unaffected.
+4. **`FileResource::upload(array)` is deprecated** and triggers `E_USER_DEPRECATED`. It sends
+   JSON, while `POST /file/upload` only accepts `multipart/form-data`, so it could not upload
+   a file. Use `uploadContents()` / `uploadFromPath()`.
+
+### Added
+- **Multipart file upload.** `FileResource::uploadContents(string $contents, string $filename,
+  ?string $mimeType = null)` and `uploadFromPath(string $path, ?string $filename = null,
+  ?string $mimeType = null)`, both returning `FileDTO`, on top of the new
+  `HttpClientInterface::postMultipart()`. No JSON content type is sent (Guzzle sets the
+  multipart boundary), the body is rebuilt for every attempt so a 429 retry sends the same
+  bytes, and a 5xx is not retried. File names are sanitised against header injection (path
+  components, `"`, `\`, control characters including CR/LF; max. 200 characters, extension
+  kept); MIME types are validated. Docblocks note that Docbee deletes unreferenced uploads,
+  and that the API has no endpoint to delete an upload.
+- **`DocbeeClient::files()`** accessor. `FileResource` existed but was not reachable from the
+  client.
+- **Ticket message attachments.** `TicketMessageResource::add()` takes the optional named
+  arguments `attachments` (file IDs, field `attachments`), `hidden` (field `hidden`, sent only
+  when given) and `reopenTicket` (query parameter `?reopenTicket=true`, sent only when true).
+  Attachment IDs must be positive integers.
+- **`CustomerContactResource::findByPhone(string $phone, string $defaultCountryCode = '49')`**:
+  exact match over `mobile`, `telephone` and `telefax`, any notation, several matches
+  possible. One full-text search with the international digits (live-verified to find
+  contacts stored as `0...` and as `+49...`; the number without country code finds nothing),
+  paged, at most 200 candidates, then exact client-side comparison.
+- **`Util\PhoneNumberNormalizer`**: international digits without `+`; handles `(0)`, `00`,
+  `+`, a leading trunk `0` (replaced by the default country code) and all separators.
+- **`TicketResource::findOpenByCustomer()` / `findOpenByCustomerContact()`** via
+  `notClosed=true` and the plain `customer=` / `customerContact=` parameters, loading
+  `TicketResource::OPEN_TICKET_FIELDS`. Live-verified: `notClosed=true` keeps `NORMAL` and
+  `PAUSED` tickets and drops `CLOSED` ones.
+- **`TicketResource::isOpen(int $ticketId): bool`**: `NORMAL` and `PAUSED` are open, `CLOSED`
+  is closed, judged from the status `behaviour` (loaded with explicit fields; without them the
+  status comes back without `behaviour`).
+- **Exceptions** `ConnectionException`, `TooManyCandidatesException` (`findByPhone()` over
+  200 candidates, never a partial result) and `UnknownTicketBehaviourException` (`isOpen()`
+  with no status or an empty/unknown behaviour). All extend `DocbeeApiException`; the README
+  has a table of which ones to retry.
+- **`Util\UrlRedactor`**, used for log lines and exception URLs.
+- **Write test suite** `composer test:integration-write` (`tests/IntegrationWrite`), opt-in
+  through `DOCBEE_ALLOW_WRITES=1`, `DOCBEE_WRITE_TEST_CUSTOMER_ID` and
+  `DOCBEE_WRITE_TEST_TICKET_ID`; checks that the test ticket belongs to the test customer
+  before writing, writes only internal `[API-TEST]` messages and deletes them again.
+- README: result of a one-off live check that a ticket can be created without a customer
+  (no rule fired; created and deleted on 2026-11-05).
+- Read-only integration tests for `findByPhone()` (`DOCBEE_TEST_PHONE`,
+  `DOCBEE_TEST_PHONE_OTHER_FORMAT`) and the open-ticket methods.
+
+### Changed
+- The `find()` note in `AbstractResource` claimed `ticketStatus` is never returned by
+  `GET /ticket/{id}`; it is, when requested explicitly (`fields=id,ticketStatus`).
+
 ### Security & full-code review (2026-06) — consumer notes
 
 A complete security/bug review of the library produced the fixes below.

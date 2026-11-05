@@ -574,7 +574,38 @@ $ticket = $map['4993'][0] ?? null;
 foreach ($client->tickets()->iterateNonClosed($closedStatusId) as $ticket) {
     sync($ticket);
 }
+
+// Open tickets of a customer or a contact (status behaviour NORMAL or PAUSED)
+$open = $client->tickets()->findOpenByCustomer(42);
+$open = $client->tickets()->findOpenByCustomerContact(7);
+
+// Is a single ticket open? NORMAL and PAUSED: true, CLOSED: false
+if ($client->tickets()->isOpen($ticketId)) {
+    // ...
+}
 ```
+
+> **Open tickets: `notClosed=true`.** `findOpenByCustomer()` and `findOpenByCustomerContact()`
+> use the server-side list parameter `notClosed=true` with the plain `customer=` /
+> `customerContact=` parameters, and load only `TicketResource::OPEN_TICKET_FIELDS`
+> (`id, ticketNumber, description, ticketStatus, created, modified, customer, customerContact`).
+> Live-verified on 2026-11-05 for every status that had tickets: `notClosed=true` keeps tickets
+> whose status behaviour is `NORMAL` **or `PAUSED`** and drops `CLOSED` ones, so it agrees with
+> `isOpen()`. The operator form `customer-eq=` is ignored by `/ticket` and was not used.
+>
+> **Tickets without a customer are allowed.** Checked once on 2026-11-05 with a script against
+> the live tenant: `tickets()->create()` with only the required fields `description`,
+> `priority` and `ticketStatus` (no `customer`) succeeded. The response carried only `id`,
+> `ticketNumber` and `link`. Five seconds later status, tags and owner were unchanged and the
+> ticket had no messages, so no rule-engine rule had acted on it; no active rule on that
+> tenant matches a ticket without tags. Whether Docbee sent any e-mail cannot be seen through
+> the API; none was expected, as the ticket had no owner and no customer. The ticket was
+> deleted right afterwards.
+>
+> `isOpen()` makes two requests: the ticket with `fields=id,ticketStatus`, then the status
+> with `fields=id,behaviour`. Without the explicit field list a ticket status comes back
+> **without** `behaviour`. When the ticket has no status, or the status has an empty or
+> unknown behaviour, `isOpen()` throws `UnknownTicketBehaviourException` instead of guessing.
 
 > **Docbee API note — no server-side `erpReferenceNumber` filter exists.** `erpReferenceNumber`,
 > `erpReferenceNumber-eq` and the plain form are all silently ignored on `/ticket`, and there is
@@ -797,6 +828,10 @@ $contacts = $client->customerContacts()->findByCustomer($customerId);
 $contacts = $client->customerContacts()->findByCustomerLocation($locationId);
 $contacts = $client->customerContacts()->findByEmail('user@example.com');
 
+// Exact phone lookup over mobile, telephone and telefax; any notation works
+$contacts = $client->customerContacts()->findByPhone('+49 751 123456');
+$contacts = $client->customerContacts()->findByPhone('0662 123456', defaultCountryCode: '43');
+
 // Create with all name fields
 $client->customerContacts()->create([
     'customer'   => $customerId,
@@ -824,6 +859,28 @@ echo $contact->getWebsite();    // 'https://example.com'
 > **Fields absent from default response:** `firstName`, `lastName`, and `website`
 > are not included unless requested via `fields=`.  `name`, `email`, `customer`,
 > and `id` are always present.
+
+#### Finding contacts by phone number
+
+`findByPhone()` returns every contact whose `mobile`, `telephone` or `telefax` is exactly the
+given number. Several matches are normal (a switchboard number shared by several contacts).
+
+- **Notation does not matter.** The argument and the stored values are compared after
+  `PhoneNumberNormalizer::normalize()`: `(0)` after the country code is removed, `00` is the
+  international prefix, a single leading `0` is replaced by `$defaultCountryCode` (default
+  `49`), and everything but digits is dropped. `+49 (0) 751 / 12 34-56`, `0049 751 123456`,
+  `0751 123456` and `49751123456` are the same number.
+- **How it searches.** One full-text `search` with the number as international digits, paged
+  with `cursor()`, then an exact client-side comparison, because the search also matches other
+  fields. Live-verified on 2026-11-05: the international digits find contacts stored as
+  `0751...` as well as `+49751...`; the number without country code and trunk zero finds
+  nothing. Stored values containing separators did not occur on the tenant checked, so whether
+  the server search finds them is unverified.
+- **No partial answers.** More than `PHONE_MAX_CANDIDATES` (200) search candidates throw
+  `TooManyCandidatesException` instead of returning what was found so far. Numbers with
+  fewer than 6 digits are rejected with `InvalidArgumentException`.
+- **Narrow DTOs.** Results carry only `id, customer, customerLocation, name, mobile,
+  telephone, telefax`; load the full record with `find()` if needed.
 
 ### Document Templates
 
@@ -998,7 +1055,43 @@ $msg = $msgs->add('Kunde angerufen.', internal: true);
 
 // Add with subject line
 $msg = $msgs->add('See below.', subject: 'Update', internal: false);
+
+// Attach uploaded files (IDs from files()->uploadContents() / uploadFromPath())
+$file = $client->files()->uploadContents($oggBytes, 'voice-note.ogg', 'audio/ogg');
+$msg  = $msgs->add('Voice note', internal: true, attachments: [$file->getId()]);
+
+// Hidden flag, and reopen the ticket (switch it back to its default status)
+$msg = $msgs->add('Customer replied.', hidden: false, reopenTicket: true);
 ```
+
+`attachments`, `hidden` and `reopenTicket` are optional named arguments; leaving them out
+sends exactly the same request as before. `reopenTicket: true` adds `?reopenTicket=true`
+to the request.
+
+> **Does a public message e-mail the customer? Unverified.** Whether `internal: false`
+> sends an e-mail to the customer is decided by the tenant's configuration, presumably by
+> the ticket status flag `sendCustomerMail`, and has **not** been tested. On the tenant
+> checked on 2026-11-05 every ticket status had `sendCustomerMail=false`. Independently of
+> that, rule-engine rules can e-mail people when a message is added (one rule there
+> notifies the ticket owner). Use `internal: true` until you have checked your tenant.
+
+#### Files and uploads
+
+```php
+$file = $client->files()->uploadContents($bytes, 'scan.pdf', 'application/pdf');
+$file = $client->files()->uploadFromPath('/tmp/voice.ogg', mimeType: 'audio/ogg');
+$bytes = $client->files()->download($file->getId());
+```
+
+Uploads are sent as `multipart/form-data` with a `file` part, as the API requires. The file
+name is sanitised (path components, double quotes, backslashes and control characters such
+as CR/LF are removed) because it ends up in a multipart header. A rate-limited upload (429)
+is retried with the identical body; a 5xx is not retried.
+
+> **Unreferenced uploads disappear.** Per the API specification an upload must be referenced
+> (for example as a message attachment) within a reasonable time, otherwise Docbee deletes
+> it. The API has **no** endpoint to delete an upload, so a file whose message is deleted is
+> left to that clean-up.
 
 Ticket comments support full CRUD: `list()`, `find()`, `add()`, `update()`, `delete()`.
 
@@ -1134,19 +1227,42 @@ try {
 
 > **Logging note:** `DocbeeApiException::getResponseBody()` carries the raw API response,
 > which can contain customer data (names, addresses, ticket content). If your application
-> logs exceptions verbatim, that content ends up in your logs — consider logging only
+> logs exceptions verbatim, that content ends up in your logs. Consider logging only
 > `getMessage()` + `getStatusCode()` + `getRequestUrl()` in production.
+>
+> `getRequestUrl()` is **redacted**: every query value except the structural parameters
+> `fields`, `limit`, `offset`, `sortings`, `tableSortings` and `withSpecialItems` is replaced
+> by `<redacted>` (`...?search=<redacted>&limit=50`), so search terms and filter values such as
+> phone numbers or e-mail addresses never travel with an exception. Parameter names stay
+> visible. The response body is **not** redacted and may echo submitted input.
 
 ### Exception hierarchy
 
 ```
 DocbeeApiException
-├── AuthenticationException  – HTTP 401 / 403
-├── NotFoundException        – HTTP 404
-├── RateLimitException       – HTTP 429
-├── ValidationException      – HTTP 400 / 422
-└── ServerException          – HTTP 5xx
+├── AuthenticationException          HTTP 401 / 403
+├── NotFoundException                HTTP 404
+├── RateLimitException               HTTP 429
+├── ValidationException              HTTP 400 / 422
+├── ServerException                  HTTP 5xx
+├── ConnectionException              no response at all: DNS, refused, TLS, timeout
+├── TooManyCandidatesException       a client-side verified lookup hit its candidate limit
+└── UnknownTicketBehaviourException  isOpen() cannot tell open from closed
 ```
+
+### Which failures to retry
+
+| Exception | Retry? |
+|---|---|
+| `ConnectionException` | Yes, the request never reached the server or got no answer. For a POST, check whether the record was created before retrying. |
+| `RateLimitException` | Later; the library already retried with back-off. |
+| `ServerException` | Only idempotent requests (GET, PUT, DELETE); a POST may have been processed. |
+| `TooManyCandidatesException`, `UnknownTicketBehaviourException` | No, the same request gives the same answer. |
+| `ValidationException`, `AuthenticationException`, `NotFoundException` | No. |
+
+`ConnectionException` no longer chains the underlying Guzzle exception as `getPrevious()`,
+because its message ends with the full request URL including query values; the cURL error
+number is part of the message instead.
 
 ---
 
@@ -1166,6 +1282,10 @@ $client = new DocbeeClient(
     logger: $logger,
 );
 ```
+
+Each request is logged at `info` level as method, URL, status and duration. The URL is
+redacted the same way as `DocbeeApiException::getRequestUrl()` (see Error Handling), so the
+log contains no search terms or filter values.
 
 ---
 
@@ -1289,6 +1409,27 @@ php vendor/bin/phpunit --testsuite Integration --testdox
 - HTTP 404 responses (optional module not installed on the tenant) are also **skipped**.
 - Only read-only (GET) calls are made — live data is never modified.
 - Optional env vars in `.env.test` unlock additional `find($id)` and sub-resource tests (see `tests/.env.test.example` for the full list).
+- `DOCBEE_TEST_PHONE` and `DOCBEE_TEST_PHONE_OTHER_FORMAT` enable the `findByPhone()` tests; set one number stored as `+49...` and one stored as `0...` to cover both stored formats.
+
+### Write tests (live API, opt-in)
+
+There is no Docbee test system, so a small separate suite writes to the live tenant, guarded:
+
+```bash
+composer test:integration-write
+```
+
+- Runs only with `DOCBEE_ALLOW_WRITES=1`, `DOCBEE_WRITE_TEST_CUSTOMER_ID` and
+  `DOCBEE_WRITE_TEST_TICKET_ID` in `tests/.env.test`; otherwise every test is skipped.
+- Before writing, it checks that the test ticket belongs to the test customer, and stops
+  otherwise.
+- It writes only **internal** messages starting with `[API-TEST]` to the test ticket, and
+  deletes every message it created, after checking prefix and customer again. The test ticket
+  stays. Uploaded test files cannot be deleted through the API and are removed by Docbee once
+  unreferenced.
+- Use a customer that exists only in Docbee and only for these tests, and make yourself the
+  test ticket's owner (a rule may e-mail the owner about new messages).
+- Never part of `composer test`, `composer test:integration` or CI.
 
 ### Static analysis
 
