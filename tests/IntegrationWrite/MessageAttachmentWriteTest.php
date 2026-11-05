@@ -33,14 +33,18 @@ final class MessageAttachmentWriteTest extends WriteIntegrationTestCase
         $messageId = $created->getId();
         $this->assertNotNull($messageId, 'Adding the message must return its ID.');
 
+        // find() without fields returns only id, subject and link; content is needed for
+        // the assertions and for the delete guard.
+        $fields = ['id', 'content', 'internal', 'attachments'];
+
         try {
-            $read = $messages->find($messageId);
+            $read = $messages->find($messageId, $fields);
 
             $this->assertSame($content, $read->getContent());
             $this->assertTrue($read->getInternal());
             $this->assertSame([$fileId], $read->getAttachments());
         } finally {
-            $this->assertOwnTestData($messages->find($messageId)->getContent(), "message {$messageId}");
+            $this->assertOwnTestData($messages->find($messageId, $fields)->getContent(), "message {$messageId}");
             $messages->delete($messageId);
         }
     }
