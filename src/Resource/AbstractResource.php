@@ -147,7 +147,8 @@ abstract class AbstractResource
      * @note The Docbee API does not return all fields for every resource type.
      *       For tickets, the following fields are known to be absent in GET /ticket/{id} responses:
      *       description, erpReferenceNumber, internalDescription, priority, ticketStatus.
-     *       This is a server-side limitation and cannot be worked around via the $fields parameter.
+     *       Exception: `ticketStatus` IS returned when requested explicitly, e.g.
+     *       `find($id, ['id', 'ticketStatus'])` (live-verified on 2026-11-05).
      */
     public function find(int $id, array $fields = []): AbstractDTO
     {

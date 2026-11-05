@@ -6,6 +6,7 @@ namespace miralsoft\docbee\api\Resource;
 
 use Generator;
 use miralsoft\docbee\api\DTO\TicketDTO;
+use miralsoft\docbee\api\Exception\UnknownTicketBehaviourException;
 use miralsoft\docbee\api\Query\QueryBuilder;
 
 /**
@@ -40,6 +41,15 @@ final class TicketResource extends AbstractResource
     protected string $listKey  = 'ticket';
 
     /**
+     * Fields loaded by {@see findOpenByCustomer()} and {@see findOpenByCustomerContact()}.
+     *
+     * @var list<string>
+     */
+    public const array OPEN_TICKET_FIELDS = [
+        'id', 'ticketNumber', 'description', 'ticketStatus', 'created', 'modified', 'customer', 'customerContact',
+    ];
+
+    /**
      * Returns all tickets for a given customer.
      *
      * @param int      $customerId     The customer's numeric ID.
@@ -54,6 +64,98 @@ final class TicketResource extends AbstractResource
             $query->filterEq('ticketStatus', $ticketStatusId);
         }
         return $this->listAll($query);
+    }
+
+    /**
+     * Returns the customer's tickets that are not closed.
+     *
+     * Uses the plain `customer=<id>` parameter together with `notClosed=true`.
+     * Live-verified on 2026-11-05: `notClosed=true` keeps tickets whose status behaviour
+     * is `NORMAL` or `PAUSED` and drops `CLOSED` ones, and `customer=<id>` filters
+     * server-side (the operator form `customer-eq=<id>` is ignored on this endpoint).
+     *
+     * The returned DTOs carry only the fields in {@see OPEN_TICKET_FIELDS}.
+     *
+     * @return list<TicketDTO>
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function findOpenByCustomer(int $customerId): array
+    {
+        return $this->listAll($this->openTicketQuery()->param('customer', $customerId));
+    }
+
+    /**
+     * Returns the tickets of a customer contact that are not closed.
+     *
+     * Same semantics as {@see findOpenByCustomer()}, filtered by the plain
+     * `customerContact=<id>` parameter.
+     *
+     * @return list<TicketDTO>
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function findOpenByCustomerContact(int $contactId): array
+    {
+        return $this->listAll($this->openTicketQuery()->param('customerContact', $contactId));
+    }
+
+    /**
+     * Tells whether a ticket is open, judged by its status behaviour.
+     *
+     * `NORMAL` and `PAUSED` count as open, `CLOSED` as closed. This matches what the
+     * server's `notClosed=true` filter keeps (live-verified on 2026-11-05).
+     *
+     * Two requests: the ticket with `fields=id,ticketStatus`, then its status with
+     * `fields=id,behaviour`. Both field lists are needed; without them the status comes
+     * back without `behaviour` (live-verified on 2026-11-05).
+     *
+     * @throws \miralsoft\docbee\api\Exception\NotFoundException when the ticket or its status does not exist.
+     * @throws UnknownTicketBehaviourException when the ticket has no status, or the status has
+     *         no or an unknown behaviour. The method refuses to guess rather than answer wrongly.
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function isOpen(int $ticketId): bool
+    {
+        $statusId = $this->find($ticketId, ['id', 'ticketStatus'])->getTicketStatus();
+
+        if ($statusId === null) {
+            throw new UnknownTicketBehaviourException(
+                message:        "Ticket {$ticketId} has no ticket status; its open state is unknown.",
+                ticketId:       $ticketId,
+                ticketStatusId: null,
+                behaviour:      null,
+            );
+        }
+
+        $behaviour = (new TicketStatusResource($this->http))
+            ->find($statusId, ['id', 'behaviour'])
+            ->getBehaviour();
+
+        return match ($behaviour) {
+            TicketStatusResource::BEHAVIOUR_NORMAL,
+            TicketStatusResource::BEHAVIOUR_PAUSED => true,
+            TicketStatusResource::BEHAVIOUR_CLOSED => false,
+            default => throw new UnknownTicketBehaviourException(
+                message:        "Ticket status {$statusId} of ticket {$ticketId} has "
+                                . ($behaviour === null || $behaviour === '' ? 'no behaviour' : 'an unknown behaviour')
+                                . '; its open state is unknown.',
+                ticketId:       $ticketId,
+                ticketStatusId: $statusId,
+                behaviour:      $behaviour === '' ? null : $behaviour,
+            ),
+        };
+    }
+
+    /**
+     * Base query for the open-ticket lookups: `notClosed=true` plus a narrow field list.
+     *
+     * "true" is passed as a string on purpose: QueryBuilder sends a PHP bool as "1".
+     * The server accepts both (checked 2026-11-05), but "true" is the documented form.
+     */
+    private function openTicketQuery(): QueryBuilder
+    {
+        return QueryBuilder::new()
+            ->param('notClosed', 'true')
+            ->fields(self::OPEN_TICKET_FIELDS);
     }
 
     /**
