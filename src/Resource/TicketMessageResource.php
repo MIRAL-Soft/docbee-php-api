@@ -28,6 +28,10 @@ use miralsoft\docbee\api\DTO\TicketMessageDTO;
  *
  * // Add an internal comment
  * $client->ticketMessages($ticketId)->add('Kunde angerufen.', internal: true);
+ *
+ * // Add an internal comment with an uploaded file attached
+ * $file = $client->files()->uploadContents($bytes, 'voice-note.ogg', 'audio/ogg');
+ * $client->ticketMessages($ticketId)->add('Voice note', internal: true, attachments: [$file->getId()]);
  * ```
  *
  * @extends AbstractResource<TicketMessageDTO>
@@ -46,22 +50,67 @@ final class TicketMessageResource extends AbstractResource
     /**
      * Adds a new message (Kommentar) to the ticket.
      *
-     * @param string      $content  Message body (required).
-     * @param string|null $subject  Optional subject line.
-     * @param bool        $internal Whether the message is internal (visible to staff only).
-     *                             Default: false (visible to customer).
+     * Whether a non-internal message (`internal: false`) e-mails the customer is decided
+     * by the tenant's configuration, not by this call. It has not been verified; see the
+     * README section "Ticket messages and attachments".
+     *
+     * @param string      $content      Message body (required).
+     * @param string|null $subject      Optional subject line.
+     * @param bool        $internal     Whether the message is internal (visible to staff only).
+     *                                  Default: false (visible to customer).
+     * @param int[]       $attachments  IDs of files uploaded with {@see FileResource::uploadContents()}
+     *                                  or {@see FileResource::uploadFromPath()}. Sent as `attachments`;
+     *                                  omitted when empty. Attaching is what keeps an upload from being
+     *                                  removed as unreferenced.
+     * @param bool|null   $hidden       Sets the message's `hidden` flag; null (default) leaves it out.
+     * @param bool        $reopenTicket When true, sends `?reopenTicket=true`: Docbee switches the
+     *                                  ticket back to its default status. Default false sends nothing.
+     * @throws \InvalidArgumentException when an attachment ID is not a positive integer.
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
      */
-    public function add(string $content, ?string $subject = null, bool $internal = false): TicketMessageDTO
-    {
-        $payload = array_filter(
-            ['content' => $content, 'subject' => $subject, 'internal' => $internal],
-            fn($v) => $v !== null && $v !== false,
-        );
-        $payload['content']  = $content;  // always include even if empty string
-        $payload['internal'] = $internal; // always include (boolean)
+    public function add(
+        string  $content,
+        ?string $subject = null,
+        bool    $internal = false,
+        array   $attachments = [],
+        ?bool   $hidden = null,
+        bool    $reopenTicket = false,
+    ): TicketMessageDTO {
+        $payload = ['content' => $content, 'internal' => $internal];
 
-        return TicketMessageDTO::fromArray($this->http->post($this->endpoint, $payload));
+        if ($subject !== null) {
+            $payload['subject'] = $subject;
+        }
+        if ($hidden !== null) {
+            $payload['hidden'] = $hidden;
+        }
+        if ($attachments !== []) {
+            $payload['attachments'] = self::validateAttachmentIds($attachments);
+        }
+
+        // The API parses the literal string "true"; QueryBuilder would send "1" for a bool.
+        $path = $reopenTicket ? $this->endpoint . '?reopenTicket=true' : $this->endpoint;
+
+        return TicketMessageDTO::fromArray($this->http->post($path, $payload));
+    }
+
+    /**
+     * @param  array<mixed> $ids
+     * @return list<int>
+     * @throws \InvalidArgumentException
+     */
+    private static function validateAttachmentIds(array $ids): array
+    {
+        $valid = [];
+        foreach ($ids as $id) {
+            if (!is_int($id) || $id <= 0) {
+                throw new \InvalidArgumentException(
+                    'TicketMessageResource::add(): every attachment must be a positive integer file ID.'
+                );
+            }
+            $valid[] = $id;
+        }
+        return $valid;
     }
 
     /**
