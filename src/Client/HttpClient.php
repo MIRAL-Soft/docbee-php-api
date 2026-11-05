@@ -9,7 +9,9 @@ use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\RequestException;
 use miralsoft\docbee\api\Config\DocbeeConfig;
 use miralsoft\docbee\api\Exception\DocbeeApiException;
+use miralsoft\docbee\api\Exception\ConnectionException;
 use miralsoft\docbee\api\Util\ResponseParser;
+use miralsoft\docbee\api\Util\UrlRedactor;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 
@@ -62,7 +64,7 @@ final class HttpClient implements HttpClientInterface
         $response = $this->withRetry(fn() => $this->guzzle->get($url, $this->headers()));
         $ms       = $this->elapsed($start);
 
-        $this->logger->info("GET {$url} → {$response->getStatusCode()} ({$ms} ms)");
+        $this->logger->info("GET " . UrlRedactor::redact($url) . " → {$response->getStatusCode()} ({$ms} ms)");
         $this->throwIfError($response, $url);
 
         return ResponseParser::parse($response, $url);
@@ -88,7 +90,7 @@ final class HttpClient implements HttpClientInterface
         );
         $ms = $this->elapsed($start);
 
-        $this->logger->info("POST {$url} → {$response->getStatusCode()} ({$ms} ms)");
+        $this->logger->info("POST " . UrlRedactor::redact($url) . " → {$response->getStatusCode()} ({$ms} ms)");
         $this->throwIfError($response, $url);
 
         return ResponseParser::parse($response, $url);
@@ -110,7 +112,7 @@ final class HttpClient implements HttpClientInterface
         );
         $ms = $this->elapsed($start);
 
-        $this->logger->info("PUT {$url} → {$response->getStatusCode()} ({$ms} ms)");
+        $this->logger->info("PUT " . UrlRedactor::redact($url) . " → {$response->getStatusCode()} ({$ms} ms)");
         $this->throwIfError($response, $url);
 
         return ResponseParser::parse($response, $url);
@@ -128,7 +130,7 @@ final class HttpClient implements HttpClientInterface
         $response = $this->withRetry(fn() => $this->guzzle->delete($url, $this->headers()));
         $ms       = $this->elapsed($start);
 
-        $this->logger->info("DELETE {$url} → {$response->getStatusCode()} ({$ms} ms)");
+        $this->logger->info("DELETE " . UrlRedactor::redact($url) . " → {$response->getStatusCode()} ({$ms} ms)");
         $this->throwIfError($response, $url);
     }
 
@@ -147,7 +149,7 @@ final class HttpClient implements HttpClientInterface
         $response = $this->withRetry(fn() => $this->guzzle->get($url, $this->headersRaw()));
         $ms       = $this->elapsed($start);
 
-        $this->logger->info("GET (raw) {$url} → {$response->getStatusCode()} ({$ms} ms)");
+        $this->logger->info("GET (raw) " . UrlRedactor::redact($url) . " → {$response->getStatusCode()} ({$ms} ms)");
         $this->throwIfError($response, $url);
 
         return (string) $response->getBody();
@@ -173,7 +175,7 @@ final class HttpClient implements HttpClientInterface
         );
         $ms = $this->elapsed($start);
 
-        $this->logger->info("POST (raw) {$url} → {$response->getStatusCode()} ({$ms} ms)");
+        $this->logger->info("POST (raw) " . UrlRedactor::redact($url) . " → {$response->getStatusCode()} ({$ms} ms)");
         $this->throwIfError($response, $url);
 
         return (string) $response->getBody();
@@ -262,18 +264,47 @@ final class HttpClient implements HttpClientInterface
             // ConnectException on network failure and RequestException on transport
             // errors at runtime, even with http_errors disabled.
         } catch (ConnectException $e) { // @phpstan-ignore catch.neverThrown
-            // Do not include $e->getMessage() directly — it can contain the full URL
-            // (including path segments that may reveal internal tenant/token info).
-            throw new DocbeeApiException(
-                message:  'Connection to Docbee API failed. Check network connectivity and tenant configuration.',
-                previous: $e,
+            throw self::transportFailure(
+                'Connection to Docbee API failed. Check network connectivity and tenant configuration.',
+                $e,
             );
         } catch (RequestException $e) { // @phpstan-ignore catch.neverThrown
+            if ($e->getResponse() === null) {
+                // No response at all: a transport failure like the one above (TLS, reset, ...).
+                throw self::transportFailure('HTTP request to Docbee API failed.', $e);
+            }
             throw new DocbeeApiException(
-                message:  'HTTP request to Docbee API failed.',
-                previous: $e,
+                message:    'HTTP request to Docbee API failed.',
+                statusCode: $e->getResponse()->getStatusCode(),
+                requestUrl: (string) $e->getRequest()->getUri(),
             );
         }
+    }
+
+    /**
+     * Builds the {@see ConnectionException} for a request that never got a response.
+     *
+     * The Guzzle exception is deliberately NOT chained as `previous`: its message ends
+     * with the full request URI ("... for https://host/path?search=..."), so anything that
+     * logs the exception chain would write query values (phone numbers, e-mail addresses)
+     * and the tenant host in clear text. The cURL error number is kept for diagnosis and
+     * the request URL travels redacted.
+     *
+     * PHPStan reports it as unused only because it treats the catch blocks in
+     * withRetry() as dead code (see the comment there).
+     */
+    // @phpstan-ignore method.unused
+    private static function transportFailure(string $message, RequestException|ConnectException $e): ConnectionException
+    {
+        $errno = $e->getHandlerContext()['errno'] ?? null;
+        if (is_int($errno) && $errno > 0) {
+            $message .= " (cURL error {$errno})";
+        }
+
+        return new ConnectionException(
+            message:    $message,
+            requestUrl: (string) $e->getRequest()->getUri(),
+        );
     }
 
     /** Returns elapsed milliseconds since a hrtime() snapshot. */
