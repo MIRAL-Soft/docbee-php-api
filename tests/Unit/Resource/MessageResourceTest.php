@@ -86,7 +86,7 @@ final class MessageResourceTest extends TestCase
         $http = $this->mockHttp();
         $http->method('get')->willReturnCallback(function (string $url) use (&$captured): array {
             $captured[] = $url;
-            return ['totalCount' => 0, 'ticketMessage' => []];
+            return ['totalCount' => 0, 'message' => []];
         });
 
         (new TicketMessageResource($http, 99))->list();
@@ -177,7 +177,7 @@ final class MessageResourceTest extends TestCase
         $http = $this->mockHttp();
         $http->method('get')->willReturnCallback(function (string $url) use (&$captured): array {
             $captured[] = $url;
-            return ['totalCount' => 0, 'docBeeDocumentMessage' => []];
+            return ['totalCount' => 0, 'message' => []];
         });
 
         (new DocBeeDocumentMessageResource($http, 88))->list();

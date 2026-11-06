@@ -143,7 +143,7 @@ final class SubResourceTest extends TestCase
             ->expects($this->once())
             ->method('get')
             ->with($this->stringContains('docBeeDocument/8/message'))
-            ->willReturn(['totalCount' => 0, 'docBeeDocumentMessage' => []]);
+            ->willReturn(['totalCount' => 0, 'message' => []]);
 
         (new DocBeeDocumentMessageResource($this->http, 8))->list();
     }
@@ -187,7 +187,7 @@ final class SubResourceTest extends TestCase
             ->expects($this->once())
             ->method('get')
             ->with($this->stringContains('ticket/42/message'))
-            ->willReturn(['totalCount' => 0, 'ticketMessage' => []]);
+            ->willReturn(['totalCount' => 0, 'message' => []]);
 
         (new TicketMessageResource($this->http, 42))->list();
     }
@@ -215,7 +215,7 @@ final class SubResourceTest extends TestCase
             ->method('get')
             ->willReturn([
                 'totalCount'    => 2,
-                'ticketMessage' => [['id' => 10], ['id' => 11]],
+                'message' => [['id' => 10], ['id' => 11]],
             ]);
 
         $results = (new TicketMessageResource($this->http, 42))->list();

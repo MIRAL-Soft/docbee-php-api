@@ -39,7 +39,7 @@ use miralsoft\docbee\api\DTO\TicketMessageDTO;
 final class TicketMessageResource extends AbstractResource
 {
     protected string $dtoClass = TicketMessageDTO::class;
-    protected string $listKey  = 'ticketMessage';
+    protected string $listKey  = 'message'; // the server's list key, live-verified 2026-11-06
 
     public function __construct(HttpClientInterface $http, int $ticketId)
     {

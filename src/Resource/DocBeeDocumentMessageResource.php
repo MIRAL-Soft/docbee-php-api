@@ -39,7 +39,7 @@ use miralsoft\docbee\api\DTO\DocBeeDocumentMessageDTO;
 final class DocBeeDocumentMessageResource extends AbstractResource
 {
     protected string $dtoClass = DocBeeDocumentMessageDTO::class;
-    protected string $listKey  = 'docBeeDocumentMessage';
+    protected string $listKey  = 'message'; // the server's list key, live-verified 2026-11-06
 
     public function __construct(HttpClientInterface $http, int $documentId)
     {

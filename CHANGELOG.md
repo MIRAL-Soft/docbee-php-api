@@ -88,6 +88,11 @@ new parameter is optional and named. Behaviour changes a consumer can notice:
   the resources expected `ruleEngineCondition`, `ruleEngineReaction` and `ruleEngineSetting`,
   so `list()`, `listAll()` and `cursor()` always returned an empty result (live: an action
   with 4 conditions listed 0). `create()`, `find()`, `update()` and `delete()` were not affected.
+- **`ticketMessages()` and `docBeeDocumentMessages()` listed nothing.** Both endpoints answer
+  with the list key `message`; the resources expected `ticketMessage` and
+  `docBeeDocumentMessage`, so `list()`, `listAll()` and `cursor()` always returned an empty
+  result (live: a ticket with 1 message listed 0, while `count()` and `hasMessages()` were
+  right). Unit tests mocked the wrong key and were corrected.
 
 ### Changed
 - The `find()` note in `AbstractResource` claimed `ticketStatus` is never returned by
