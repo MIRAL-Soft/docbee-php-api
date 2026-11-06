@@ -25,7 +25,8 @@ use PHPUnit\Framework\TestCase;
  * and fails otherwise, so a wrong ID in the env file cannot point the tests at real
  * data. Everything the tests write starts with {@see PREFIX}. A test deletes only what
  * it created itself, and only after checking again that it is what it created
- * ({@see assertOwnTestData()}). The test ticket itself is never deleted.
+ * ({@see assertOwnTestData()}). The test ticket itself is never deleted; a test that
+ * changes its status restores the original status afterwards.
  *
  * Run with `composer test:integration-write`. Never part of `composer test` or CI.
  */
