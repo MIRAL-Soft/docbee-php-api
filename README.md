@@ -1066,13 +1066,34 @@ $msg = $msgs->add('See below.', subject: 'Update', internal: false);
 $file = $client->files()->uploadContents($oggBytes, 'voice-note.ogg', 'audio/ogg');
 $msg  = $msgs->add('Voice note', internal: true, attachments: [$file->getId()]);
 
-// Hidden flag, and reopen the ticket (switch it back to its default status)
-$msg = $msgs->add('Customer replied.', hidden: false, reopenTicket: true);
+// Hidden message (left out of the normal message list)
+$msg = $msgs->add('Raw import data', internal: true, hidden: true);
+
+// Switch the ticket back to the default status while adding the message
+$msg = $msgs->add('Customer replied.', internal: true, reopenTicket: true);
+
+// List including hidden messages
+$all = $msgs->listAll(QueryBuilder::new()->param('withHidden', 'true'));
 ```
 
 `attachments`, `hidden` and `reopenTicket` are optional named arguments; leaving them out
-sends exactly the same request as before. `reopenTicket: true` adds `?reopenTicket=true`
-to the request.
+sends exactly the same request as before.
+
+**`reopenTicket`** adds `?reopenTicket=true` to the request. Live-verified on 2026-11-06:
+
+- It switches the ticket to the tenant's **default status from any status**, not only from a
+  closed one. Observed: "Geschlossen" (CLOSED), "Warte auf Kunde" and "In Bearbeitung"
+  (NORMAL) and "Zurückgestellt" (PAUSED) all became "Offen". So a message with
+  `reopenTicket: true` also resets a ticket someone is working on or has put on hold.
+  Check `TicketResource::isOpen()` first when only closed tickets should be reopened.
+- Without it, adding a message changes nothing, **even on a closed ticket**.
+- The API does not say which status is the default; on the tenant checked it was "Offen".
+- A status change can trigger rule-engine rules reacting to status changes.
+
+**`hidden`**, live-verified on 2026-11-06: the flag is stored and returned (`find()` with the
+field `hidden`). A hidden message is **left out of `list()`, `listAll()` and `cursor()`** and
+not counted by `countMessages()` / `hasMessages()`; it is listed only with the query parameter
+`withHidden=true`. How the Docbee UI shows hidden messages has not been checked.
 
 > **Does a public message e-mail the customer? Unverified.** Whether `internal: false`
 > sends an e-mail to the customer is decided by the tenant's configuration, presumably by
@@ -1433,6 +1454,9 @@ composer test:integration-write
   deletes every message it created, after checking prefix and customer again. The test ticket
   stays. Uploaded test files cannot be deleted through the API and are removed by Docbee once
   unreferenced.
+- The `reopenTicket` test **changes the test ticket's status**: it closes the ticket, reopens
+  it with a message and restores the original status afterwards. Rules reacting to status
+  changes can fire for the test ticket.
 - Use a customer that exists only in Docbee and only for these tests, and make yourself the
   test ticket's owner (a rule may e-mail the owner about new messages).
 - Never part of `composer test`, `composer test:integration` or CI.

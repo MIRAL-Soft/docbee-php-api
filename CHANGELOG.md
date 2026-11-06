@@ -69,7 +69,13 @@ new parameter is optional and named. Behaviour changes a consumer can notice:
 - **Write test suite** `composer test:integration-write` (`tests/IntegrationWrite`), opt-in
   through `DOCBEE_ALLOW_WRITES=1`, `DOCBEE_WRITE_TEST_CUSTOMER_ID` and
   `DOCBEE_WRITE_TEST_TICKET_ID`; checks that the test ticket belongs to the test customer
-  before writing, writes only internal `[API-TEST]` messages and deletes them again.
+  before writing, writes only internal `[API-TEST]` messages and deletes them again. Covers
+  upload with attachment, `hidden` and `reopenTicket`; the `reopenTicket` test closes and
+  reopens the test ticket and restores its original status.
+- **Live behaviour of `hidden` and `reopenTicket` documented** (README, docblocks; checked
+  2026-11-06): `reopenTicket=true` switches the ticket to the default status from any status,
+  not only from a closed one, and without it a closed ticket stays closed; a hidden message is
+  left out of the normal message list and count and is listed only with `withHidden=true`.
 - README: result of a one-off live check that a ticket can be created without a customer
   (no rule fired; created and deleted on 2026-11-05).
 - Read-only integration tests for `findByPhone()` (`DOCBEE_TEST_PHONE`,

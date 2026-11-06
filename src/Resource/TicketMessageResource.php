@@ -63,8 +63,14 @@ final class TicketMessageResource extends AbstractResource
      *                                  omitted when empty. Attaching is what keeps an upload from being
      *                                  removed as unreferenced.
      * @param bool|null   $hidden       Sets the message's `hidden` flag; null (default) leaves it out.
+     *                                  A hidden message is left out of list(), listAll(), cursor()
+     *                                  and countMessages(); it is listed only with the query
+     *                                  parameter `withHidden=true` (live-verified 2026-11-06).
      * @param bool        $reopenTicket When true, sends `?reopenTicket=true`: Docbee switches the
-     *                                  ticket back to its default status. Default false sends nothing.
+     *                                  ticket to its default status FROM ANY STATUS, not only from
+     *                                  a closed one (live-verified 2026-11-06: closed, NORMAL and
+     *                                  PAUSED all became the default). Without it nothing changes,
+     *                                  even on a closed ticket. Default false sends nothing.
      * @throws \InvalidArgumentException when an attachment ID is not a positive integer.
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
      */
