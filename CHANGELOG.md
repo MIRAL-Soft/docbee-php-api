@@ -76,6 +76,7 @@ new parameter is optional and named. Behaviour changes a consumer can notice:
   2026-11-06): `reopenTicket=true` switches the ticket to the default status from any status,
   not only from a closed one, and without it a closed ticket stays closed; a hidden message is
   left out of the normal message list and count and is listed only with `withHidden=true`.
+  In the UI it appears only with "Versteckte Nachrichten anzeigen" ticked.
 - README: result of a one-off live check that a ticket can be created without a customer
   (no rule fired; created and deleted on 2026-11-05).
 - Read-only integration tests for `findByPhone()` (`DOCBEE_TEST_PHONE`,

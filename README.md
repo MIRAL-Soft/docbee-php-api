@@ -1098,7 +1098,10 @@ sends exactly the same request as before.
 **`hidden`**, live-verified on 2026-11-06: the flag is stored and returned (`find()` with the
 field `hidden`). A hidden message is **left out of `list()`, `listAll()` and `cursor()`** and
 not counted by `countMessages()` / `hasMessages()`; it is listed only with the query parameter
-`withHidden=true`. How the Docbee UI shows hidden messages has not been checked.
+`withHidden=true`. In the Docbee UI a hidden message behaves like any other message (reply,
+forward, attachments); it is shown only when "Versteckte Nachrichten anzeigen" is ticked in
+the message thread, marked with a crossed-out eye. That makes it a fit for internal,
+low-priority entries such as an import log.
 
 > **Does a public message e-mail the customer? Unverified.** Whether `internal: false`
 > sends an e-mail to the customer is decided by the tenant's configuration, presumably by

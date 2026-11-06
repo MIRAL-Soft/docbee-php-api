@@ -66,6 +66,7 @@ final class TicketMessageResource extends AbstractResource
      *                                  A hidden message is left out of list(), listAll(), cursor()
      *                                  and countMessages(); it is listed only with the query
      *                                  parameter `withHidden=true` (live-verified 2026-11-06).
+     *                                  The UI shows it only with "Versteckte Nachrichten anzeigen".
      * @param bool        $reopenTicket When true, sends `?reopenTicket=true`: Docbee switches the
      *                                  ticket to its default status FROM ANY STATUS, not only from
      *                                  a closed one (live-verified 2026-11-06: closed, NORMAL and
