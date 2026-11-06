@@ -99,6 +99,12 @@ new parameter is optional and named. Behaviour changes a consumer can notice:
   `docBeeDocumentMessage`, so `list()`, `listAll()` and `cursor()` always returned an empty
   result (live: a ticket with 1 message listed 0, while `count()` and `hasMessages()` were
   right). Unit tests mocked the wrong key and were corrected.
+- **`findByPhone()` missed numbers stored as `+49 (0) ...`.** The server search compares
+  digits only and indexes that form as `490...`, so the search with `49...` did not return the
+  contact (live-verified 2026-11-06). For a number starting with the default country code a
+  second search with the trunk zero kept now runs; results are merged by contact ID. German
+  numbers cost two search requests instead of one. New optional integration variable
+  `DOCBEE_TEST_PHONE_BRACKET_FORMAT`.
 
 ### Changed
 - The `find()` note in `AbstractResource` claimed `ticketStatus` is never returned by

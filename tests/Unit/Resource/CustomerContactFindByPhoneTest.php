@@ -19,22 +19,53 @@ final class CustomerContactFindByPhoneTest extends TestCase
     private array $requested = [];
 
     /**
-     * @param list<list<array<string, mixed>>> $pages Contact rows per page.
+     * The first distinct search value is answered from $pages, the second (the form with the
+     * trunk zero kept) from $zeroPages.
+     *
+     * @param list<list<array<string, mixed>>> $pages     Contact rows per page, first search.
+     * @param list<list<array<string, mixed>>> $zeroPages Contact rows per page, second search.
      */
-    private function resource(array $pages, ?int $totalCount = null): CustomerContactResource
+    private function resource(array $pages, ?int $totalCount = null, array $zeroPages = []): CustomerContactResource
     {
         $this->requested = [];
+        $searches        = [];
+        $pageIndex       = [];
         $http = $this->createMock(HttpClientInterface::class);
-        $http->method('get')->willReturnCallback(function (string $path) use ($pages, $totalCount): array {
-            $this->requested[] = $path;
-            $index = count($this->requested) - 1;
-            return [
-                'customerContact' => $pages[$index] ?? [],
-                'totalCount'      => $totalCount ?? array_sum(array_map('count', $pages)),
-            ];
-        });
+        $http->method('get')->willReturnCallback(
+            function (string $path) use ($pages, $totalCount, $zeroPages, &$searches, &$pageIndex): array {
+                $this->requested[] = $path;
+                $query = [];
+                parse_str((string) parse_url($path, PHP_URL_QUERY), $query);
+                $search = (string) ($query['search'] ?? '');
+                if (!in_array($search, $searches, true)) {
+                    $searches[] = $search;
+                }
+                $isFirst = $searches[0] === $search;
+                $source  = $isFirst ? $pages : $zeroPages;
+                $index   = $pageIndex[$search] = ($pageIndex[$search] ?? -1) + 1;
+
+                return [
+                    'customerContact' => $source[$index] ?? [],
+                    'totalCount'      => $isFirst && $totalCount !== null
+                        ? $totalCount
+                        : array_sum(array_map('count', $source)),
+                ];
+            }
+        );
 
         return new CustomerContactResource($http);
+    }
+
+    /**
+     * @return list<string> the search values in request order, one entry per request
+     */
+    private function searchValues(): array
+    {
+        return array_map(function (string $path): string {
+            $query = [];
+            parse_str((string) parse_url($path, PHP_URL_QUERY), $query);
+            return (string) ($query['search'] ?? '');
+        }, $this->requested);
     }
 
     /**
@@ -50,7 +81,7 @@ final class CustomerContactFindByPhoneTest extends TestCase
     {
         $this->resource([[]])->findByPhone('+49 (0) 751 / 12 34 56');
 
-        $this->assertCount(1, $this->requested);
+        $this->assertSame(['49751123456', '490751123456'], $this->searchValues());
         $query = [];
         parse_str((string) parse_url($this->requested[0], PHP_URL_QUERY), $query);
 
@@ -100,8 +131,44 @@ final class CustomerContactFindByPhoneTest extends TestCase
         $result = $this->resource($pages, 200)->findByPhone('0751123456');
 
         $this->assertSame([999], array_map(fn($c) => $c->getId(), $result));
-        // Four full pages, plus the one empty page cursor() fetches after a full last page.
-        $this->assertCount(5, $this->requested);
+        // Four full pages, plus the one empty page cursor() fetches after a full last page,
+        // plus the (empty) second search with the trunk zero kept.
+        $this->assertCount(6, $this->requested);
+    }
+
+    public function testFindsANumberStoredWithTheTrunkZeroInBrackets(): void
+    {
+        // Live 2026-11-06: the server indexes "+49(0)751..." as "490751...", so only the
+        // second search returns this contact.
+        $result = $this->resource([[]], null, [[self::contact(5, telephone: '+49(0)751123456')]])
+            ->findByPhone('49751123456');
+
+        $this->assertSame([5], array_map(fn($c) => $c->getId(), $result));
+    }
+
+    public function testContactFoundByBothSearchesIsReturnedOnce(): void
+    {
+        $result = $this->resource(
+            [[self::contact(1, mobile: '+49751123456'), self::contact(2, telephone: '0751123456')]],
+            null,
+            [[self::contact(2, telephone: '0751123456'), self::contact(3, telefax: '+49 (0) 751 12 34 56')]],
+        )->findByPhone('0751123456');
+
+        $this->assertSame([1, 2, 3], array_map(fn($c) => $c->getId(), $result));
+    }
+
+    public function testNoSecondSearchWhenTheNumberHasAnotherCountryCode(): void
+    {
+        $this->resource([[]])->findByPhone('+43 662 123456');
+
+        $this->assertSame(['43662123456'], $this->searchValues());
+    }
+
+    public function testSecondSearchUsesTheGivenDefaultCountryCode(): void
+    {
+        $this->resource([[]])->findByPhone('+43 662 123456', '43');
+
+        $this->assertSame(['43662123456', '430662123456'], $this->searchValues());
     }
 
     public function testMoreThanTwoHundredCandidatesThrowsInsteadOfReturningPartialResult(): void

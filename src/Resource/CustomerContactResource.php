@@ -88,7 +88,7 @@ final class CustomerContactResource extends AbstractResource
      * Several contacts can match, for example when they share a switchboard number, and
      * all of them are returned.
      *
-     * How it works: one server-side full-text `search` with the number in international
+     * How it works: a server-side full-text `search` with the number in international
      * digits, then an exact client-side comparison. The search alone is not enough, it is
      * a full-text search and can hit other fields. Live-verified on 2026-11-05: searching
      * the international digits finds contacts stored as `0751...` as well as `+49751...`;
@@ -96,6 +96,11 @@ final class CustomerContactResource extends AbstractResource
      * values with separators (`0751 / 123 456`) did not occur on the tenant checked, so
      * whether the server search finds them is unverified; the client-side comparison
      * itself handles every format.
+     *
+     * When the number starts with the default country code, a second search runs with the
+     * trunk zero kept (`490751...`). Live-verified on 2026-11-06: the server compares digits
+     * only, so a contact stored as `+49 (0) 751 ...` is found only by that form. A contact
+     * found by both searches is returned once. The candidate limit applies to each search.
      *
      * Returned DTOs carry only `id`, `customer`, `customerLocation`, `name`, `mobile`,
      * `telephone` and `telefax`; use {@see find()} for the full record.
@@ -122,33 +127,50 @@ final class CustomerContactResource extends AbstractResource
             );
         }
 
-        $query = QueryBuilder::new()
-            ->search($needle)
-            ->fields(['id', 'customer', 'customerLocation', 'name', 'mobile', 'telephone', 'telefax'])
-            ->pageSize(self::PHONE_PAGE_SIZE);
+        // The server search compares digits only, so a number stored as "+49 (0) 751 ..." is
+        // indexed as "490751..." and not found by "49751...". A second search covers that form.
+        $searchNeedles = [$needle];
+        $nationalPart  = substr($needle, strlen($defaultCountryCode));
+        if (str_starts_with($needle, $defaultCountryCode) && $nationalPart !== '' && !str_starts_with($nationalPart, '0')) {
+            $searchNeedles[] = $defaultCountryCode . '0' . $nationalPart;
+        }
 
-        $matches    = [];
-        $candidates = 0;
+        /** @var array<int, CustomerContactDTO> $matches keyed by contact ID, so a contact found twice counts once */
+        $matches = [];
 
-        foreach ($this->cursor($query) as $contact) {
-            if (++$candidates > self::PHONE_MAX_CANDIDATES) {
-                throw new TooManyCandidatesException(
-                    message:        'CustomerContactResource::findByPhone(): the search returned more than '
-                                    . self::PHONE_MAX_CANDIDATES . ' candidates; the result would be incomplete.',
-                    candidateLimit: self::PHONE_MAX_CANDIDATES,
-                    requestUrl:     $this->endpoint . '?search=' . rawurlencode($needle),
-                );
-            }
+        foreach ($searchNeedles as $searchNeedle) {
+            $query = QueryBuilder::new()
+                ->search($searchNeedle)
+                ->fields(['id', 'customer', 'customerLocation', 'name', 'mobile', 'telephone', 'telefax'])
+                ->pageSize(self::PHONE_PAGE_SIZE);
 
-            foreach ([$contact->getMobile(), $contact->getTelephone(), $contact->getTelefax()] as $stored) {
-                if ($stored !== null && PhoneNumberNormalizer::normalize($stored, $defaultCountryCode) === $needle) {
-                    $matches[] = $contact;
-                    break;
+            $candidates = 0;
+
+            foreach ($this->cursor($query) as $contact) {
+                if (++$candidates > self::PHONE_MAX_CANDIDATES) {
+                    throw new TooManyCandidatesException(
+                        message:        'CustomerContactResource::findByPhone(): the search returned more than '
+                                        . self::PHONE_MAX_CANDIDATES . ' candidates; the result would be incomplete.',
+                        candidateLimit: self::PHONE_MAX_CANDIDATES,
+                        requestUrl:     $this->endpoint . '?search=' . rawurlencode($searchNeedle),
+                    );
+                }
+
+                $id = $contact->getId();
+                if ($id === null || isset($matches[$id])) {
+                    continue;
+                }
+
+                foreach ([$contact->getMobile(), $contact->getTelephone(), $contact->getTelefax()] as $stored) {
+                    if ($stored !== null && PhoneNumberNormalizer::normalize($stored, $defaultCountryCode) === $needle) {
+                        $matches[$id] = $contact;
+                        break;
+                    }
                 }
             }
         }
 
-        return $matches;
+        return array_values($matches);
     }
 
     /**

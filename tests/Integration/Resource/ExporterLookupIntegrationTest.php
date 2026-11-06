@@ -19,6 +19,8 @@ use PHPUnit\Framework\Attributes\Group;
  *   DOCBEE_TEST_PHONE               a number stored on at least one contact
  *   DOCBEE_TEST_PHONE_OTHER_FORMAT  a number stored in the other format ("0..." vs. "+49..."),
  *                                   so both stored formats are covered
+ *   DOCBEE_TEST_PHONE_BRACKET_FORMAT a number stored with the trunk zero in brackets
+ *                                   ("+49 (0) ..."), which the server search indexes as "490..."
  */
 #[Group('integration')]
 final class ExporterLookupIntegrationTest extends IntegrationTestCase
@@ -33,6 +35,11 @@ final class ExporterLookupIntegrationTest extends IntegrationTestCase
     public function testFindByPhoneFindsANumberStoredInTheOtherFormat(): void
     {
         $this->assertNumberIsFoundInEveryNotation($this->requiredPhone('DOCBEE_TEST_PHONE_OTHER_FORMAT'));
+    }
+
+    public function testFindByPhoneFindsANumberStoredWithTheTrunkZeroInBrackets(): void
+    {
+        $this->assertNumberIsFoundInEveryNotation($this->requiredPhone('DOCBEE_TEST_PHONE_BRACKET_FORMAT'));
     }
 
     private function requiredPhone(string $env): string

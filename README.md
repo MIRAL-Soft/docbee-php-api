@@ -882,7 +882,12 @@ given number. Several matches are normal (a switchboard number shared by several
   `0751...` as well as `+49751...`; the number without country code and trunk zero finds
   nothing. Stored values containing separators did not occur on the tenant checked, so whether
   the server search finds them is unverified.
-- **No partial answers.** More than `PHONE_MAX_CANDIDATES` (200) search candidates throw
+- **Second search for `(0)`.** The server compares digits only, so a contact stored as
+  `+49 (0) 751 ...` is indexed as `490751...` and not found by `49751...` (live-verified on
+  2026-11-06: only the form with the zero found it). When the number starts with the default
+  country code, `findByPhone()` therefore runs a second search with the trunk zero kept. A
+  German number costs two searches; a contact found by both is returned once.
+- **No partial answers.** More than `PHONE_MAX_CANDIDATES` (200) candidates in one search throw
   `TooManyCandidatesException` instead of returning what was found so far. Numbers with
   fewer than 6 digits are rejected with `InvalidArgumentException`.
 - **Narrow DTOs.** Results carry only `id, customer, customerLocation, name, mobile,
@@ -1436,7 +1441,7 @@ php vendor/bin/phpunit --testsuite Integration --testdox
 - HTTP 404 responses (optional module not installed on the tenant) are also **skipped**.
 - Only read-only (GET) calls are made — live data is never modified.
 - Optional env vars in `.env.test` unlock additional `find($id)` and sub-resource tests (see `tests/.env.test.example` for the full list).
-- `DOCBEE_TEST_PHONE` and `DOCBEE_TEST_PHONE_OTHER_FORMAT` enable the `findByPhone()` tests; set one number stored as `+49...` and one stored as `0...` to cover both stored formats.
+- `DOCBEE_TEST_PHONE`, `DOCBEE_TEST_PHONE_OTHER_FORMAT` and `DOCBEE_TEST_PHONE_BRACKET_FORMAT` enable the `findByPhone()` tests; set one number stored as `0...`, one stored as `+49...` and one stored as `+49 (0) ...` to cover all three stored formats.
 
 ### Write tests (live API, opt-in)
 
