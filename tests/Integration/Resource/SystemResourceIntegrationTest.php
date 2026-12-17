@@ -11,11 +11,14 @@ use miralsoft\docbee\api\DTO\ErrorLogDTO;
 use miralsoft\docbee\api\DTO\MessageTemplateDTO;
 use miralsoft\docbee\api\DTO\NotificationDTO;
 use miralsoft\docbee\api\DTO\RuleEngineActionDTO;
+use miralsoft\docbee\api\DTO\RuleEngineConditionCollectionDTO;
 use miralsoft\docbee\api\DTO\RuleEngineConditionDTO;
 use miralsoft\docbee\api\DTO\RuleEngineReactionDTO;
 use miralsoft\docbee\api\DTO\RuleEngineSettingDTO;
 use miralsoft\docbee\api\DTO\WebhookDTO;
 use miralsoft\docbee\api\DTO\WorkPipeDTO;
+use miralsoft\docbee\api\Exception\AuthenticationException;
+use miralsoft\docbee\api\Query\QueryBuilder;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
@@ -285,5 +288,61 @@ final class SystemResourceIntegrationTest extends IntegrationTestCase
         foreach ($result as $item) {
             $this->assertInstanceOf(RuleEngineSettingDTO::class, $item);
         }
+    }
+
+    // ── Rule-engine condition groups ─────────────────────────────────────────
+    //
+    // These tests do not route through callApi(): it turns a 404 into a skip, which is
+    // how the removal of the flat condition path went unnoticed. Only 403 skips here.
+
+    /** Returns the configured action, or the first one on the tenant. */
+    private function ruleEngineActionIdForGroups(): int
+    {
+        $id = $this->optionalIntEnv('DOCBEE_TEST_RULE_ENGINE_SUB_PARENT_ID');
+        if ($id !== null) {
+            return $id;
+        }
+        try {
+            $actions = $this->client->ruleEngineActions()->list(QueryBuilder::new()->limit(1));
+        } catch (AuthenticationException) {
+            $this->markTestSkipped('API returned HTTP 403 for rule-engine actions on this tenant.');
+        }
+        if ($actions === []) {
+            $this->markTestSkipped('The tenant has no rule-engine action.');
+        }
+        return (int) $actions[0]->getId();
+    }
+
+    public function testRuleEngineActionHasExactlyOneRootConditionGroup(): void
+    {
+        $actionId = $this->ruleEngineActionIdForGroups();
+
+        $groups = $this->client->ruleEngineConditionCollections($actionId)->listAll();
+        $roots  = array_values(array_filter($groups, fn(RuleEngineConditionCollectionDTO $g) => $g->isRoot()));
+
+        $this->assertCount(1, $roots);
+        $this->assertSame($roots[0]->getId(), $this->client->ruleEngineConditionCollections($actionId)->rootId());
+        $this->assertSame(
+            $roots[0]->getId(),
+            $this->client->ruleEngineActions()->find($actionId, ['conditionCollection'])->getConditionCollection()
+        );
+    }
+
+    public function testRuleEngineConditionsWithoutGroupIdAreTheRootGroupsConditions(): void
+    {
+        $actionId = $this->ruleEngineActionIdForGroups();
+        $rootId   = $this->client->ruleEngineConditionCollections($actionId)->rootId();
+        $root     = $this->client->ruleEngineConditionCollections($actionId)->find($rootId, ['id', 'conditions']);
+
+        $viaDefault = $this->client->ruleEngineConditions($actionId)->listAll();
+        $viaGroup   = $this->client->ruleEngineConditions($actionId, $rootId)->listAll();
+
+        $ids = static fn(array $items): array => array_map(fn(RuleEngineConditionDTO $c) => $c->getId(), $items);
+        $this->assertSame($ids($viaGroup), $ids($viaDefault));
+        $expected = $root->getConditions() ?? [];
+        $actual   = $ids($viaDefault);
+        sort($expected);
+        sort($actual);
+        $this->assertSame($expected, $actual);
     }
 }

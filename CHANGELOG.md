@@ -8,8 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Rule-engine conditions now live in condition groups.** Docbee removed
+  `ruleEngineAction/{id}/condition`; it answers 404, so `ruleEngineConditions($actionId)` failed
+  on every call. Conditions are now read and written under
+  `ruleEngineAction/{id}/conditionCollection/{groupId}/condition`. `ruleEngineConditions()` takes
+  an optional group ID. Without it, the resource uses the action's root group, which it looks up
+  with one extra request, so existing calls work again for actions without subgroups. Conditions
+  in subgroups need the group ID.
+
 ### Added
 
+- `ruleEngineConditionCollections($actionId)` with `RuleEngineConditionCollectionDTO` (`type` AND/OR,
+  `superordinate`, `treeLevel`, `conditions`, `isRoot()`) and `rootId()`.
 - `RuleEngineActionDTO`: `getConditionCollection()`, `getConditionCollections()`,
   `isTimeTriggered()`, `isTriggerAvailable()`, `getTriggerInactiveModules()`.
 - `RuleEngineConditionDTO::isTimeBound()`; `RuleEngineReactionDTO::isTypeAvailable()` and
