@@ -73,6 +73,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `messages()` reads Docbee's outgoing message log: `list()`, `listAll()`, `cursor()`, `count()`,
   `find()`, `failed()` and `resend()`, with `CommunicationMessageDTO`. `create()`, `update()` and
   `delete()` throw `BadMethodCallException` without sending a request. `sendMail()` is unchanged.
+- `ticketMessageDrafts($ticketId)` and `documentMessageDrafts($documentId)`: message drafts with
+  `TicketMessageDraftDTO`.
 
 ### Deprecated
 

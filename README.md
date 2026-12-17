@@ -214,6 +214,7 @@ Sub-resources are scoped to a parent record. Each call returns a fresh resource 
 | `$client->dashboardWidgets(int $dashboardId)` | `v1/dashboard/{id}/widget` |
 | `$client->documentConflicts(int $documentId)` | `v1/docBeeDocument/{id}/conflict` |
 | `$client->documentMessages(int $documentId)` | `v1/docBeeDocument/{id}/message` |
+| `$client->documentMessageDrafts(int $documentId)` | `v1/docBeeDocument/{id}/messageDraft` |
 | `$client->docBeeScriptParameters(int $scriptId)` | `v1/docBeeScript/{id}/param` |
 | `$client->paymentProfileMappings(int $paymentProfileId)` | `v1/paymentProfile/{id}/mapping` |
 | `$client->presetValues(int $presetProfileId)` | `v1/presetProfile/{id}/value` |
@@ -232,6 +233,7 @@ Sub-resources are scoped to a parent record. Each call returns a fresh resource 
 | `$client->ticketBoardFilters(int $boardId)` | `v1/ticketBoard/{id}/filter` |
 | `$client->ticketLinks(int $ticketId)` | `v1/ticket/{id}/link` |
 | `$client->ticketMessages(int $ticketId)` | `v1/ticket/{id}/message` |
+| `$client->ticketMessageDrafts(int $ticketId)` | `v1/ticket/{id}/messageDraft` |
 | `$client->documentTravelLogs(int $documentId)` | `v1/docBeeDocument/{id}/travelLog` |
 | `$client->documentTemplateTaskTemplates(int $documentId)` | `v1/docBeeDocumentTemplate/{id}/taskTemplate` |
 | `$client->documentTemplateTaskTemplateMaterials(int $documentId, int $taskTemplateId)` | `v1/docBeeDocumentTemplate/{id}/taskTemplate/{taskTemplateId}/materialTemplate` |
@@ -1240,6 +1242,22 @@ foreach ($client->ticketMessages($ticketId)->cursor() as $msg) {
 
 `original()` exists for ticket and document messages; for a message without an original
 Docbee answers 404.
+
+#### Message drafts
+
+```php
+// The same for documentMessageDrafts($documentId)
+$drafts = $client->ticketMessageDrafts($ticketId);
+$draft  = $drafts->create([
+    'sendMode' => TicketMessageDraftDTO::SEND_MODE_POKE,   // POKE, RESPOND or FORWARD
+    'content'  => '<p>Draft text</p>',
+    'internal' => true,
+]);
+$drafts->update($draft->getId(), ['subject' => 'Update']);
+$drafts->delete($draft->getId());
+```
+
+A draft is not sent by the API.
 
 #### Outgoing message log
 
