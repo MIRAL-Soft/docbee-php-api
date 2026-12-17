@@ -58,6 +58,7 @@ use miralsoft\docbee\api\Resource\ProtocolTemplateResource;
 use miralsoft\docbee\api\Resource\QueueResource;
 use miralsoft\docbee\api\Resource\RequestTypeResource;
 use miralsoft\docbee\api\Resource\RuleEngineActionResource;
+use miralsoft\docbee\api\Resource\RuleEngineTriggerResource;
 use miralsoft\docbee\api\Resource\SelectionCategoryResource;
 use miralsoft\docbee\api\Resource\ServiceProviderResource;
 use miralsoft\docbee\api\Resource\ServiceProviderUserResource;
@@ -175,6 +176,7 @@ final class DocbeeClient
     private ?QueueResource $queues               = null;
     private ?RequestTypeResource $requestTypes         = null;
     private ?RuleEngineActionResource $ruleEngineActions    = null;
+    private ?RuleEngineTriggerResource $ruleEngineTriggers   = null;
     private ?SelectionCategoryResource $selectionCategories  = null;
     private ?ServiceProviderResource $serviceProviders     = null;
     private ?ServiceProviderUserResource $serviceProviderUsers = null;
@@ -529,6 +531,12 @@ final class DocbeeClient
     public function ruleEngineActions(): RuleEngineActionResource
     {
         return $this->ruleEngineActions ??= new RuleEngineActionResource($this->http);
+    }
+
+    /** Returns the read-only catalogue of rule engine triggers and their reaction types. */
+    public function ruleEngineTriggers(): RuleEngineTriggerResource
+    {
+        return $this->ruleEngineTriggers ??= new RuleEngineTriggerResource($this->http);
     }
 
     /** Returns the selection category resource handler. */
