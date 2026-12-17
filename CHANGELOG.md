@@ -22,6 +22,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - `ruleEngineConditionCollections($actionId)` with `RuleEngineConditionCollectionDTO` (`type` AND/OR,
   `superordinate`, `treeLevel`, `conditions`, `isRoot()`) and `rootId()`.
+- `ruleEngineTriggers()`: read-only catalogue of triggers (`list()`, `find()`) and the reaction types
+  of a trigger (`reactionTypes()`, `findReactionType()`), with `RuleEngineTriggerDTO` and
+  `RuleEngineReactionTypeDTO`. Their identifiers are string keys, read with `getKey()`.
 - `RuleEngineActionDTO`: `getConditionCollection()`, `getConditionCollections()`,
   `isTimeTriggered()`, `isTriggerAvailable()`, `getTriggerInactiveModules()`.
 - `RuleEngineConditionDTO::isTimeBound()`; `RuleEngineReactionDTO::isTypeAvailable()` and

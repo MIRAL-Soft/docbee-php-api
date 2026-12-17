@@ -14,7 +14,9 @@ use miralsoft\docbee\api\DTO\RuleEngineActionDTO;
 use miralsoft\docbee\api\DTO\RuleEngineConditionCollectionDTO;
 use miralsoft\docbee\api\DTO\RuleEngineConditionDTO;
 use miralsoft\docbee\api\DTO\RuleEngineReactionDTO;
+use miralsoft\docbee\api\DTO\RuleEngineReactionTypeDTO;
 use miralsoft\docbee\api\DTO\RuleEngineSettingDTO;
+use miralsoft\docbee\api\DTO\RuleEngineTriggerDTO;
 use miralsoft\docbee\api\DTO\WebhookDTO;
 use miralsoft\docbee\api\DTO\WorkPipeDTO;
 use miralsoft\docbee\api\Exception\AuthenticationException;
@@ -290,7 +292,7 @@ final class SystemResourceIntegrationTest extends IntegrationTestCase
         }
     }
 
-    // ── Rule-engine condition groups ─────────────────────────────────────────
+    // ── Rule-engine condition groups and triggers ─────────────────────────────
     //
     // These tests do not route through callApi(): it turns a 404 into a skip, which is
     // how the removal of the flat condition path went unnoticed. Only 403 skips here.
@@ -344,5 +346,32 @@ final class SystemResourceIntegrationTest extends IntegrationTestCase
         sort($expected);
         sort($actual);
         $this->assertSame($expected, $actual);
+    }
+
+    public function testRuleEngineTriggersAndTheirReactionTypes(): void
+    {
+        try {
+            $triggers = $this->client->ruleEngineTriggers()->list();
+        } catch (AuthenticationException) {
+            $this->markTestSkipped('API returned HTTP 403 for rule-engine triggers on this tenant.');
+        }
+        $this->assertNotEmpty($triggers);
+        foreach ($triggers as $trigger) {
+            $this->assertInstanceOf(RuleEngineTriggerDTO::class, $trigger);
+            $this->assertNotSame('', (string) $trigger->getKey());
+        }
+
+        $key = (string) $triggers[0]->getKey();
+        $this->assertSame($key, $this->client->ruleEngineTriggers()->find($key)->getKey());
+
+        $types = $this->client->ruleEngineTriggers()->reactionTypes($key);
+        foreach ($types as $type) {
+            $this->assertInstanceOf(RuleEngineReactionTypeDTO::class, $type);
+        }
+        if ($types !== []) {
+            $typeKey = (string) $types[0]->getKey();
+            $found   = $this->client->ruleEngineTriggers()->findReactionType($key, $typeKey);
+            $this->assertSame($typeKey, $found->getKey());
+        }
     }
 }
