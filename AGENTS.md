@@ -1,6 +1,7 @@
 # Working on docbee-php-api
 
-This repository is `docbee-php-api`, a PHP client library for the Docbee REST API, published on Packagist as `miralsoft/docbee-api`.
+This repository is `docbee-php-api`, a PHP client library for the Docbee REST API, published on
+Packagist as `miralsoft/docbee-api`.
 
 The rules for every contribution, human or assisted, are in `CONTRIBUTING.md`: how to build and
 test, the coding standard, what a pull request needs, and what this project does not accept. Read
