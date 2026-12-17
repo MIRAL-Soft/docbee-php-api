@@ -153,10 +153,10 @@ final class SubResourceTest extends TestCase
         $this->http
             ->expects($this->once())
             ->method('get')
-            ->with($this->stringContains('ruleEngineAction/4/condition'))
-            ->willReturn(['totalCount' => 0, 'ruleEngineCondition' => []]);
+            ->with($this->stringContains('ruleEngineAction/4/conditionCollection/7/condition'))
+            ->willReturn(['totalCount' => 0, 'condition' => []]);
 
-        (new RuleEngineConditionResource($this->http, 4))->list();
+        (new RuleEngineConditionResource($this->http, 4, 7))->list();
     }
 
     public function testSelectionValueEndpointContainsParentId(): void
