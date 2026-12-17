@@ -1224,6 +1224,20 @@ $msg = $msgs->add('Bitte nicht verrechnen.', internal: true);
 > **Note:** There is no message/comment endpoint for document tasks
 > (`/docBeeDocumentTask/{id}/message`). The Docbee API spec does not expose this resource.
 
+#### Originals and plain text
+
+```php
+foreach ($client->ticketMessages($ticketId)->cursor() as $msg) {
+    $text = $msg->getPlainTextContent();   // content without HTML
+    if ($msg->hasOriginal()) {             // e.g. a received e-mail
+        $html = $client->ticketMessages($ticketId)->original($msg->getId());
+    }
+}
+```
+
+`original()` exists for ticket and document messages; for a message without an original
+Docbee answers 404.
+
 ### Users
 
 ```php

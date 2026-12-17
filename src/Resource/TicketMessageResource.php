@@ -141,4 +141,22 @@ final class TicketMessageResource extends AbstractResource
     {
         return $this->count();
     }
+
+    /**
+     * Returns the received original of a message as HTML (`GET .../message/{id}/original`):
+     * for an incoming e-mail its HTML body, otherwise its text body as HTML.
+     *
+     * Only messages with {@see \miralsoft\docbee\api\DTO\TicketMessageDTO::hasOriginal()} true have one;
+     * for others Docbee answers 404.
+     *
+     * @throws \miralsoft\docbee\api\Exception\NotFoundException when the message has no original.
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function original(int $messageId): string
+    {
+        $response = $this->http->get("{$this->endpoint}/{$messageId}/original");
+        $html     = $response['html'] ?? null;
+
+        return is_string($html) ? $html : '';
+    }
 }

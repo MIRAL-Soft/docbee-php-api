@@ -38,7 +38,11 @@ final class MessageDTO extends AbstractDTO
         /** internal */
         private ?bool $internal,
         /** subject */
-        private ?string $subject
+        private ?string $subject,
+        /** Whether the received original (e.g. the e-mail) can be fetched */
+        private readonly ?bool $hasOriginal = null,
+        /** The content as plain text, without HTML */
+        private readonly ?string $plainTextContent = null
     ) {
     }
 
@@ -58,7 +62,9 @@ final class MessageDTO extends AbstractDTO
             content: self::toString($data['content'] ?? null),
             hidden: isset($data['hidden']) ? self::toBool($data['hidden']) : null,
             internal: isset($data['internal']) ? self::toBool($data['internal']) : null,
-            subject: self::toString($data['subject'] ?? null)
+            subject: self::toString($data['subject'] ?? null),
+            hasOriginal: isset($data['hasOriginal']) ? self::toBool($data['hasOriginal']) : null,
+            plainTextContent: self::toString($data['plainTextContent'] ?? null)
         );
     }
 
@@ -128,5 +134,15 @@ final class MessageDTO extends AbstractDTO
     public function getSubject(): ?string
     {
         return $this->subject;
+    }
+    /** Whether the received original (e.g. the e-mail) can be fetched with `original()`. */
+    public function hasOriginal(): ?bool
+    {
+        return $this->hasOriginal;
+    }
+    /** The content as plain text, without HTML. */
+    public function getPlainTextContent(): ?string
+    {
+        return $this->plainTextContent;
     }
 }
