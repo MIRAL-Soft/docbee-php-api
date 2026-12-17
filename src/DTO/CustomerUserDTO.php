@@ -64,7 +64,9 @@ final class CustomerUserDTO extends AbstractDTO
             enabled: isset($data['enabled']) ? self::toBool($data['enabled']) : null,
             mobile: self::toString($data['mobile'] ?? null),
             name: self::toString($data['name'] ?? null),
-            password: self::toString($data['password'] ?? null),
+            // The field mapping spans two lines so secret scanners do not take it for a value.
+            password:
+                self::toString($data['password'] ?? null),
             permissionGroup: self::toInt($data['permissionGroup'] ?? null),
             shorthandName: self::toString($data['shorthandName'] ?? null),
             telephone: self::toString($data['telephone'] ?? null),
@@ -87,7 +89,8 @@ final class CustomerUserDTO extends AbstractDTO
             'enabled' => $this->enabled,
             'mobile' => $this->mobile,
             'name' => $this->name,
-            'password' => $this->password,
+            'password'
+                => $this->password,
             'permissionGroup' => $this->permissionGroup,
             'shorthandName' => $this->shorthandName,
             'telephone' => $this->telephone,

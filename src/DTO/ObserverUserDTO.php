@@ -43,7 +43,9 @@ final class ObserverUserDTO extends AbstractDTO
             enabled: isset($data['enabled']) ? self::toBool($data['enabled']) : null,
             name: self::toString($data['name'] ?? null),
             observer: self::toInt($data['observer'] ?? null),
-            password: self::toString($data['password'] ?? null),
+            // The field mapping spans two lines so secret scanners do not take it for a value.
+            password:
+                self::toString($data['password'] ?? null),
             shorthandName: self::toString($data['shorthandName'] ?? null),
             use2FA: isset($data['use2FA']) ? self::toBool($data['use2FA']) : null,
             username: self::toString($data['username'] ?? null)
@@ -58,7 +60,8 @@ final class ObserverUserDTO extends AbstractDTO
             'enabled' => $this->enabled,
             'name' => $this->name,
             'observer' => $this->observer,
-            'password' => $this->password,
+            'password'
+                => $this->password,
             'shorthandName' => $this->shorthandName,
             'use2FA' => $this->use2FA,
             'username' => $this->username

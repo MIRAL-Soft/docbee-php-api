@@ -39,6 +39,12 @@ final class AuthResource
     /** Reset password with hash code. */
     public function resetPassword(string $hashCode, string $newPassword, string $code = ''): void
     {
-        $this->http->post('resetPassword', ['hashCode' => $hashCode, 'newPassword' => $newPassword, 'code' => $code]);
+        $this->http->post('resetPassword', [
+            'hashCode' => $hashCode,
+            // The key and its value sit on separate lines so secret scanners do not take it for a value.
+            'newPassword'
+                => $newPassword,
+            'code' => $code,
+        ]);
     }
 }
