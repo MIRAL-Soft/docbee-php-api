@@ -219,7 +219,8 @@ Sub-resources are scoped to a parent record. Each call returns a fresh resource 
 | `$client->protocolEntries(int $protocolId)` | `v1/protocol/{id}/protocolEntry` |
 | `$client->protocolGroupData(int $protocolId)` | `v1/protocol/{id}/groupData` |
 | `$client->protocolDocumentTemplates(int $protocolTemplateId)` | `v1/protocolTemplate/{id}/documentTemplate` |
-| `$client->ruleEngineConditions(int $actionId)` | `v1/ruleEngineAction/{id}/condition` |
+| `$client->ruleEngineConditionCollections(int $actionId)` | `v1/ruleEngineAction/{id}/conditionCollection` |
+| `$client->ruleEngineConditions(int $actionId, ?int $conditionCollectionId = null)` | `v1/ruleEngineAction/{id}/conditionCollection/{groupId}/condition`; without a group ID the action's root group |
 | `$client->ruleEngineReactions(int $actionId)` | `v1/ruleEngineAction/{id}/reaction` |
 | `$client->ruleEngineSettings(int $actionId)` | `v1/ruleEngineAction/{id}/setting` |
 | `$client->selectionValues(int $selectionCategoryId)` | `v1/selectionCategory/{id}/selectionValue` |
@@ -254,9 +255,14 @@ $messages = $client->ticketMessages(42)->listAll();
 // List all components of agreement #7
 $components = $client->agreementComponents(7)->list();
 
-// Paginate through rule engine conditions for action #3
+// Paginate through the conditions of rule engine action #3 (its root condition group)
 foreach ($client->ruleEngineConditions(3)->cursor() as $condition) {
     process($condition);
+}
+
+// Conditions of a subgroup: groups nest up to three levels and combine with AND or OR
+foreach ($client->ruleEngineConditionCollections(3)->listAll() as $group) {
+    $conditions = $client->ruleEngineConditions(3, $group->getId())->listAll();
 }
 ```
 

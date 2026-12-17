@@ -826,11 +826,34 @@ final class DocbeeClient
     }
 
     /**
-     * Returns the rule engine condition resource for a specific rule engine action.
+     * Returns the condition resource for one condition group of a rule engine action.
+     *
+     * Docbee keeps the conditions of an action in condition groups. Pass the group ID
+     * (see {@see ruleEngineConditionCollections()}). Without it, the resource uses the
+     * action's root group and reads its ID with one extra request; that keeps code
+     * written for the former flat condition list working for actions without subgroups.
+     *
+     * @throws \miralsoft\docbee\api\Exception\NotFoundException when no group ID is given
+     *         and the action has no root group.
      */
-    public function ruleEngineConditions(int $actionId): \miralsoft\docbee\api\Resource\RuleEngineConditionResource
-    {
-        return new \miralsoft\docbee\api\Resource\RuleEngineConditionResource($this->http, $actionId);
+    public function ruleEngineConditions(
+        int $actionId,
+        ?int $conditionCollectionId = null,
+    ): \miralsoft\docbee\api\Resource\RuleEngineConditionResource {
+        return new \miralsoft\docbee\api\Resource\RuleEngineConditionResource(
+            $this->http,
+            $actionId,
+            $conditionCollectionId
+        );
+    }
+
+    /**
+     * Returns the condition group resource for a specific rule engine action.
+     */
+    public function ruleEngineConditionCollections(
+        int $actionId,
+    ): \miralsoft\docbee\api\Resource\RuleEngineConditionCollectionResource {
+        return new \miralsoft\docbee\api\Resource\RuleEngineConditionCollectionResource($this->http, $actionId);
     }
 
     /**
