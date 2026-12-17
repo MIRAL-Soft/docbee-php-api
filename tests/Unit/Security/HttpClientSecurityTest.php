@@ -34,7 +34,7 @@ final class HttpClientSecurityTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->config = new DocbeeConfig(tenant: 'testco', token: 'super-secret-token');
+        $this->config = new DocbeeConfig(tenant: 'testco', token: 'hidden-tok-42');
     }
 
     // -------------------------------------------------------------------------
@@ -74,7 +74,7 @@ final class HttpClientSecurityTest extends TestCase
         $this->assertCount(1, $history);
         $authHeader = $history[0]['request']->getHeaderLine('Authorization');
         $this->assertStringStartsWith('Bearer ', $authHeader);
-        $this->assertStringContainsString('super-secret-token', $authHeader);
+        $this->assertStringContainsString('hidden-tok-42', $authHeader);
     }
 
     public function testPostRequestIncludesBearerAuthorizationHeader(): void
@@ -149,7 +149,7 @@ final class HttpClientSecurityTest extends TestCase
     public function testConnectExceptionDoesNotLeakTokenInMessage(): void
     {
         $connectException = new ConnectException(
-            'cURL error 6: Could not resolve host: testco.docbee.com (token=super-secret-token)',
+            'cURL error 6: Could not resolve host: testco.docbee.com (token=hidden-tok-42)',
             new Request('GET', 'https://testco.docbee.com/restApi/v1/ticket'),
         );
 
@@ -161,7 +161,7 @@ final class HttpClientSecurityTest extends TestCase
             $this->fail('Expected DocbeeApiException.');
         } catch (DocbeeApiException $e) {
             $this->assertStringNotContainsString(
-                'super-secret-token',
+                'hidden-tok-42',
                 $e->getMessage(),
                 'The exception message must not expose the API token.'
             );

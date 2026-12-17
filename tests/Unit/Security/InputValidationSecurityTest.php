@@ -128,18 +128,18 @@ final class InputValidationSecurityTest extends TestCase
 
     public function testTokenIsNotExposedViaDebugInfo(): void
     {
-        $config    = new DocbeeConfig(tenant: 'acme', token: 'super-secret-12345');
+        $config    = new DocbeeConfig(tenant: 'acme', token: 'secret-12345');
         $debugInfo = $config->__debugInfo();
 
         $this->assertArrayHasKey('token', $debugInfo);
         $this->assertSame('***REDACTED***', $debugInfo['token']);
-        $this->assertStringNotContainsString('super-secret-12345', implode('', $debugInfo));
+        $this->assertStringNotContainsString('secret-12345', implode('', $debugInfo));
     }
 
     public function testTokenIsNotExposedInBaseUrl(): void
     {
-        $config = new DocbeeConfig(tenant: 'acme', token: 'super-secret-12345');
-        $this->assertStringNotContainsString('super-secret-12345', $config->getBaseUrl());
+        $config = new DocbeeConfig(tenant: 'acme', token: 'secret-12345');
+        $this->assertStringNotContainsString('secret-12345', $config->getBaseUrl());
     }
 
     public function testEmptyTokenIsRejected(): void
