@@ -550,5 +550,5 @@ local.properties
 bin/diagnose-*.php
 
 # Local tool state
-.claude/
+/.idea/
 .phpunit.result.cache
