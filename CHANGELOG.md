@@ -8,6 +8,45 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+---
+
+## [2.0.0] - 2026-12-17
+
+The first tagged release of the rewrite and the first release cut from `main`. 2.0.0 is not
+compatible with 1.x. Until this release the rewrite was available only as the development branch
+`dev-DocbeeAPIv2`; the sections below record its development, newest first. Projects requiring
+that branch should switch to `^2.0`.
+
+### Release preparation (2026-12) - consumer notes
+
+1. **MIT licence.** `LICENSE` has always said MIT; `composer.json` and the README said
+   proprietary and now say MIT as well.
+2. **Higher minimum versions** of `guzzlehttp/guzzle` (^7.19.1) and `guzzlehttp/psr7` (^2.13.4).
+   With ^7.0 a project could resolve versions with 20 published security advisories, two of
+   them rated high.
+3. **Smaller package.** The installed package holds `src/`, `composer.json` and the user
+   documentation; tests, development tools, CI files and configuration for development are
+   left out (`.gitattributes`).
+4. **Coding standard.** The code is formatted to PSR-12. Formatting only, no behaviour changes.
+
+### Added
+- `composer check` runs every check (validation, PSR-12, PHPStan level 8, unit tests, dependency
+  audit); `composer cs` and `composer cs:fix` for the coding standard.
+- `CONTRIBUTING.md`, `SECURITY.md` (supported versions, private reporting) and `RELEASING.md`.
+- README: supported versions, what the library does not do, and a note that it is independent of
+  Docbee.
+
+### Changed
+- `composer.lock` is committed for development and CI; consumers are not affected.
+- CI pins its actions to commit digests, checks PSR-12, audits the dependencies, fails on skipped
+  unit tests, and runs the unit suite with the newest and the lowest dependency versions.
+- The API compatibility checks run instead of always being skipped: the offline checks in the
+  unit suite, the comparison with the live specification in the integration suite.
+- `composer analyse` no longer runs into Composer's process timeout.
+
+### Removed
+- Committed IDE project files and two one-shot codemod scripts in `bin/`.
+
 ### WhatsApp exporter support (2026-11) - consumer notes
 
 Additions for the WhatsApp DocBee exporter. Existing method signatures are unchanged; every
@@ -961,7 +1000,7 @@ should be aware of these **behavioral changes**:
   - `DocumentResource`: `filterEq('ticket', $ticketId)` is silently ignored by the API;
     workaround documented (fetch by customer, filter client-side).
 
----
+### API coverage and compatibility checker (2026-03)
 
 - **Complete API coverage**: 98 new DTO classes and 93 new Resource classes covering every
   endpoint in the Docbee OpenAPI specification (v1).
@@ -1019,10 +1058,10 @@ should be aware of these **behavioral changes**:
 
 ---
 
-## [2.0.0] - 2026-01-xx
+### Initial rewrite (2026-01)
 
-> Complete rewrite. Replaces the original procedural API wrappers with a professional,
-> layered architecture.
+> Complete rewrite. Replaces the original procedural API wrappers with a layered
+> architecture.
 
 ### Added
 - `AbstractResource` base class providing `find()`, `list()`, `listAll()`, `cursor()`,
@@ -1062,6 +1101,12 @@ should be aware of these **behavioral changes**:
 
 ---
 
-## [1.x] - Pre-rewrite
+## [1.0.0] - 2024-07-19
 
-Original implementation using direct procedural API wrappers. Not versioned formally.
+The original implementation with procedural API wrappers. Its last change dates from
+2024-07-19; it was tagged as 1.0.0 on 2026-12-17 so that it can still be named. Superseded by
+2.0.0 and no longer maintained.
+
+[Unreleased]: https://github.com/MIRAL-Soft/docbee-php-api/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/MIRAL-Soft/docbee-php-api/compare/v1.0.0...v2.0.0
+[1.0.0]: https://github.com/MIRAL-Soft/docbee-php-api/releases/tag/v1.0.0
