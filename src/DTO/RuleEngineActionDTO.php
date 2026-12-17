@@ -17,7 +17,7 @@ final class RuleEngineActionDTO extends AbstractDTO
         /** active */
         private ?bool $active,
         /**
-         * conditions
+         * conditions; Docbee no longer sends this field, see {@see getConditions()}
          * @var array<int|string, mixed>|null
          */
         private ?array $conditions,
@@ -37,7 +37,23 @@ final class RuleEngineActionDTO extends AbstractDTO
          */
         private ?array $settings,
         /** trigger */
-        private ?string $trigger
+        private ?string $trigger,
+        /** ID of the root condition group */
+        private readonly ?int $conditionCollection = null,
+        /**
+         * IDs of all condition groups of the action
+         * @var array<int, int>|null
+         */
+        private readonly ?array $conditionCollections = null,
+        /** Whether the trigger fires on a schedule instead of on an event */
+        private readonly ?bool $timeTriggered = null,
+        /** Whether the modules the trigger needs are active on this tenant */
+        private readonly ?bool $triggerAvailable = null,
+        /**
+         * Modules the trigger needs that are not active
+         * @var array<int, string>|null
+         */
+        private readonly ?array $triggerInactiveModules = null
     ) {
     }
 
@@ -54,7 +70,16 @@ final class RuleEngineActionDTO extends AbstractDTO
             reactions: isset($data['reactions']) && is_array($data['reactions']) ? $data['reactions'] : null,
             recurrence: $data['recurrence'] ?? null,
             settings: isset($data['settings']) && is_array($data['settings']) ? $data['settings'] : null,
-            trigger: self::toString($data['trigger'] ?? null)
+            trigger: self::toString($data['trigger'] ?? null),
+            conditionCollection: self::toInt($data['conditionCollection'] ?? null),
+            conditionCollections: isset($data['conditionCollections']) && is_array($data['conditionCollections'])
+                ? array_values(array_map('intval', $data['conditionCollections']))
+                : null,
+            timeTriggered: isset($data['timeTriggered']) ? self::toBool($data['timeTriggered']) : null,
+            triggerAvailable: isset($data['triggerAvailable']) ? self::toBool($data['triggerAvailable']) : null,
+            triggerInactiveModules: isset($data['triggerInactiveModules']) && is_array($data['triggerInactiveModules'])
+                ? array_values(array_map('strval', $data['triggerInactiveModules']))
+                : null
         );
     }
 
@@ -87,6 +112,11 @@ final class RuleEngineActionDTO extends AbstractDTO
     }
     /**
      * @return array<int|string, mixed>|null
+     *
+     * @deprecated Docbee replaced the flat condition list with condition groups and no
+     *             longer sends this field, so this returns null for current data. Use
+     *             {@see getConditionCollection()} and
+     *             `$client->ruleEngineConditions($actionId, $groupId)` instead.
      */
     public function getConditions(): ?array
     {
@@ -121,5 +151,34 @@ final class RuleEngineActionDTO extends AbstractDTO
     public function getTrigger(): ?string
     {
         return $this->trigger;
+    }
+    /** ID of the root condition group. */
+    public function getConditionCollection(): ?int
+    {
+        return $this->conditionCollection;
+    }
+    /**
+     * IDs of all condition groups of the action.
+     *
+     * @return array<int, int>|null
+     */
+    public function getConditionCollections(): ?array
+    {
+        return $this->conditionCollections;
+    }
+    public function isTimeTriggered(): ?bool
+    {
+        return $this->timeTriggered;
+    }
+    public function isTriggerAvailable(): ?bool
+    {
+        return $this->triggerAvailable;
+    }
+    /**
+     * @return array<int, string>|null
+     */
+    public function getTriggerInactiveModules(): ?array
+    {
+        return $this->triggerInactiveModules;
     }
 }

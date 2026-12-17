@@ -19,7 +19,14 @@ final class RuleEngineReactionDTO extends AbstractDTO
          */
         private ?array $data,
         /** type */
-        private ?string $type
+        private ?string $type,
+        /** Whether the modules the reaction type needs are active on this tenant */
+        private readonly ?bool $typeAvailable = null,
+        /**
+         * Modules the reaction type needs that are not active
+         * @var array<int, string>|null
+         */
+        private readonly ?array $typeInactiveModules = null
     ) {
     }
 
@@ -30,7 +37,11 @@ final class RuleEngineReactionDTO extends AbstractDTO
             id: self::toInt($data['id'] ?? null),
             link: self::toString($data['link'] ?? null),
             data: isset($data['data']) && is_array($data['data']) ? $data['data'] : null,
-            type: self::toString($data['type'] ?? null)
+            type: self::toString($data['type'] ?? null),
+            typeAvailable: isset($data['typeAvailable']) ? self::toBool($data['typeAvailable']) : null,
+            typeInactiveModules: isset($data['typeInactiveModules']) && is_array($data['typeInactiveModules'])
+                ? array_values(array_map('strval', $data['typeInactiveModules']))
+                : null
         );
     }
 
@@ -61,5 +72,16 @@ final class RuleEngineReactionDTO extends AbstractDTO
     public function getType(): ?string
     {
         return $this->type;
+    }
+    public function isTypeAvailable(): ?bool
+    {
+        return $this->typeAvailable;
+    }
+    /**
+     * @return array<int, string>|null
+     */
+    public function getTypeInactiveModules(): ?array
+    {
+        return $this->typeInactiveModules;
     }
 }
