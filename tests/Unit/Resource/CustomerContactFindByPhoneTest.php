@@ -181,7 +181,7 @@ final class CustomerContactFindByPhoneTest extends TestCase
             $this->fail('Expected TooManyCandidatesException.');
         } catch (TooManyCandidatesException $e) {
             $this->assertSame(CustomerContactResource::PHONE_MAX_CANDIDATES, $e->getCandidateLimit());
-            $this->assertStringNotContainsString('751123456', $e->getRequestUrl(), 'S-10: the number must be redacted.');
+            $this->assertStringNotContainsString('751123456', $e->getRequestUrl(), 'The number must be redacted.');
             $this->assertStringNotContainsString('751123456', $e->getMessage());
         }
     }

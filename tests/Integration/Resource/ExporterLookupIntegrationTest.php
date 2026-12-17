@@ -55,7 +55,7 @@ final class ExporterLookupIntegrationTest extends IntegrationTestCase
     {
         $international = PhoneNumberNormalizer::normalize($phone);
         // Plain boolean assertions on purpose: assertStringStartsWith/assertContains would
-        // print the phone numbers into the test output when they fail (S-10).
+        // print the phone numbers into the test output when they fail, and phone numbers must stay out of logs.
         $this->assertTrue(str_starts_with($international, '49'), 'The test numbers are expected to be German numbers.');
         $national = '0' . substr($international, 2);
 

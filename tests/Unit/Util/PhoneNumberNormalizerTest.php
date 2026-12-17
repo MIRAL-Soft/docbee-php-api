@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * Tests for {@see PhoneNumberNormalizer}.
  *
- * Where the values come from (T-07): the stored formats "+49" followed by digits and
+ * Where the values come from: the stored formats "+49" followed by digits and
  * "0" followed by digits were read on 2026-11-05 from the live tenant (format classes
  * only) and from the phone normaliser of the weclapp exporter, which writes those two
  * forms into Docbee; "49" followed by digits is the form the WhatsApp exporter passes

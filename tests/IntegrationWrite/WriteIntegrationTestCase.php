@@ -86,7 +86,7 @@ abstract class WriteIntegrationTestCase extends TestCase
     }
 
     /**
-     * Guard before deleting something a test created (S-06): the text must carry the
+     * Guard before deleting something a test created: the text must carry the
      * prefix and the test ticket must still belong to the test customer.
      */
     protected function assertOwnTestData(?string $text, string $what): void

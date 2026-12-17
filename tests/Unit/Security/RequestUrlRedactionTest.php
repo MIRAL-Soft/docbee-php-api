@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 
 /**
- * S-10: search terms and filter values must not leave the library in clear text,
+ * Search terms and filter values must not leave the library in clear text,
  * neither through the request log nor through an exception.
  */
 final class RequestUrlRedactionTest extends TestCase
