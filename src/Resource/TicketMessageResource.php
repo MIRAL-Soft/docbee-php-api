@@ -27,7 +27,7 @@ use miralsoft\docbee\api\DTO\TicketMessageDTO;
  * }
  *
  * // Add an internal comment
- * $client->ticketMessages($ticketId)->add('Kunde angerufen.', internal: true);
+ * $client->ticketMessages($ticketId)->add('Called the customer.', internal: true);
  *
  * // Add an internal comment with an uploaded file attached
  * $file = $client->files()->uploadContents($bytes, 'voice-note.ogg', 'audio/ogg');

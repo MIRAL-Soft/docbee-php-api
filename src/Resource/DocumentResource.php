@@ -718,7 +718,7 @@ final class DocumentResource extends AbstractResource
      * The export format depends on the profile configuration in Docbee.
      *
      * ```php
-     * // Sammelreport für alle freigegebenen Leistungen eines Vorgangs:
+     * // Combined report of all released services of a ticket:
      * $ids = array_map(fn($d) => $d->getId(), $approvedDocs);
      * $pdf = $client->documents()->exportByIds($profileId, $ids);
      * file_put_contents('abrechnung.pdf', $pdf);
