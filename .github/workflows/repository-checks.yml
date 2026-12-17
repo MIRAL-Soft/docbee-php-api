@@ -30,8 +30,11 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       # One identity per line, `Name <email>`. A GitHub noreply address is recommended.
+      # The second line is the identity GitHub writes as committer when a pull request is merged
+      # in the web interface or with the GitHub CLI.
       MAINTAINERS: |
         MIRAL Soft <20637644+miralsoft@users.noreply.github.com>
+        Michael Tosch <20637644+miralsoft@users.noreply.github.com>
       # Space-separated globs of prose files in which the maintainers add no em-dash. Empty skips
       # the check. `*` also spans a slash, so `*.md` reaches every depth.
       STYLE_GLOBS: '*.md *.php *.yml'
