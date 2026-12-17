@@ -59,6 +59,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `isTimeTriggered()`, `isTriggerAvailable()`, `getTriggerInactiveModules()`.
 - `RuleEngineConditionDTO::isTimeBound()`; `RuleEngineReactionDTO::isTypeAvailable()` and
   `getTypeInactiveModules()`.
+- `original($messageId)` on ticket and document messages: the received original as HTML.
+- `hasOriginal()` and `getPlainTextContent()` on `TicketMessageDTO`, `DocBeeDocumentMessageDTO`
+  and `MessageDTO`.
 
 ### Deprecated
 
