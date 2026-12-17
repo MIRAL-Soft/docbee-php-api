@@ -962,7 +962,7 @@ final class DocbeeClient
 
     // ── Messaging ─────────────────────────────────────────────────────────────
 
-    /** Returns the message resource (e.g. for sending e-mails via sendMail()). */
+    /** Returns the outgoing message log (list, find, failed, resend) and sendMail(). */
     public function messages(): \miralsoft\docbee\api\Resource\MessageResource
     {
         return new \miralsoft\docbee\api\Resource\MessageResource($this->http);
