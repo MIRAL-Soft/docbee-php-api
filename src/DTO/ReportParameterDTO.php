@@ -22,7 +22,8 @@ final class ReportParameterDTO extends AbstractDTO
          * @var array<int|string, mixed>|null ids
          */
         private ?array $ids
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -46,12 +47,27 @@ final class ReportParameterDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getTypeName(): ?string { return $this->typeName; }
-    public function getType(): ?string { return $this->type; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getTypeName(): ?string
+    {
+        return $this->typeName;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getIds(): ?array { return $this->ids; }
+    public function getIds(): ?array
+    {
+        return $this->ids;
+    }
 }

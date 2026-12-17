@@ -18,7 +18,8 @@ final class CustomColorDTO extends AbstractDTO
         private ?string $color,
         /** document status as string in capitals */
         private ?string $documentStatus
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,8 +41,20 @@ final class CustomColorDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getColor(): ?string { return $this->color; }
-    public function getDocumentStatus(): ?string { return $this->documentStatus; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getColor(): ?string
+    {
+        return $this->color;
+    }
+    public function getDocumentStatus(): ?string
+    {
+        return $this->documentStatus;
+    }
 }

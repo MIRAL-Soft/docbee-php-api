@@ -103,19 +103,19 @@ final class WebhookResource extends AbstractResource
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
      */
     public function register(
-        string  $name,
-        string  $type,
-        ?int    $docBeeDocumentTemplate = null,
-        ?int    $ticketTemplate         = null,
-        ?int    $protocolTemplate       = null,
-        bool    $withForm               = false,
-        bool    $withEmail              = false,
-        bool    $withAttachment         = false,
-        ?int    $threshold              = null,
-        string  $successText            = '',
-        string  $redirectUrl            = '',
-        ?int    $redirectWebhook        = null,
-        ?int    $ruleEngineActionId     = null,
+        string $name,
+        string $type,
+        ?int $docBeeDocumentTemplate = null,
+        ?int $ticketTemplate = null,
+        ?int $protocolTemplate = null,
+        bool $withForm = false,
+        bool $withEmail = false,
+        bool $withAttachment = false,
+        ?int $threshold = null,
+        string $successText = '',
+        string $redirectUrl = '',
+        ?int $redirectWebhook = null,
+        ?int $ruleEngineActionId = null,
     ): WebhookDTO {
         if (trim($name) === '') {
             throw new InvalidArgumentException('Webhook name must not be empty.');
@@ -158,12 +158,12 @@ final class WebhookResource extends AbstractResource
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
      */
     public function createLink(
-        int  $webhookId,
-        int  $ownerId,
-        ?int $customerId         = null,
+        int $webhookId,
+        int $ownerId,
+        ?int $customerId = null,
         ?int $customerLocationId = null,
-        ?int $customerContactId  = null,
-        ?int $customerObjectId   = null,
+        ?int $customerContactId = null,
+        ?int $customerObjectId = null,
     ): WebhookLinkDTO {
         $data = array_filter([
             'owner'            => $ownerId,
@@ -202,5 +202,8 @@ final class WebhookResource extends AbstractResource
     /**
      * @return array<string, mixed>
      */
-    public function generateLink(int $webhookId): array { return $this->http->post("webhook/{$webhookId}/generateLink"); }
+    public function generateLink(int $webhookId): array
+    {
+        return $this->http->post("webhook/{$webhookId}/generateLink");
+    }
 }

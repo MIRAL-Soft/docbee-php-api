@@ -19,7 +19,13 @@ final class CostEstimationResource extends AbstractResource
     protected string $listKey  = 'costEstimation';
 
     /** @return array<string, mixed> */
-    public function approve(int $id): array { return $this->http->put("{$this->endpoint}/{$id}/approve", []); }
+    public function approve(int $id): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/approve", []);
+    }
     /** @return array<string, mixed> */
-    public function finish(int $id): array { return $this->http->put("{$this->endpoint}/{$id}/finish", []); }
+    public function finish(int $id): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/finish", []);
+    }
 }

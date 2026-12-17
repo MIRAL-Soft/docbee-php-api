@@ -16,7 +16,8 @@ final class SkillDTO extends AbstractDTO
         private readonly ?string $link,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -36,7 +37,16 @@ final class SkillDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

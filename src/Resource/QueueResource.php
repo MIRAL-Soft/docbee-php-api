@@ -16,6 +16,7 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 final class QueueResource extends AbstractResource
 {
     use NotSearchable;
+
     protected string $endpoint = 'queue';
     protected string $dtoClass = QueueDTO::class;
     protected string $listKey  = 'queue';
@@ -24,5 +25,8 @@ final class QueueResource extends AbstractResource
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function guess(array $data): array { return $this->http->post("{$this->endpoint}/guess", $data); }
+    public function guess(array $data): array
+    {
+        return $this->http->post("{$this->endpoint}/guess", $data);
+    }
 }

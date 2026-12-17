@@ -28,7 +28,8 @@ final class ProtocolTemplateConditionDTO extends AbstractDTO
         private ?int $customField,
         /** value */
         private ?string $value
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -59,13 +60,40 @@ final class ProtocolTemplateConditionDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCustomFieldType(): ?string { return $this->customFieldType; }
-    public function getType(): ?string { return $this->type; }
-    public function getComparator(): ?string { return $this->comparator; }
-    public function getGroup(): ?int { return $this->group; }
-    public function getGroupEntryMapping(): ?int { return $this->groupEntryMapping; }
-    public function getCustomField(): ?int { return $this->customField; }
-    public function getValue(): ?string { return $this->value; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCustomFieldType(): ?string
+    {
+        return $this->customFieldType;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getComparator(): ?string
+    {
+        return $this->comparator;
+    }
+    public function getGroup(): ?int
+    {
+        return $this->group;
+    }
+    public function getGroupEntryMapping(): ?int
+    {
+        return $this->groupEntryMapping;
+    }
+    public function getCustomField(): ?int
+    {
+        return $this->customField;
+    }
+    public function getValue(): ?string
+    {
+        return $this->value;
+    }
 }

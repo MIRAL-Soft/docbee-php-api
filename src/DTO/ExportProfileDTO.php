@@ -20,7 +20,8 @@ final class ExportProfileDTO extends AbstractDTO
         private ?string $fileName,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -44,9 +45,24 @@ final class ExportProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getExportType(): ?string { return $this->exportType; }
-    public function getFileName(): ?string { return $this->fileName; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getExportType(): ?string
+    {
+        return $this->exportType;
+    }
+    public function getFileName(): ?string
+    {
+        return $this->fileName;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

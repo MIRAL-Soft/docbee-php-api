@@ -48,7 +48,8 @@ final class PriceCalculationBehaviorDTO extends AbstractDTO
         private ?array $serviceTypes,
         /** price */
         private ?int $price
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -98,25 +99,79 @@ final class PriceCalculationBehaviorDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getFactor(): ?float { return $this->factor; }
-    public function getOnHoliday(): ?bool { return $this->onHoliday; }
-    public function getOnWeekDayMo(): ?bool { return $this->onWeekDayMo; }
-    public function getOnWeekDayTu(): ?bool { return $this->onWeekDayTu; }
-    public function getOnWeekDayWe(): ?bool { return $this->onWeekDayWe; }
-    public function getOnWeekDayTh(): ?bool { return $this->onWeekDayTh; }
-    public function getOnWeekDayFr(): ?bool { return $this->onWeekDayFr; }
-    public function getOnWeekDaySa(): ?bool { return $this->onWeekDaySa; }
-    public function getOnWeekDaySu(): ?bool { return $this->onWeekDaySu; }
-    public function getFrom(): ?int { return $this->from; }
-    public function getTill(): ?int { return $this->till; }
-    public function getTime(): ?int { return $this->time; }
-    public function getType(): ?string { return $this->type; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getFactor(): ?float
+    {
+        return $this->factor;
+    }
+    public function getOnHoliday(): ?bool
+    {
+        return $this->onHoliday;
+    }
+    public function getOnWeekDayMo(): ?bool
+    {
+        return $this->onWeekDayMo;
+    }
+    public function getOnWeekDayTu(): ?bool
+    {
+        return $this->onWeekDayTu;
+    }
+    public function getOnWeekDayWe(): ?bool
+    {
+        return $this->onWeekDayWe;
+    }
+    public function getOnWeekDayTh(): ?bool
+    {
+        return $this->onWeekDayTh;
+    }
+    public function getOnWeekDayFr(): ?bool
+    {
+        return $this->onWeekDayFr;
+    }
+    public function getOnWeekDaySa(): ?bool
+    {
+        return $this->onWeekDaySa;
+    }
+    public function getOnWeekDaySu(): ?bool
+    {
+        return $this->onWeekDaySu;
+    }
+    public function getFrom(): ?int
+    {
+        return $this->from;
+    }
+    public function getTill(): ?int
+    {
+        return $this->till;
+    }
+    public function getTime(): ?int
+    {
+        return $this->time;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getServiceTypes(): ?array { return $this->serviceTypes; }
-    public function getPrice(): ?int { return $this->price; }
+    public function getServiceTypes(): ?array
+    {
+        return $this->serviceTypes;
+    }
+    public function getPrice(): ?int
+    {
+        return $this->price;
+    }
 }

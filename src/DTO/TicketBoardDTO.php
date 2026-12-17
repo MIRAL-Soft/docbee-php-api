@@ -22,7 +22,8 @@ final class TicketBoardDTO extends AbstractDTO
         private ?array $filters,
         /** ticketBoard name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -48,13 +49,31 @@ final class TicketBoardDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /** @return list<TicketBoardColumnDTO>|null */
-    public function getColumns(): ?array { return $this->columns; }
+    public function getColumns(): ?array
+    {
+        return $this->columns;
+    }
     /** @return list<TableConfigStorageFieldDTO>|null */
-    public function getFields(): ?array { return $this->fields; }
+    public function getFields(): ?array
+    {
+        return $this->fields;
+    }
     /** @return list<TableConfigStorageFilterDTO>|null */
-    public function getFilters(): ?array { return $this->filters; }
-    public function getName(): ?string { return $this->name; }
+    public function getFilters(): ?array
+    {
+        return $this->filters;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

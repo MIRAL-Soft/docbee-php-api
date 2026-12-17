@@ -28,7 +28,8 @@ final class TicketBoardFilterDTO extends AbstractDTO
         private ?bool $visible,
         /** filter has filterData */
         private ?bool $withData
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -59,13 +60,40 @@ final class TicketBoardFilterDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getFilterData(): ?string { return $this->filterData; }
-    public function getSelectionCategory(): ?int { return $this->selectionCategory; }
-    public function getSelectionCategoryName(): ?string { return $this->selectionCategoryName; }
-    public function getType(): ?string { return $this->type; }
-    public function getVisible(): ?bool { return $this->visible; }
-    public function getWithData(): ?bool { return $this->withData; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getFilterData(): ?string
+    {
+        return $this->filterData;
+    }
+    public function getSelectionCategory(): ?int
+    {
+        return $this->selectionCategory;
+    }
+    public function getSelectionCategoryName(): ?string
+    {
+        return $this->selectionCategoryName;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getVisible(): ?bool
+    {
+        return $this->visible;
+    }
+    public function getWithData(): ?bool
+    {
+        return $this->withData;
+    }
 }

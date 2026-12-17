@@ -22,7 +22,8 @@ final class InvoiceDTO extends AbstractDTO
         private ?bool $billable,
         /** invoiceNumber */
         private ?string $invoiceNumber
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -46,10 +47,28 @@ final class InvoiceDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getAgreementInvoice(): ?int { return $this->agreementInvoice; }
-    public function getDocBeeDocument(): ?int { return $this->docBeeDocument; }
-    public function getStatus(): ?string { return $this->status; }
-    public function getBillable(): ?bool { return $this->billable; }
-    public function getInvoiceNumber(): ?string { return $this->invoiceNumber; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getAgreementInvoice(): ?int
+    {
+        return $this->agreementInvoice;
+    }
+    public function getDocBeeDocument(): ?int
+    {
+        return $this->docBeeDocument;
+    }
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+    public function getBillable(): ?bool
+    {
+        return $this->billable;
+    }
+    public function getInvoiceNumber(): ?string
+    {
+        return $this->invoiceNumber;
+    }
 }

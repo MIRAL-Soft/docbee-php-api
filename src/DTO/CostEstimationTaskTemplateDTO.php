@@ -33,7 +33,8 @@ final class CostEstimationTaskTemplateDTO extends AbstractDTO
         private ?bool $sofarCost,
         /** ticketCategory identifier (only valid for mode SUBTASKTEMPLATE2DOCUMENT_TASKTEMPLATE2TICKET). If not provided the defaultTicketCategory of costEstimation is used */
         private ?int $ticketCategory
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -71,17 +72,47 @@ final class CostEstimationTaskTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getSubTasks(): ?array { return $this->subTasks; }
-    public function getBuffer(): ?float { return $this->buffer; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getInternalDescription(): ?string { return $this->internalDescription; }
-    public function getName(): ?string { return $this->name; }
-    public function getSofarCost(): ?bool { return $this->sofarCost; }
-    public function getTicketCategory(): ?int { return $this->ticketCategory; }
+    public function getSubTasks(): ?array
+    {
+        return $this->subTasks;
+    }
+    public function getBuffer(): ?float
+    {
+        return $this->buffer;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSofarCost(): ?bool
+    {
+        return $this->sofarCost;
+    }
+    public function getTicketCategory(): ?int
+    {
+        return $this->ticketCategory;
+    }
 }

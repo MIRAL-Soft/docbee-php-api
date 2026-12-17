@@ -35,7 +35,8 @@ final class MapViewDTO extends AbstractDTO
          * @var array<string, mixed>|null
          */
         private ?array $limitOptions
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -65,21 +66,45 @@ final class MapViewDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getType(): ?string { return $this->type; }
-    public function isFavorit(): ?bool { return $this->isFavorit; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function isFavorit(): ?bool
+    {
+        return $this->isFavorit;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getFields(): ?array { return $this->fields; }
+    public function getFields(): ?array
+    {
+        return $this->fields;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getFilters(): ?array { return $this->filters; }
+    public function getFilters(): ?array
+    {
+        return $this->filters;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getLimitOptions(): ?array { return $this->limitOptions; }
+    public function getLimitOptions(): ?array
+    {
+        return $this->limitOptions;
+    }
 }

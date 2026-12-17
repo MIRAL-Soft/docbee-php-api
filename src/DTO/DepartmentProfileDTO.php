@@ -21,7 +21,8 @@ final class DepartmentProfileDTO extends AbstractDTO
         private ?array $links,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -49,11 +50,23 @@ final class DepartmentProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getLinks(): ?array { return $this->links; }
-    public function getName(): ?string { return $this->name; }
+    public function getLinks(): ?array
+    {
+        return $this->links;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

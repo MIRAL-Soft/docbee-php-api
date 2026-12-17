@@ -24,7 +24,8 @@ final class ProtocolTemplateConditionCollectionDTO extends AbstractDTO
         private readonly ?array $conditions,
         /** type */
         private ?string $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -47,13 +48,31 @@ final class ProtocolTemplateConditionCollectionDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getSuperordinate(): ?int { return $this->superordinate; }
-    public function getTreeLevel(): ?int { return $this->treeLevel; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getSuperordinate(): ?int
+    {
+        return $this->superordinate;
+    }
+    public function getTreeLevel(): ?int
+    {
+        return $this->treeLevel;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getConditions(): ?array { return $this->conditions; }
-    public function getType(): ?string { return $this->type; }
+    public function getConditions(): ?array
+    {
+        return $this->conditions;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

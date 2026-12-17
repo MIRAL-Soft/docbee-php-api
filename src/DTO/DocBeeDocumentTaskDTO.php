@@ -11,7 +11,7 @@ final class DocBeeDocumentTaskDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific Task */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** created date */
         private readonly ?string $created,
         /** modified date */
@@ -19,91 +19,92 @@ final class DocBeeDocumentTaskDTO extends AbstractDTO
         /** REST API Link */
         private readonly ?string $link,
         /** totalWorkingTime */
-        private readonly ?int    $totalWorkingTime,
+        private readonly ?int $totalWorkingTime,
         /** totalPlanningTime */
-        private readonly ?int    $totalPlanningTime,
+        private readonly ?int $totalPlanningTime,
         /** total invoice time */
-        private readonly ?int    $totalInvoiceTime,
+        private readonly ?int $totalInvoiceTime,
         /** total invoice time with agreement */
-        private readonly ?int    $totalInvoiceTimeWithAgreement,
+        private readonly ?int $totalInvoiceTimeWithAgreement,
         /** total revised time */
-        private readonly ?int    $totalRevisedTime,
+        private readonly ?int $totalRevisedTime,
         /** total contingent time */
-        private readonly ?int    $totalContingentTime,
+        private readonly ?int $totalContingentTime,
         /** price */
-        private readonly ?float  $price,
+        private readonly ?float $price,
         /** internal price */
-        private readonly ?float  $internalPrice,
+        private readonly ?float $internalPrice,
         /** revised price */
-        private readonly ?float  $revisedPrice,
+        private readonly ?float $revisedPrice,
         /** contingent price */
-        private readonly ?float  $contingentPrice,
+        private readonly ?float $contingentPrice,
         /** invoice price */
-        private readonly ?float  $invoicePrice,
+        private readonly ?float $invoicePrice,
         /** invoice price with agreement */
-        private readonly ?float  $invoicePriceWithAgreement,
+        private readonly ?float $invoicePriceWithAgreement,
         /** name */
-        private ?string          $name,
+        private ?string $name,
         /** description */
-        private ?string          $description,
+        private ?string $description,
         /** internalDescription */
-        private ?string          $internalDescription,
+        private ?string $internalDescription,
         /** serviceType identifier */
-        private ?int             $serviceType,
+        private ?int $serviceType,
         /** contingent identifier */
-        private ?int             $contingent,
+        private ?int $contingent,
         /** dueDate */
-        private ?string          $dueDate,
+        private ?string $dueDate,
         /** estimate */
-        private ?int             $estimate,
+        private ?int $estimate,
         /** arrivalEstimate */
-        private ?int             $arrivalEstimate,
+        private ?int $arrivalEstimate,
         /** returnEstimate */
-        private ?int             $returnEstimate,
+        private ?int $returnEstimate,
         /** remainingEstimate */
-        private ?int             $remainingEstimate,
+        private ?int $remainingEstimate,
         /** planningEstimate */
-        private ?int             $planningEstimate,
+        private ?int $planningEstimate,
         /**
          * user identifiers
          * @var array<int|string, mixed>|null
          */
-        private ?array           $workers,
+        private ?array $workers,
         /**
          * customerObject identifiers
          * @var array<int|string, mixed>|null
          */
-        private ?array           $customerObjects,
+        private ?array $customerObjects,
         /** finished */
-        private ?bool            $finished,
+        private ?bool $finished,
         /** isObligingness */
-        private ?bool            $isObligingness,
+        private ?bool $isObligingness,
         /** obligingnessMsg */
-        private ?string          $obligingnessMsg,
+        private ?string $obligingnessMsg,
         /** reviseValue */
-        private ?float           $reviseValue,
+        private ?float $reviseValue,
         /** type */
-        private ?string          $reviseType,
+        private ?string $reviseType,
         /** reviseMsg */
-        private ?string          $reviseMsg,
+        private ?string $reviseMsg,
         /**
          * file identifier of images
          * @var array<int|string, mixed>|null
          */
-        private ?array           $files,
+        private ?array $files,
         /** alternativeLocationAddress */
-        private ?string          $alternativeLocationAddress,
+        private ?string $alternativeLocationAddress,
         /** alternativeLocationLatitude */
-        private ?float           $alternativeLocationLatitude,
+        private ?float $alternativeLocationLatitude,
         /** alternativeLocationLongitude */
-        private ?float           $alternativeLocationLongitude,
+        private ?float $alternativeLocationLongitude,
         /** @var WorkLogDTO[]|null list of workLogs */
-        private ?array           $workLogs,
+        private ?array $workLogs,
         /** @var PlanningTimeDTO[]|null list of planningTimes */
-        private ?array           $planningTimes,
+        private ?array $planningTimes,
         /** @var MaterialDTO[]|null list of materials */
-        private ?array           $materials,
-    ) {}
+        private ?array $materials,
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -195,52 +196,178 @@ final class DocBeeDocumentTaskDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int                          { return $this->id; }
-    public function getCreated(): ?string                  { return $this->created; }
-    public function getModified(): ?string                 { return $this->modified; }
-    public function getLink(): ?string                     { return $this->link; }
-    public function getTotalWorkingTime(): ?int             { return $this->totalWorkingTime; }
-    public function getTotalPlanningTime(): ?int            { return $this->totalPlanningTime; }
-    public function getTotalInvoiceTime(): ?int             { return $this->totalInvoiceTime; }
-    public function getTotalInvoiceTimeWithAgreement(): ?int { return $this->totalInvoiceTimeWithAgreement; }
-    public function getTotalRevisedTime(): ?int             { return $this->totalRevisedTime; }
-    public function getTotalContingentTime(): ?int          { return $this->totalContingentTime; }
-    public function getPrice(): ?float                     { return $this->price; }
-    public function getInternalPrice(): ?float             { return $this->internalPrice; }
-    public function getRevisedPrice(): ?float              { return $this->revisedPrice; }
-    public function getContingentPrice(): ?float           { return $this->contingentPrice; }
-    public function getInvoicePrice(): ?float              { return $this->invoicePrice; }
-    public function getInvoicePriceWithAgreement(): ?float { return $this->invoicePriceWithAgreement; }
-    public function getName(): ?string                     { return $this->name; }
-    public function getDescription(): ?string              { return $this->description; }
-    public function getInternalDescription(): ?string      { return $this->internalDescription; }
-    public function getServiceType(): ?int                 { return $this->serviceType; }
-    public function getContingent(): ?int                  { return $this->contingent; }
-    public function getDueDate(): ?string                  { return $this->dueDate; }
-    public function getEstimate(): ?int                    { return $this->estimate; }
-    public function getArrivalEstimate(): ?int             { return $this->arrivalEstimate; }
-    public function getReturnEstimate(): ?int              { return $this->returnEstimate; }
-    public function getRemainingEstimate(): ?int           { return $this->remainingEstimate; }
-    public function getPlanningEstimate(): ?int            { return $this->planningEstimate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getTotalWorkingTime(): ?int
+    {
+        return $this->totalWorkingTime;
+    }
+    public function getTotalPlanningTime(): ?int
+    {
+        return $this->totalPlanningTime;
+    }
+    public function getTotalInvoiceTime(): ?int
+    {
+        return $this->totalInvoiceTime;
+    }
+    public function getTotalInvoiceTimeWithAgreement(): ?int
+    {
+        return $this->totalInvoiceTimeWithAgreement;
+    }
+    public function getTotalRevisedTime(): ?int
+    {
+        return $this->totalRevisedTime;
+    }
+    public function getTotalContingentTime(): ?int
+    {
+        return $this->totalContingentTime;
+    }
+    public function getPrice(): ?float
+    {
+        return $this->price;
+    }
+    public function getInternalPrice(): ?float
+    {
+        return $this->internalPrice;
+    }
+    public function getRevisedPrice(): ?float
+    {
+        return $this->revisedPrice;
+    }
+    public function getContingentPrice(): ?float
+    {
+        return $this->contingentPrice;
+    }
+    public function getInvoicePrice(): ?float
+    {
+        return $this->invoicePrice;
+    }
+    public function getInvoicePriceWithAgreement(): ?float
+    {
+        return $this->invoicePriceWithAgreement;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
+    public function getServiceType(): ?int
+    {
+        return $this->serviceType;
+    }
+    public function getContingent(): ?int
+    {
+        return $this->contingent;
+    }
+    public function getDueDate(): ?string
+    {
+        return $this->dueDate;
+    }
+    public function getEstimate(): ?int
+    {
+        return $this->estimate;
+    }
+    public function getArrivalEstimate(): ?int
+    {
+        return $this->arrivalEstimate;
+    }
+    public function getReturnEstimate(): ?int
+    {
+        return $this->returnEstimate;
+    }
+    public function getRemainingEstimate(): ?int
+    {
+        return $this->remainingEstimate;
+    }
+    public function getPlanningEstimate(): ?int
+    {
+        return $this->planningEstimate;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getWorkers(): ?array                   { return $this->workers; }
+    public function getWorkers(): ?array
+    {
+        return $this->workers;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getCustomerObjects(): ?array           { return $this->customerObjects; }
-    public function isFinished(): ?bool                    { return $this->finished; }
-    public function isObligingness(): ?bool                { return $this->isObligingness; }
-    public function getObligingnessMsg(): ?string          { return $this->obligingnessMsg; }
-    public function getReviseValue(): ?float               { return $this->reviseValue; }
-    public function getReviseType(): ?string               { return $this->reviseType; }
-    public function getReviseMsg(): ?string                { return $this->reviseMsg; }
+    public function getCustomerObjects(): ?array
+    {
+        return $this->customerObjects;
+    }
+    public function isFinished(): ?bool
+    {
+        return $this->finished;
+    }
+    public function isObligingness(): ?bool
+    {
+        return $this->isObligingness;
+    }
+    public function getObligingnessMsg(): ?string
+    {
+        return $this->obligingnessMsg;
+    }
+    public function getReviseValue(): ?float
+    {
+        return $this->reviseValue;
+    }
+    public function getReviseType(): ?string
+    {
+        return $this->reviseType;
+    }
+    public function getReviseMsg(): ?string
+    {
+        return $this->reviseMsg;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getFiles(): ?array                     { return $this->files; }
-    public function getAlternativeLocationAddress(): ?string    { return $this->alternativeLocationAddress; }
-    public function getAlternativeLocationLatitude(): ?float    { return $this->alternativeLocationLatitude; }
-    public function getAlternativeLocationLongitude(): ?float   { return $this->alternativeLocationLongitude; }
+    public function getFiles(): ?array
+    {
+        return $this->files;
+    }
+    public function getAlternativeLocationAddress(): ?string
+    {
+        return $this->alternativeLocationAddress;
+    }
+    public function getAlternativeLocationLatitude(): ?float
+    {
+        return $this->alternativeLocationLatitude;
+    }
+    public function getAlternativeLocationLongitude(): ?float
+    {
+        return $this->alternativeLocationLongitude;
+    }
     /** @return WorkLogDTO[]|null */
-    public function getWorkLogs(): ?array      { return $this->workLogs; }
+    public function getWorkLogs(): ?array
+    {
+        return $this->workLogs;
+    }
     /** @return PlanningTimeDTO[]|null */
-    public function getPlanningTimes(): ?array { return $this->planningTimes; }
+    public function getPlanningTimes(): ?array
+    {
+        return $this->planningTimes;
+    }
     /** @return MaterialDTO[]|null */
-    public function getMaterials(): ?array     { return $this->materials; }
+    public function getMaterials(): ?array
+    {
+        return $this->materials;
+    }
 }

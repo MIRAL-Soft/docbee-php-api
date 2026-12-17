@@ -21,7 +21,8 @@ final class DocBeeDocumentTemplateProfileDTO extends AbstractDTO
          * @var array<int|string, mixed>|null
          */
         private ?array $docBeeDocumentTemplates
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -49,11 +50,23 @@ final class DocBeeDocumentTemplateProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getDocBeeDocumentTemplates(): ?array { return $this->docBeeDocumentTemplates; }
+    public function getDocBeeDocumentTemplates(): ?array
+    {
+        return $this->docBeeDocumentTemplates;
+    }
 }

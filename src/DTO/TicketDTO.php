@@ -112,7 +112,8 @@ final class TicketDTO extends AbstractDTO
         private ?int $ticketCategory,
         /** ticketStatus identifier */
         private ?int $ticketStatus
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -214,65 +215,218 @@ final class TicketDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getClosedStatusChange(): ?int { return $this->closedStatusChange; }
-    public function getCreatedStatusChange(): ?int { return $this->createdStatusChange; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getClosedStatusChange(): ?int
+    {
+        return $this->closedStatusChange;
+    }
+    public function getCreatedStatusChange(): ?int
+    {
+        return $this->createdStatusChange;
+    }
     /** @return list<int>|null */
-    public function getDocBeeDocuments(): ?array { return $this->docBeeDocuments; }
-    public function getHasDocBeeDocuments(): ?bool { return $this->hasDocBeeDocuments; }
-    public function getHasProtocols(): ?bool { return $this->hasProtocols; }
-    public function getHasTicketLinks(): ?bool { return $this->hasTicketLinks; }
+    public function getDocBeeDocuments(): ?array
+    {
+        return $this->docBeeDocuments;
+    }
+    public function getHasDocBeeDocuments(): ?bool
+    {
+        return $this->hasDocBeeDocuments;
+    }
+    public function getHasProtocols(): ?bool
+    {
+        return $this->hasProtocols;
+    }
+    public function getHasTicketLinks(): ?bool
+    {
+        return $this->hasTicketLinks;
+    }
     /** @return list<int>|null */
-    public function getMergedTickets(): ?array { return $this->mergedTickets; }
+    public function getMergedTickets(): ?array
+    {
+        return $this->mergedTickets;
+    }
     /** @return list<int>|null */
-    public function getProtocols(): ?array { return $this->protocols; }
-    public function getSlaProfile(): ?int { return $this->slaProfile; }
+    public function getProtocols(): ?array
+    {
+        return $this->protocols;
+    }
+    public function getSlaProfile(): ?int
+    {
+        return $this->slaProfile;
+    }
     /** @return list<TicketSlaReportDTO>|null */
-    public function getSlaReports(): ?array { return $this->slaReports; }
-    public function getTicketNumber(): ?string { return $this->ticketNumber; }
-    public function getWebLink(): ?string { return $this->webLink; }
+    public function getSlaReports(): ?array
+    {
+        return $this->slaReports;
+    }
+    public function getTicketNumber(): ?string
+    {
+        return $this->ticketNumber;
+    }
+    public function getWebLink(): ?string
+    {
+        return $this->webLink;
+    }
     /** @return array<string, mixed>|null */
-    public function getAdditionalData(): ?array { return $this->additionalData; }
-    public function getBillable(): ?bool { return $this->billable; }
-    public function getConfidentialTag(): ?int { return $this->confidentialTag; }
+    public function getAdditionalData(): ?array
+    {
+        return $this->additionalData;
+    }
+    public function getBillable(): ?bool
+    {
+        return $this->billable;
+    }
+    public function getConfidentialTag(): ?int
+    {
+        return $this->confidentialTag;
+    }
     /** @return list<CustomFieldValueDTO>|null */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
     /** @return list<int>|null */
-    public function getCustomerObjects(): ?array { return $this->customerObjects; }
-    public function getDeadline(): ?string { return $this->deadline; }
-    public function getDepartment(): ?int { return $this->department; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getDueDate(): ?string { return $this->dueDate; }
-    public function getErpReferenceNumber(): ?string { return $this->erpReferenceNumber; }
-    public function getExternalReferenceNumber(): ?string { return $this->externalReferenceNumber; }
-    public function getExternalSla(): ?int { return $this->externalSla; }
-    public function getExternalSlaDueDate(): ?string { return $this->externalSlaDueDate; }
-    public function getInternalDescription(): ?string { return $this->internalDescription; }
+    public function getCustomerObjects(): ?array
+    {
+        return $this->customerObjects;
+    }
+    public function getDeadline(): ?string
+    {
+        return $this->deadline;
+    }
+    public function getDepartment(): ?int
+    {
+        return $this->department;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getDueDate(): ?string
+    {
+        return $this->dueDate;
+    }
+    public function getErpReferenceNumber(): ?string
+    {
+        return $this->erpReferenceNumber;
+    }
+    public function getExternalReferenceNumber(): ?string
+    {
+        return $this->externalReferenceNumber;
+    }
+    public function getExternalSla(): ?int
+    {
+        return $this->externalSla;
+    }
+    public function getExternalSlaDueDate(): ?string
+    {
+        return $this->externalSlaDueDate;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
     /** @return list<int>|null */
-    public function getInwardLinks(): ?array { return $this->inwardLinks; }
-    public function getIsLocked(): ?bool { return $this->isLocked; }
-    public function getLockReason(): ?string { return $this->lockReason; }
-    public function getLockVisibleForCustomer(): ?bool { return $this->lockVisibleForCustomer; }
-    public function getLowestDueDate(): ?string { return $this->lowestDueDate; }
-    public function getMergedToTicket(): ?int { return $this->mergedToTicket; }
+    public function getInwardLinks(): ?array
+    {
+        return $this->inwardLinks;
+    }
+    public function getIsLocked(): ?bool
+    {
+        return $this->isLocked;
+    }
+    public function getLockReason(): ?string
+    {
+        return $this->lockReason;
+    }
+    public function getLockVisibleForCustomer(): ?bool
+    {
+        return $this->lockVisibleForCustomer;
+    }
+    public function getLowestDueDate(): ?string
+    {
+        return $this->lowestDueDate;
+    }
+    public function getMergedToTicket(): ?int
+    {
+        return $this->mergedToTicket;
+    }
     /** @return list<int>|null */
-    public function getOutwardLinks(): ?array { return $this->outwardLinks; }
-    public function getOwner(): ?int { return $this->owner; }
-    public function getPriority(): ?int { return $this->priority; }
-    public function getProject(): ?int { return $this->project; }
-    public function getReferenceNumber(): ?string { return $this->referenceNumber; }
-    public function getSla(): ?int { return $this->sla; }
-    public function getSlaDueDate(): ?string { return $this->slaDueDate; }
-    public function getSlaRunning(): ?int { return $this->slaRunning; }
-    public function getStartDate(): ?string { return $this->startDate; }
+    public function getOutwardLinks(): ?array
+    {
+        return $this->outwardLinks;
+    }
+    public function getOwner(): ?int
+    {
+        return $this->owner;
+    }
+    public function getPriority(): ?int
+    {
+        return $this->priority;
+    }
+    public function getProject(): ?int
+    {
+        return $this->project;
+    }
+    public function getReferenceNumber(): ?string
+    {
+        return $this->referenceNumber;
+    }
+    public function getSla(): ?int
+    {
+        return $this->sla;
+    }
+    public function getSlaDueDate(): ?string
+    {
+        return $this->slaDueDate;
+    }
+    public function getSlaRunning(): ?int
+    {
+        return $this->slaRunning;
+    }
+    public function getStartDate(): ?string
+    {
+        return $this->startDate;
+    }
     /** @return list<int>|null */
-    public function getTags(): ?array { return $this->tags; }
-    public function getTicketCategory(): ?int { return $this->ticketCategory; }
-    public function getTicketStatus(): ?int { return $this->ticketStatus; }
+    public function getTags(): ?array
+    {
+        return $this->tags;
+    }
+    public function getTicketCategory(): ?int
+    {
+        return $this->ticketCategory;
+    }
+    public function getTicketStatus(): ?int
+    {
+        return $this->ticketStatus;
+    }
 }

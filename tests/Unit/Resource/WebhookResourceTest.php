@@ -43,8 +43,7 @@ final class WebhookResourceTest extends TestCase
                 $this->callback(fn(array $d) =>
                     $d['name'] === 'Test Webhook' &&
                     $d['type'] === 'CREATE_TICKET' &&
-                    $d['withEmail'] === true
-                )
+                    $d['withEmail'] === true)
             )
             ->willReturn($responseData);
 
@@ -78,12 +77,12 @@ final class WebhookResourceTest extends TestCase
 
     public function testTypeConstants(): void
     {
-        $this->assertSame('CREATE_DOCUMENT',       WebhookResource::TYPE_CREATE_DOCUMENT);
-        $this->assertSame('CREATE_TICKET',          WebhookResource::TYPE_CREATE_TICKET);
-        $this->assertSame('EDIT_PROTOCOL',          WebhookResource::TYPE_EDIT_PROTOCOL);
-        $this->assertSame('CREATE_TICKET_MESSAGE',  WebhookResource::TYPE_CREATE_TICKET_MESSAGE);
-        $this->assertSame('EXECUTE_RULE_ENGINE',    WebhookResource::TYPE_EXECUTE_RULE_ENGINE);
-        $this->assertSame('CONTAINER',              WebhookResource::TYPE_CONTAINER);
+        $this->assertSame('CREATE_DOCUMENT', WebhookResource::TYPE_CREATE_DOCUMENT);
+        $this->assertSame('CREATE_TICKET', WebhookResource::TYPE_CREATE_TICKET);
+        $this->assertSame('EDIT_PROTOCOL', WebhookResource::TYPE_EDIT_PROTOCOL);
+        $this->assertSame('CREATE_TICKET_MESSAGE', WebhookResource::TYPE_CREATE_TICKET_MESSAGE);
+        $this->assertSame('EXECUTE_RULE_ENGINE', WebhookResource::TYPE_EXECUTE_RULE_ENGINE);
+        $this->assertSame('CONTAINER', WebhookResource::TYPE_CONTAINER);
         $this->assertCount(6, WebhookResource::TYPES);
     }
 
@@ -95,8 +94,7 @@ final class WebhookResourceTest extends TestCase
             ->with(
                 'webhook/5/link',
                 $this->callback(fn(array $d) =>
-                    $d['owner'] === 1 && $d['customer'] === 42
-                )
+                    $d['owner'] === 1 && $d['customer'] === 42)
             )
             ->willReturn(['link' => 'https://pcs.docbee.com/wh/xyz']);
 

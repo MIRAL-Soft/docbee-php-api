@@ -29,8 +29,7 @@ final class MessageResourceTest extends TestCase
                 $this->callback(fn(array $b) =>
                     $b['content']  === 'Hello'
                     && $b['internal'] === false
-                    && !isset($b['subject'])
-                ),
+                    && !isset($b['subject'])),
             )
             ->willReturn(['id' => 1, 'content' => 'Hello']);
 
@@ -106,8 +105,7 @@ final class MessageResourceTest extends TestCase
                 $this->callback(fn(array $b) =>
                     $b['content']  === 'Done'
                     && $b['internal'] === false
-                    && !isset($b['subject'])
-                ),
+                    && !isset($b['subject'])),
             )
             ->willReturn(['id' => 5, 'content' => 'Done']);
 

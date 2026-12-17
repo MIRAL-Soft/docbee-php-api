@@ -22,7 +22,8 @@ final class ReminderDTO extends AbstractDTO
         private ?bool $sendNotification,
         /** create ticket message flag */
         private ?bool $createTicketMessage
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -48,10 +49,28 @@ final class ReminderDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDate(): ?string { return $this->date; }
-    public function isDone(): ?bool { return $this->done; }
-    public function isSendNotification(): ?bool { return $this->sendNotification; }
-    public function isCreateTicketMessage(): ?bool { return $this->createTicketMessage; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDate(): ?string
+    {
+        return $this->date;
+    }
+    public function isDone(): ?bool
+    {
+        return $this->done;
+    }
+    public function isSendNotification(): ?bool
+    {
+        return $this->sendNotification;
+    }
+    public function isCreateTicketMessage(): ?bool
+    {
+        return $this->createTicketMessage;
+    }
 }

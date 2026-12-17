@@ -30,7 +30,8 @@ final class TableConfigStorageDTO extends AbstractDTO
         private ?string $type,
         /** user which owns this table config storage */
         private ?int $user
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -61,16 +62,46 @@ final class TableConfigStorageDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /** @return list<int>|null */
-    public function getFields(): ?array { return $this->fields; }
+    public function getFields(): ?array
+    {
+        return $this->fields;
+    }
     /** @return list<int>|null */
-    public function getFilters(): ?array { return $this->filters; }
-    public function getName(): ?string { return $this->name; }
-    public function getShared(): ?bool { return $this->shared; }
-    public function getSubType(): ?int { return $this->subType; }
-    public function getType(): ?string { return $this->type; }
-    public function getUser(): ?int { return $this->user; }
+    public function getFilters(): ?array
+    {
+        return $this->filters;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getShared(): ?bool
+    {
+        return $this->shared;
+    }
+    public function getSubType(): ?int
+    {
+        return $this->subType;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getUser(): ?int
+    {
+        return $this->user;
+    }
 }

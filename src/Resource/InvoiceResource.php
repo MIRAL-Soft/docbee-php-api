@@ -111,9 +111,11 @@ final class InvoiceResource extends AbstractResource
         $out = [];
         // Chunk to keep the query string a sane length; the /invoice endpoint caps pages at 100.
         foreach (array_chunk($ticketIds, 50) as $chunk) {
-            foreach ($this->cursor(
-                QueryBuilder::new()->param('ticketIds', implode(',', $chunk))->pageSize(100),
-            ) as $invoice) {
+            foreach (
+                $this->cursor(
+                    QueryBuilder::new()->param('ticketIds', implode(',', $chunk))->pageSize(100),
+                ) as $invoice
+            ) {
                 $out[] = $invoice;
             }
         }

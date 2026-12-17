@@ -31,10 +31,11 @@ final class RateLimiter
      *        unchanged whether or not this is supplied.
      */
     public function __construct(
-        private readonly int $maxRetries  = 3,
+        private readonly int $maxRetries = 3,
         private readonly int $baseDelayMs = 1_000,
         private readonly ?\Closure $sleeper = null,
-    ) {}
+    ) {
+    }
 
     /**
      * Executes a callable that returns a {@see ResponseInterface} with automatic retries.

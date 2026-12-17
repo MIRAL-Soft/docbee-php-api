@@ -1,7 +1,12 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
+
 namespace miralsoft\docbee\api\DTO;
+
 /** Represents a Docbee DocBeeDocumentTemplate TaskTemplate record. Differs from TaskTemplateDTO: has selectable, no customer/contact/location. */
-final class DocBeeDocumentTemplateTaskTemplateDTO extends AbstractDTO {
+final class DocBeeDocumentTemplateTaskTemplateDTO extends AbstractDTO
+{
     public function __construct(
         private readonly ?int $id,
         private readonly ?string $modified,
@@ -33,13 +38,15 @@ final class DocBeeDocumentTemplateTaskTemplateDTO extends AbstractDTO {
         /** @var array<int|string, mixed>|null */
         private ?array $customerObjects,
         private ?bool $selectable,
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
      */
     #[\Override]
-    public static function fromArray(array $data): static {
+    public static function fromArray(array $data): static
+    {
         return new self(
             id: self::toInt($data['id'] ?? null),
             modified: self::toString($data['modified'] ?? null),
@@ -73,7 +80,8 @@ final class DocBeeDocumentTemplateTaskTemplateDTO extends AbstractDTO {
      * @return array<string, mixed>
      */
     #[\Override]
-    public function toArray(): array {
+    public function toArray(): array
+    {
         return array_filter([
             'templateName' => $this->templateName,
             'name' => $this->name,
@@ -97,34 +105,109 @@ final class DocBeeDocumentTemplateTaskTemplateDTO extends AbstractDTO {
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getMaterialTemplates(): ?array { return $this->materialTemplates; }
+    public function getMaterialTemplates(): ?array
+    {
+        return $this->materialTemplates;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getPlanningTimeTemplates(): ?array { return $this->planningTimeTemplates; }
+    public function getPlanningTimeTemplates(): ?array
+    {
+        return $this->planningTimeTemplates;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getWorkLogTemplates(): ?array { return $this->workLogTemplates; }
-    public function getLink(): ?string { return $this->link; }
-    public function getTemplateName(): ?string { return $this->templateName; }
-    public function getName(): ?string { return $this->name; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getInternalDescription(): ?string { return $this->internalDescription; }
-    public function getServiceType(): ?int { return $this->serviceType; }
-    public function getContingent(): ?int { return $this->contingent; }
-    public function getDueDateTime(): ?int { return $this->dueDateTime; }
-    public function getDueDateOffset(): ?int { return $this->dueDateOffset; }
-    public function getEstimate(): ?int { return $this->estimate; }
-    public function getArrivalEstimate(): ?int { return $this->arrivalEstimate; }
-    public function getReturnEstimate(): ?int { return $this->returnEstimate; }
-    public function getRemainingEstimate(): ?int { return $this->remainingEstimate; }
-    public function getPlanningEstimate(): ?int { return $this->planningEstimate; }
-    public function getAlternativeLocationAddress(): ?string { return $this->alternativeLocationAddress; }
-    public function getAlternativeLocationLatitude(): ?float { return $this->alternativeLocationLatitude; }
-    public function getAlternativeLocationLongitude(): ?float { return $this->alternativeLocationLongitude; }
+    public function getWorkLogTemplates(): ?array
+    {
+        return $this->workLogTemplates;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getTemplateName(): ?string
+    {
+        return $this->templateName;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
+    public function getServiceType(): ?int
+    {
+        return $this->serviceType;
+    }
+    public function getContingent(): ?int
+    {
+        return $this->contingent;
+    }
+    public function getDueDateTime(): ?int
+    {
+        return $this->dueDateTime;
+    }
+    public function getDueDateOffset(): ?int
+    {
+        return $this->dueDateOffset;
+    }
+    public function getEstimate(): ?int
+    {
+        return $this->estimate;
+    }
+    public function getArrivalEstimate(): ?int
+    {
+        return $this->arrivalEstimate;
+    }
+    public function getReturnEstimate(): ?int
+    {
+        return $this->returnEstimate;
+    }
+    public function getRemainingEstimate(): ?int
+    {
+        return $this->remainingEstimate;
+    }
+    public function getPlanningEstimate(): ?int
+    {
+        return $this->planningEstimate;
+    }
+    public function getAlternativeLocationAddress(): ?string
+    {
+        return $this->alternativeLocationAddress;
+    }
+    public function getAlternativeLocationLatitude(): ?float
+    {
+        return $this->alternativeLocationLatitude;
+    }
+    public function getAlternativeLocationLongitude(): ?float
+    {
+        return $this->alternativeLocationLongitude;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getWorkers(): ?array { return $this->workers; }
+    public function getWorkers(): ?array
+    {
+        return $this->workers;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getCustomerObjects(): ?array { return $this->customerObjects; }
-    public function isSelectable(): ?bool { return $this->selectable; }
+    public function getCustomerObjects(): ?array
+    {
+        return $this->customerObjects;
+    }
+    public function isSelectable(): ?bool
+    {
+        return $this->selectable;
+    }
 }

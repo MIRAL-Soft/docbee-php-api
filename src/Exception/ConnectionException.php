@@ -12,4 +12,6 @@ namespace miralsoft\docbee\api\Exception;
  * one failure a caller can usually retry as is; compare {@see RateLimitException}
  * (retry later) and {@see ServerException} (retry only idempotent requests).
  */
-class ConnectionException extends DocbeeApiException {}
+class ConnectionException extends DocbeeApiException
+{
+}

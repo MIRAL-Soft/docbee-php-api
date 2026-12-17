@@ -18,7 +18,8 @@ final class ElementDTO extends AbstractDTO
         private readonly ?string $link,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -39,8 +40,20 @@ final class ElementDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

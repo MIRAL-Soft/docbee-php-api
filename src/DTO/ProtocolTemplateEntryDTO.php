@@ -88,7 +88,8 @@ final class ProtocolTemplateEntryDTO extends AbstractDTO
         private ?int $selectionCategory,
         /** pdfStyle */
         private ?string $pdfStyle
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -173,45 +174,159 @@ final class ProtocolTemplateEntryDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getReleased(): ?bool { return $this->released; }
-    public function getReleasedDate(): ?string { return $this->releasedDate; }
-    public function getRevision(): ?int { return $this->revision; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getReleased(): ?bool
+    {
+        return $this->released;
+    }
+    public function getReleasedDate(): ?string
+    {
+        return $this->releasedDate;
+    }
+    public function getRevision(): ?int
+    {
+        return $this->revision;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getElements(): ?array { return $this->elements; }
-    public function getName(): ?string { return $this->name; }
-    public function getColumnName(): ?string { return $this->columnName; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getType(): ?string { return $this->type; }
-    public function getRequired(): ?bool { return $this->required; }
-    public function getRequiredForComponentScript(): ?bool { return $this->requiredForComponentScript; }
-    public function getDeactivated(): ?bool { return $this->deactivated; }
-    public function getCaption(): ?string { return $this->caption; }
-    public function getPdfCaption(): ?string { return $this->pdfCaption; }
-    public function getChangeMode(): ?string { return $this->changeMode; }
-    public function getSendMessageToObservers(): ?bool { return $this->sendMessageToObservers; }
-    public function getInfoUrl(): ?string { return $this->infoUrl; }
-    public function getValue(): ?string { return $this->value; }
-    public function getPdfValue(): ?string { return $this->pdfValue; }
-    public function getDataFieldName(): ?string { return $this->dataFieldName; }
-    public function getFile(): ?int { return $this->file; }
-    public function getAllowedFileExtensions(): ?string { return $this->allowedFileExtensions; }
-    public function getMaxFileSizeInBytes(): ?int { return $this->maxFileSizeInBytes; }
-    public function getMaxImageResolution(): ?int { return $this->maxImageResolution; }
-    public function getTemplateIdAsSetting(): ?int { return $this->templateIdAsSetting; }
-    public function getInputHide(): ?bool { return $this->inputHide; }
-    public function getInputType(): ?string { return $this->inputType; }
-    public function getUnit(): ?string { return $this->unit; }
-    public function getCustomUnit(): ?string { return $this->customUnit; }
-    public function getOptionalFilter(): ?string { return $this->optionalFilter; }
-    public function getForcedFilter(): ?string { return $this->forcedFilter; }
-    public function getMinValue(): ?float { return $this->minValue; }
-    public function getMaxValue(): ?float { return $this->maxValue; }
-    public function getObserverCategory(): ?int { return $this->observerCategory; }
-    public function getSelectionCategory(): ?int { return $this->selectionCategory; }
-    public function getPdfStyle(): ?string { return $this->pdfStyle; }
+    public function getElements(): ?array
+    {
+        return $this->elements;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getColumnName(): ?string
+    {
+        return $this->columnName;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getRequired(): ?bool
+    {
+        return $this->required;
+    }
+    public function getRequiredForComponentScript(): ?bool
+    {
+        return $this->requiredForComponentScript;
+    }
+    public function getDeactivated(): ?bool
+    {
+        return $this->deactivated;
+    }
+    public function getCaption(): ?string
+    {
+        return $this->caption;
+    }
+    public function getPdfCaption(): ?string
+    {
+        return $this->pdfCaption;
+    }
+    public function getChangeMode(): ?string
+    {
+        return $this->changeMode;
+    }
+    public function getSendMessageToObservers(): ?bool
+    {
+        return $this->sendMessageToObservers;
+    }
+    public function getInfoUrl(): ?string
+    {
+        return $this->infoUrl;
+    }
+    public function getValue(): ?string
+    {
+        return $this->value;
+    }
+    public function getPdfValue(): ?string
+    {
+        return $this->pdfValue;
+    }
+    public function getDataFieldName(): ?string
+    {
+        return $this->dataFieldName;
+    }
+    public function getFile(): ?int
+    {
+        return $this->file;
+    }
+    public function getAllowedFileExtensions(): ?string
+    {
+        return $this->allowedFileExtensions;
+    }
+    public function getMaxFileSizeInBytes(): ?int
+    {
+        return $this->maxFileSizeInBytes;
+    }
+    public function getMaxImageResolution(): ?int
+    {
+        return $this->maxImageResolution;
+    }
+    public function getTemplateIdAsSetting(): ?int
+    {
+        return $this->templateIdAsSetting;
+    }
+    public function getInputHide(): ?bool
+    {
+        return $this->inputHide;
+    }
+    public function getInputType(): ?string
+    {
+        return $this->inputType;
+    }
+    public function getUnit(): ?string
+    {
+        return $this->unit;
+    }
+    public function getCustomUnit(): ?string
+    {
+        return $this->customUnit;
+    }
+    public function getOptionalFilter(): ?string
+    {
+        return $this->optionalFilter;
+    }
+    public function getForcedFilter(): ?string
+    {
+        return $this->forcedFilter;
+    }
+    public function getMinValue(): ?float
+    {
+        return $this->minValue;
+    }
+    public function getMaxValue(): ?float
+    {
+        return $this->maxValue;
+    }
+    public function getObserverCategory(): ?int
+    {
+        return $this->observerCategory;
+    }
+    public function getSelectionCategory(): ?int
+    {
+        return $this->selectionCategory;
+    }
+    public function getPdfStyle(): ?string
+    {
+        return $this->pdfStyle;
+    }
 }

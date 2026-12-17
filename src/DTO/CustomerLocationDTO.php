@@ -34,7 +34,8 @@ final class CustomerLocationDTO extends AbstractDTO
         private ?bool $syncToApp,
         /** zipcode */
         private ?string $zipcode
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -78,19 +79,55 @@ final class CustomerLocationDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getTemporary(): ?bool { return $this->temporary; }
-    public function getCity(): ?string { return $this->city; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getTemporary(): ?bool
+    {
+        return $this->temporary;
+    }
+    public function getCity(): ?string
+    {
+        return $this->city;
+    }
     /**
      * @return list<CustomFieldValueDTO>|null
      */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getName(): ?string { return $this->name; }
-    public function getStreet(): ?string { return $this->street; }
-    public function isSyncToApp(): ?bool { return $this->syncToApp; }
-    public function getZipcode(): ?string { return $this->zipcode; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getStreet(): ?string
+    {
+        return $this->street;
+    }
+    public function isSyncToApp(): ?bool
+    {
+        return $this->syncToApp;
+    }
+    public function getZipcode(): ?string
+    {
+        return $this->zipcode;
+    }
 }

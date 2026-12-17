@@ -14,7 +14,8 @@ final class WebhookLinkDTO extends AbstractDTO
     public function __construct(
         /** link */
         private readonly ?string $link,
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -31,8 +32,14 @@ final class WebhookLinkDTO extends AbstractDTO
     }
 
     /** This DTO has no server-assigned ID. Always returns null. */
-    public function getId(): ?int { return null; }
+    public function getId(): ?int
+    {
+        return null;
+    }
 
     /** Returns the personalised webhook URL. */
-    public function getLink(): ?string { return $this->link; }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
 }

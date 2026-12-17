@@ -39,7 +39,8 @@ final class ProtocolDocumentTemplateDTO extends AbstractDTO
         private ?int $personInCharge,
         /** tags identifier */
         private ?int $tags
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -76,20 +77,59 @@ final class ProtocolDocumentTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getProtocolTemplate(): ?int { return $this->protocolTemplate; }
-    public function getConfidentialTag(): ?int { return $this->confidentialTag; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getProtocolTemplate(): ?int
+    {
+        return $this->protocolTemplate;
+    }
+    public function getConfidentialTag(): ?int
+    {
+        return $this->confidentialTag;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getCustomerObjects(): ?array { return $this->customerObjects; }
-    public function getDueDate(): ?int { return $this->dueDate; }
-    public function getPersonInCharge(): ?int { return $this->personInCharge; }
-    public function getTags(): ?int { return $this->tags; }
+    public function getCustomerObjects(): ?array
+    {
+        return $this->customerObjects;
+    }
+    public function getDueDate(): ?int
+    {
+        return $this->dueDate;
+    }
+    public function getPersonInCharge(): ?int
+    {
+        return $this->personInCharge;
+    }
+    public function getTags(): ?int
+    {
+        return $this->tags;
+    }
 }

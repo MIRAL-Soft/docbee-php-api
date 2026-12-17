@@ -67,9 +67,15 @@ final class DocumentTemplateResource extends AbstractResource
     }
 
     /** @return array<string, mixed> */
-    public function clone(int $id): array { return $this->http->put("{$this->endpoint}/{$id}/clone", []); }
+    public function clone(int $id): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/clone", []);
+    }
     /** @return array<string, mixed> */
-    public function createPayloadForDocBeeDocument(int $id): array { return $this->http->get("{$this->endpoint}/{$id}/createPayloadForDocBeeDocument"); }
+    public function createPayloadForDocBeeDocument(int $id): array
+    {
+        return $this->http->get("{$this->endpoint}/{$id}/createPayloadForDocBeeDocument");
+    }
 
     // ── Custom field assignment ───────────────────────────────────────────────
 
@@ -78,7 +84,10 @@ final class DocumentTemplateResource extends AbstractResource
      *
      * @return array<string, mixed>
      */
-    public function getCustomFields(): array { return $this->http->get("{$this->endpoint}/customFields"); }
+    public function getCustomFields(): array
+    {
+        return $this->http->get("{$this->endpoint}/customFields");
+    }
 
     /**
      * Updates the global list of custom-field IDs assigned to document templates.
@@ -86,7 +95,10 @@ final class DocumentTemplateResource extends AbstractResource
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function updateCustomFields(array $data): array { return $this->http->put("{$this->endpoint}/customFields", $data); }
+    public function updateCustomFields(array $data): array
+    {
+        return $this->http->put("{$this->endpoint}/customFields", $data);
+    }
 
     // ── Custom field value helpers ────────────────────────────────────────────
 
@@ -243,7 +255,8 @@ final class DocumentTemplateResource extends AbstractResource
 
         foreach ($this->cursorWithCustomFields($customerId) as $template) {
             foreach ((array) ($template->getCustomFields() ?? []) as $cf) {
-                if ($cf instanceof CustomFieldValueDTO
+                if (
+                    $cf instanceof CustomFieldValueDTO
                     && $cf->getId() === $fieldId
                     // phpcs:ignore SlevomatCodingStandard.Operators.DisallowEqualOperators
                     && $cf->getValue() === $value

@@ -36,7 +36,8 @@ final class CompanyDataDTO extends AbstractDTO
         private ?int $websiteLogo,
         /** zipcode */
         private ?string $zipcode
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -74,17 +75,56 @@ final class CompanyDataDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getIsDefault(): ?bool { return $this->isDefault; }
-    public function getCity(): ?string { return $this->city; }
-    public function getDocumentLogo(): ?int { return $this->documentLogo; }
-    public function getFaxNumber(): ?string { return $this->faxNumber; }
-    public function getName(): ?string { return $this->name; }
-    public function getPdfLayout(): ?int { return $this->pdfLayout; }
-    public function getStreet(): ?string { return $this->street; }
-    public function getTelephoneNumber(): ?string { return $this->telephoneNumber; }
-    public function getWebsiteLogo(): ?int { return $this->websiteLogo; }
-    public function getZipcode(): ?string { return $this->zipcode; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getIsDefault(): ?bool
+    {
+        return $this->isDefault;
+    }
+    public function getCity(): ?string
+    {
+        return $this->city;
+    }
+    public function getDocumentLogo(): ?int
+    {
+        return $this->documentLogo;
+    }
+    public function getFaxNumber(): ?string
+    {
+        return $this->faxNumber;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getPdfLayout(): ?int
+    {
+        return $this->pdfLayout;
+    }
+    public function getStreet(): ?string
+    {
+        return $this->street;
+    }
+    public function getTelephoneNumber(): ?string
+    {
+        return $this->telephoneNumber;
+    }
+    public function getWebsiteLogo(): ?int
+    {
+        return $this->websiteLogo;
+    }
+    public function getZipcode(): ?string
+    {
+        return $this->zipcode;
+    }
 }

@@ -64,7 +64,8 @@ final class TaskTemplateDTO extends AbstractDTO
         private ?string $templateName,
         /** @var list<int>|null user identifiers */
         private ?array $workers
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -128,36 +129,117 @@ final class TaskTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /** @return list<int>|null */
-    public function getMaterialTemplates(): ?array { return $this->materialTemplates; }
+    public function getMaterialTemplates(): ?array
+    {
+        return $this->materialTemplates;
+    }
     /** @return list<int>|null */
-    public function getPlanningTimeTemplates(): ?array { return $this->planningTimeTemplates; }
+    public function getPlanningTimeTemplates(): ?array
+    {
+        return $this->planningTimeTemplates;
+    }
     /** @return list<int>|null */
-    public function getWorkLogTemplates(): ?array { return $this->workLogTemplates; }
-    public function getAlternativeLocationAddress(): ?string { return $this->alternativeLocationAddress; }
-    public function getAlternativeLocationLatitude(): ?float { return $this->alternativeLocationLatitude; }
-    public function getAlternativeLocationLongitude(): ?float { return $this->alternativeLocationLongitude; }
-    public function getArrivalEstimate(): ?int { return $this->arrivalEstimate; }
-    public function getContingent(): ?int { return $this->contingent; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
+    public function getWorkLogTemplates(): ?array
+    {
+        return $this->workLogTemplates;
+    }
+    public function getAlternativeLocationAddress(): ?string
+    {
+        return $this->alternativeLocationAddress;
+    }
+    public function getAlternativeLocationLatitude(): ?float
+    {
+        return $this->alternativeLocationLatitude;
+    }
+    public function getAlternativeLocationLongitude(): ?float
+    {
+        return $this->alternativeLocationLongitude;
+    }
+    public function getArrivalEstimate(): ?int
+    {
+        return $this->arrivalEstimate;
+    }
+    public function getContingent(): ?int
+    {
+        return $this->contingent;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
     /** @return list<int>|null */
-    public function getCustomerObjects(): ?array { return $this->customerObjects; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getDueDateOffset(): ?int { return $this->dueDateOffset; }
-    public function getDueDateTime(): ?int { return $this->dueDateTime; }
-    public function getEstimate(): ?int { return $this->estimate; }
-    public function getInternalDescription(): ?string { return $this->internalDescription; }
-    public function getName(): ?string { return $this->name; }
-    public function getPlanningEstimate(): ?int { return $this->planningEstimate; }
-    public function getRemainingEstimate(): ?int { return $this->remainingEstimate; }
-    public function getReturnEstimate(): ?int { return $this->returnEstimate; }
-    public function getServiceType(): ?int { return $this->serviceType; }
-    public function getTemplateName(): ?string { return $this->templateName; }
+    public function getCustomerObjects(): ?array
+    {
+        return $this->customerObjects;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getDueDateOffset(): ?int
+    {
+        return $this->dueDateOffset;
+    }
+    public function getDueDateTime(): ?int
+    {
+        return $this->dueDateTime;
+    }
+    public function getEstimate(): ?int
+    {
+        return $this->estimate;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getPlanningEstimate(): ?int
+    {
+        return $this->planningEstimate;
+    }
+    public function getRemainingEstimate(): ?int
+    {
+        return $this->remainingEstimate;
+    }
+    public function getReturnEstimate(): ?int
+    {
+        return $this->returnEstimate;
+    }
+    public function getServiceType(): ?int
+    {
+        return $this->serviceType;
+    }
+    public function getTemplateName(): ?string
+    {
+        return $this->templateName;
+    }
     /** @return list<int>|null */
-    public function getWorkers(): ?array { return $this->workers; }
+    public function getWorkers(): ?array
+    {
+        return $this->workers;
+    }
 }

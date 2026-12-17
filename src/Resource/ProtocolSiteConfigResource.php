@@ -10,7 +10,9 @@ use miralsoft\docbee\api\DTO\SiteConfigDTO;
 /** Provides access to the Docbee protocol site configuration. */
 final class ProtocolSiteConfigResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     public function get(): SiteConfigDTO
     {

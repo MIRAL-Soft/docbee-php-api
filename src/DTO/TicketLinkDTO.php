@@ -18,7 +18,8 @@ final class TicketLinkDTO extends AbstractDTO
         private ?int $ticket,
         /** ticket link type identifier */
         private ?int $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,8 +41,20 @@ final class TicketLinkDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getTicket(): ?int { return $this->ticket; }
-    public function getType(): ?int { return $this->type; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getTicket(): ?int
+    {
+        return $this->ticket;
+    }
+    public function getType(): ?int
+    {
+        return $this->type;
+    }
 }

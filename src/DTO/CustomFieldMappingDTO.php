@@ -11,22 +11,23 @@ final class CustomFieldMappingDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** name */
         private readonly ?string $name,
         /** indicates if this is customer info data */
-        private readonly ?bool   $isCustomerInfoData,
+        private readonly ?bool $isCustomerInfoData,
         /** important */
-        private readonly ?bool   $important,
+        private readonly ?bool $important,
         /** modified date */
         private readonly ?string $modified,
         /** type */
-        private ?string          $type,
+        private ?string $type,
         /** selectionCategory identifier */
-        private ?int             $selectionCategory,
+        private ?int $selectionCategory,
         /** observerCategory identifier */
-        private ?int             $observerCategory,
-    ) {}
+        private ?int $observerCategory,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -53,12 +54,36 @@ final class CustomFieldMappingDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int              { return $this->id; }
-    public function getName(): ?string         { return $this->name; }
-    public function isCustomerInfoData(): ?bool { return $this->isCustomerInfoData; }
-    public function isImportant(): ?bool       { return $this->important; }
-    public function getModified(): ?string     { return $this->modified; }
-    public function getType(): ?string         { return $this->type; }
-    public function getSelectionCategory(): ?int { return $this->selectionCategory; }
-    public function getObserverCategory(): ?int  { return $this->observerCategory; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function isCustomerInfoData(): ?bool
+    {
+        return $this->isCustomerInfoData;
+    }
+    public function isImportant(): ?bool
+    {
+        return $this->important;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getSelectionCategory(): ?int
+    {
+        return $this->selectionCategory;
+    }
+    public function getObserverCategory(): ?int
+    {
+        return $this->observerCategory;
+    }
 }

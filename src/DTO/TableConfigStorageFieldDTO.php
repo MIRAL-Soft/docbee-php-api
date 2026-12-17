@@ -11,22 +11,23 @@ final class TableConfigStorageFieldDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific field */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** modified date */
         private readonly ?string $modified,
         /** REST API Link */
         private readonly ?string $link,
         /** type */
-        private ?string          $type,
+        private ?string $type,
         /** sortOrder */
-        private ?int             $sortOrder,
+        private ?int $sortOrder,
         /** sortType */
-        private ?string          $sortType,
+        private ?string $sortType,
         /** customField identifier */
-        private ?int             $customField,
+        private ?int $customField,
         /** protocolColumnName */
-        private ?string          $protocolColumnName,
-    ) {}
+        private ?string $protocolColumnName,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -55,12 +56,36 @@ final class TableConfigStorageFieldDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int                    { return $this->id; }
-    public function getModified(): ?string           { return $this->modified; }
-    public function getLink(): ?string               { return $this->link; }
-    public function getType(): ?string               { return $this->type; }
-    public function getSortOrder(): ?int             { return $this->sortOrder; }
-    public function getSortType(): ?string           { return $this->sortType; }
-    public function getCustomField(): ?int           { return $this->customField; }
-    public function getProtocolColumnName(): ?string { return $this->protocolColumnName; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getSortOrder(): ?int
+    {
+        return $this->sortOrder;
+    }
+    public function getSortType(): ?string
+    {
+        return $this->sortType;
+    }
+    public function getCustomField(): ?int
+    {
+        return $this->customField;
+    }
+    public function getProtocolColumnName(): ?string
+    {
+        return $this->protocolColumnName;
+    }
 }

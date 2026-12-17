@@ -24,7 +24,8 @@ final class TicketBoardColumnDTO extends AbstractDTO
         private ?string $name,
         /** @var list<int>|null ticketStatus identifiers */
         private ?array $ticketStatuses
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -51,12 +52,33 @@ final class TicketBoardColumnDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getAdditionalInfo(): ?string { return $this->additionalInfo; }
-    public function getCustomField(): ?int { return $this->customField; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getAdditionalInfo(): ?string
+    {
+        return $this->additionalInfo;
+    }
+    public function getCustomField(): ?int
+    {
+        return $this->customField;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /** @return list<int>|null */
-    public function getTicketStatuses(): ?array { return $this->ticketStatuses; }
+    public function getTicketStatuses(): ?array
+    {
+        return $this->ticketStatuses;
+    }
 }

@@ -18,7 +18,8 @@ final class ProtocolGroupResource
     public function __construct(
         private readonly HttpClientInterface $http,
         private readonly int $protocolId,
-    ) {}
+    ) {
+    }
 
     private function base(int $templateGroupId): string
     {

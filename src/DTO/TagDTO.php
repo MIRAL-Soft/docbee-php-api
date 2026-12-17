@@ -22,7 +22,8 @@ final class TagDTO extends AbstractDTO
         private ?bool $deactivated,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -47,10 +48,28 @@ final class TagDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getColor(): ?string { return $this->color; }
-    public function isDeactivated(): ?bool { return $this->deactivated; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getColor(): ?string
+    {
+        return $this->color;
+    }
+    public function isDeactivated(): ?bool
+    {
+        return $this->deactivated;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

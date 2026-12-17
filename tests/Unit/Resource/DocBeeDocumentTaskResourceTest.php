@@ -84,9 +84,9 @@ final class DocBeeDocumentTaskResourceTest extends TestCase
         $this->resource->canBeDeleted(9);
 
         $this->assertCount(3, $calls);
-        $this->assertStringContainsString('workLog',      implode('|', $calls));
+        $this->assertStringContainsString('workLog', implode('|', $calls));
         $this->assertStringContainsString('planningTime', implode('|', $calls));
-        $this->assertStringContainsString('material',     implode('|', $calls));
+        $this->assertStringContainsString('material', implode('|', $calls));
     }
 
     public function testCanBeDeletedUsesCorrectNestedUrl(): void

@@ -28,7 +28,8 @@ final class AwayDTO extends AbstractDTO
         private ?int $substitutionUser,
         /** user identifier */
         private ?int $user
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -59,13 +60,40 @@ final class AwayDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getAwayReason(): ?int { return $this->awayReason; }
-    public function getEndDate(): ?string { return $this->endDate; }
-    public function getIsPeriod(): ?bool { return $this->isPeriod; }
-    public function getStartDate(): ?string { return $this->startDate; }
-    public function getSubstitutionUser(): ?int { return $this->substitutionUser; }
-    public function getUser(): ?int { return $this->user; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getAwayReason(): ?int
+    {
+        return $this->awayReason;
+    }
+    public function getEndDate(): ?string
+    {
+        return $this->endDate;
+    }
+    public function getIsPeriod(): ?bool
+    {
+        return $this->isPeriod;
+    }
+    public function getStartDate(): ?string
+    {
+        return $this->startDate;
+    }
+    public function getSubstitutionUser(): ?int
+    {
+        return $this->substitutionUser;
+    }
+    public function getUser(): ?int
+    {
+        return $this->user;
+    }
 }

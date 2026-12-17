@@ -13,36 +13,37 @@ final class WebhookDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific webhook */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** name */
         private readonly ?string $name,
         /** type */
         private readonly ?string $type,
         /** docBeeDocumentTemplate id */
-        private readonly ?int    $docBeeDocumentTemplate,
+        private readonly ?int $docBeeDocumentTemplate,
         /** ticketTemplate id */
-        private readonly ?int    $ticketTemplate,
+        private readonly ?int $ticketTemplate,
         /** protocolTemplate id */
-        private readonly ?int    $protocolTemplate,
+        private readonly ?int $protocolTemplate,
         /** withForm */
-        private readonly ?bool   $withForm,
+        private readonly ?bool $withForm,
         /** withEmail */
-        private readonly ?bool   $withEmail,
+        private readonly ?bool $withEmail,
         /** withAttachment */
-        private readonly ?bool   $withAttachment,
+        private readonly ?bool $withAttachment,
         /** threshold */
-        private readonly ?int    $threshold,
+        private readonly ?int $threshold,
         /** successText */
         private readonly ?string $successText,
         /** redirectUrl */
         private readonly ?string $redirectUrl,
         /** redirectWebhook id */
-        private readonly ?int    $redirectWebhook,
+        private readonly ?int $redirectWebhook,
         /** ruleEngineAction id */
-        private readonly ?int    $ruleEngineActionId,
+        private readonly ?int $ruleEngineActionId,
         /** REST API Link */
         private readonly ?string $link,
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -86,24 +87,69 @@ final class WebhookDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int                      { return $this->id; }
-    public function getName(): ?string                 { return $this->name; }
-    public function getType(): ?string                 { return $this->type; }
-    public function getDocBeeDocumentTemplate(): ?int  { return $this->docBeeDocumentTemplate; }
-    public function getTicketTemplate(): ?int          { return $this->ticketTemplate; }
-    public function getProtocolTemplate(): ?int        { return $this->protocolTemplate; }
-    public function isWithForm(): ?bool                { return $this->withForm; }
-    public function isWithEmail(): ?bool               { return $this->withEmail; }
-    public function isWithAttachment(): ?bool          { return $this->withAttachment; }
-    public function getThreshold(): ?int               { return $this->threshold; }
-    public function getSuccessText(): ?string          { return $this->successText; }
-    public function getRedirectUrl(): ?string          { return $this->redirectUrl; }
-    public function getRedirectWebhook(): ?int         { return $this->redirectWebhook; }
-    public function getRuleEngineActionId(): ?int      { return $this->ruleEngineActionId; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getDocBeeDocumentTemplate(): ?int
+    {
+        return $this->docBeeDocumentTemplate;
+    }
+    public function getTicketTemplate(): ?int
+    {
+        return $this->ticketTemplate;
+    }
+    public function getProtocolTemplate(): ?int
+    {
+        return $this->protocolTemplate;
+    }
+    public function isWithForm(): ?bool
+    {
+        return $this->withForm;
+    }
+    public function isWithEmail(): ?bool
+    {
+        return $this->withEmail;
+    }
+    public function isWithAttachment(): ?bool
+    {
+        return $this->withAttachment;
+    }
+    public function getThreshold(): ?int
+    {
+        return $this->threshold;
+    }
+    public function getSuccessText(): ?string
+    {
+        return $this->successText;
+    }
+    public function getRedirectUrl(): ?string
+    {
+        return $this->redirectUrl;
+    }
+    public function getRedirectWebhook(): ?int
+    {
+        return $this->redirectWebhook;
+    }
+    public function getRuleEngineActionId(): ?int
+    {
+        return $this->ruleEngineActionId;
+    }
 
     /**
      * Returns the read-only generated webhook URL.
      * Only populated when retrieved from the API; null for newly created objects.
      */
-    public function getLink(): ?string { return $this->link; }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
 }

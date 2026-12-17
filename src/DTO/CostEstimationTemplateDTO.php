@@ -41,7 +41,8 @@ final class CostEstimationTemplateDTO extends AbstractDTO
         private ?int $taskPersonInCharge,
         /** ticketLinkType identifier (only valid for mode SUBTASK2DOCUMENT_TASK2TICKET) */
         private ?int $ticketLinkType
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -86,21 +87,63 @@ final class CostEstimationTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getMode(): ?string { return $this->mode; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getMode(): ?string
+    {
+        return $this->mode;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getTasks(): ?array { return $this->tasks; }
-    public function getDefaultBuffer(): ?float { return $this->defaultBuffer; }
-    public function getDefaultServiceType(): ?int { return $this->defaultServiceType; }
-    public function getDefaultTicketCategory(): ?int { return $this->defaultTicketCategory; }
-    public function getName(): ?string { return $this->name; }
-    public function getPdfLayout(): ?int { return $this->pdfLayout; }
-    public function getPersonInCharge(): ?int { return $this->personInCharge; }
-    public function getPrependNameToTaskName(): ?bool { return $this->prependNameToTaskName; }
-    public function getTaskPersonInCharge(): ?int { return $this->taskPersonInCharge; }
-    public function getTicketLinkType(): ?int { return $this->ticketLinkType; }
+    public function getTasks(): ?array
+    {
+        return $this->tasks;
+    }
+    public function getDefaultBuffer(): ?float
+    {
+        return $this->defaultBuffer;
+    }
+    public function getDefaultServiceType(): ?int
+    {
+        return $this->defaultServiceType;
+    }
+    public function getDefaultTicketCategory(): ?int
+    {
+        return $this->defaultTicketCategory;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getPdfLayout(): ?int
+    {
+        return $this->pdfLayout;
+    }
+    public function getPersonInCharge(): ?int
+    {
+        return $this->personInCharge;
+    }
+    public function getPrependNameToTaskName(): ?bool
+    {
+        return $this->prependNameToTaskName;
+    }
+    public function getTaskPersonInCharge(): ?int
+    {
+        return $this->taskPersonInCharge;
+    }
+    public function getTicketLinkType(): ?int
+    {
+        return $this->ticketLinkType;
+    }
 }

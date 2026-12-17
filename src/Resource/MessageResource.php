@@ -11,7 +11,9 @@ use miralsoft\docbee\api\Client\HttpClientInterface;
  */
 final class MessageResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     /**
      * Send a mail message.

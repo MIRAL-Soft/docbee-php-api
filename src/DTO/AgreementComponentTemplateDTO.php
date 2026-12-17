@@ -24,7 +24,8 @@ final class AgreementComponentTemplateDTO extends AbstractDTO
         private ?int $sla,
         /** withinWorkingSla */
         private ?bool $withinWorkingSla
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -51,11 +52,32 @@ final class AgreementComponentTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getInclusive(): ?bool { return $this->inclusive; }
-    public function getServiceType(): ?int { return $this->serviceType; }
-    public function getSla(): ?int { return $this->sla; }
-    public function getWithinWorkingSla(): ?bool { return $this->withinWorkingSla; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getInclusive(): ?bool
+    {
+        return $this->inclusive;
+    }
+    public function getServiceType(): ?int
+    {
+        return $this->serviceType;
+    }
+    public function getSla(): ?int
+    {
+        return $this->sla;
+    }
+    public function getWithinWorkingSla(): ?bool
+    {
+        return $this->withinWorkingSla;
+    }
 }

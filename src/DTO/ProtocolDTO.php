@@ -74,7 +74,8 @@ final class ProtocolDTO extends AbstractDTO
         private ?bool $sendMessage,
         /** ticket identifier */
         private ?int $ticket
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -134,43 +135,124 @@ final class ProtocolDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCanceled(): ?bool { return $this->canceled; }
-    public function getCanceledDate(): ?string { return $this->canceledDate; }
-    public function getEndDate(): ?string { return $this->endDate; }
-    public function getFinished(): ?bool { return $this->finished; }
-    public function getFinishedDate(): ?string { return $this->finishedDate; }
-    public function getProtocolNumber(): ?string { return $this->protocolNumber; }
-    public function getProtocolTemplate(): ?int { return $this->protocolTemplate; }
-    public function getServerModified(): ?string { return $this->serverModified; }
-    public function getWebLink(): ?string { return $this->webLink; }
-    public function getConfidentialTag(): ?int { return $this->confidentialTag; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCanceled(): ?bool
+    {
+        return $this->canceled;
+    }
+    public function getCanceledDate(): ?string
+    {
+        return $this->canceledDate;
+    }
+    public function getEndDate(): ?string
+    {
+        return $this->endDate;
+    }
+    public function getFinished(): ?bool
+    {
+        return $this->finished;
+    }
+    public function getFinishedDate(): ?string
+    {
+        return $this->finishedDate;
+    }
+    public function getProtocolNumber(): ?string
+    {
+        return $this->protocolNumber;
+    }
+    public function getProtocolTemplate(): ?int
+    {
+        return $this->protocolTemplate;
+    }
+    public function getServerModified(): ?string
+    {
+        return $this->serverModified;
+    }
+    public function getWebLink(): ?string
+    {
+        return $this->webLink;
+    }
+    public function getConfidentialTag(): ?int
+    {
+        return $this->confidentialTag;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getCustomerObjects(): ?array { return $this->customerObjects; }
-    public function getDocBeeDocument(): ?int { return $this->docBeeDocument; }
-    public function getDueDate(): ?string { return $this->dueDate; }
-    public function getFile(): ?int { return $this->file; }
+    public function getCustomerObjects(): ?array
+    {
+        return $this->customerObjects;
+    }
+    public function getDocBeeDocument(): ?int
+    {
+        return $this->docBeeDocument;
+    }
+    public function getDueDate(): ?string
+    {
+        return $this->dueDate;
+    }
+    public function getFile(): ?int
+    {
+        return $this->file;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getGroupData(): ?array { return $this->groupData; }
+    public function getGroupData(): ?array
+    {
+        return $this->groupData;
+    }
     /**
      * @return list<ProtocolGroupDataDTO>|null
      */
-    public function getGroups(): ?array { return $this->groups; }
-    public function getPersonInCharge(): ?int { return $this->personInCharge; }
+    public function getGroups(): ?array
+    {
+        return $this->groups;
+    }
+    public function getPersonInCharge(): ?int
+    {
+        return $this->personInCharge;
+    }
     /**
      * @return list<ProtocolEntryDTO>|null
      */
-    public function getProtocolEntries(): ?array { return $this->protocolEntries; }
-    public function getSendMessage(): ?bool { return $this->sendMessage; }
-    public function getTicket(): ?int { return $this->ticket; }
+    public function getProtocolEntries(): ?array
+    {
+        return $this->protocolEntries;
+    }
+    public function getSendMessage(): ?bool
+    {
+        return $this->sendMessage;
+    }
+    public function getTicket(): ?int
+    {
+        return $this->ticket;
+    }
 }

@@ -29,23 +29,23 @@ final class CustomFieldResourceTest extends TestCase
 
     public function testParentTypeConstantsAreDefined(): void
     {
-        $this->assertSame('DOCBEE_DOCUMENT',   CustomFieldResource::PARENT_TYPE_DOCBEE_DOCUMENT);
-        $this->assertSame('TICKET',            CustomFieldResource::PARENT_TYPE_TICKET);
-        $this->assertSame('CUSTOMER',          CustomFieldResource::PARENT_TYPE_CUSTOMER);
-        $this->assertSame('CUSTOMER_CONTACT',  CustomFieldResource::PARENT_TYPE_CUSTOMER_CONTACT);
+        $this->assertSame('DOCBEE_DOCUMENT', CustomFieldResource::PARENT_TYPE_DOCBEE_DOCUMENT);
+        $this->assertSame('TICKET', CustomFieldResource::PARENT_TYPE_TICKET);
+        $this->assertSame('CUSTOMER', CustomFieldResource::PARENT_TYPE_CUSTOMER);
+        $this->assertSame('CUSTOMER_CONTACT', CustomFieldResource::PARENT_TYPE_CUSTOMER_CONTACT);
         $this->assertSame('CUSTOMER_LOCATION', CustomFieldResource::PARENT_TYPE_CUSTOMER_LOCATION);
-        $this->assertSame('MATERIAL_ITEM',     CustomFieldResource::PARENT_TYPE_MATERIAL_ITEM);
+        $this->assertSame('MATERIAL_ITEM', CustomFieldResource::PARENT_TYPE_MATERIAL_ITEM);
     }
 
     public function testFieldTypeConstantsAreDefined(): void
     {
         $this->assertSame('SINGLELINE_TEXT', CustomFieldResource::TYPE_SINGLELINE_TEXT);
-        $this->assertSame('MULTILINE_TEXT',  CustomFieldResource::TYPE_MULTILINE_TEXT);
-        $this->assertSame('NUMBER_LONG',     CustomFieldResource::TYPE_NUMBER_LONG);
-        $this->assertSame('NUMBER_DECIMAL',  CustomFieldResource::TYPE_NUMBER_DECIMAL);
-        $this->assertSame('BOOLEAN',         CustomFieldResource::TYPE_BOOLEAN);
-        $this->assertSame('DATE',            CustomFieldResource::TYPE_DATE);
-        $this->assertSame('SELECTION',       CustomFieldResource::TYPE_SELECTION);
+        $this->assertSame('MULTILINE_TEXT', CustomFieldResource::TYPE_MULTILINE_TEXT);
+        $this->assertSame('NUMBER_LONG', CustomFieldResource::TYPE_NUMBER_LONG);
+        $this->assertSame('NUMBER_DECIMAL', CustomFieldResource::TYPE_NUMBER_DECIMAL);
+        $this->assertSame('BOOLEAN', CustomFieldResource::TYPE_BOOLEAN);
+        $this->assertSame('DATE', CustomFieldResource::TYPE_DATE);
+        $this->assertSame('SELECTION', CustomFieldResource::TYPE_SELECTION);
     }
 
     // ── findByParentType ──────────────────────────────────────────────────────
@@ -189,8 +189,7 @@ final class CustomFieldResourceTest extends TestCase
                     $d['name']       === 'newField'
                     && $d['parentType']  === 'DOCBEE_DOCUMENT'
                     && $d['type']        === 'SINGLELINE_TEXT'
-                    && $d['searchable']  === true
-                )
+                    && $d['searchable']  === true)
             )
             ->willReturn(['id' => 99, 'name' => 'newField', 'parentType' => 'DOCBEE_DOCUMENT', 'type' => 'SINGLELINE_TEXT']);
 
@@ -210,8 +209,7 @@ final class CustomFieldResourceTest extends TestCase
                 'customField',
                 $this->callback(fn(array $d): bool =>
                     $d['searchable']         === false
-                    && $d['visibleForCustomer'] === true
-                )
+                    && $d['visibleForCustomer'] === true)
             )
             ->willReturn(['id' => 77, 'name' => 'f', 'parentType' => 'TICKET', 'type' => 'BOOLEAN']);
 

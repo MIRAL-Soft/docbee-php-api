@@ -18,6 +18,7 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 final class ProtocolDocumentTemplateResource extends AbstractResource
 {
     use NotSearchable;
+
     protected string $dtoClass = ProtocolDocumentTemplateDTO::class;
     protected string $listKey  = 'protocolDocumentTemplate';
 

@@ -18,7 +18,8 @@ final class TaskTemplateProfileDTO extends AbstractDTO
         private ?string $name,
         /** @var list<int>|null list of taskTemplate identifiers */
         private ?array $taskTemplates
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,9 +41,21 @@ final class TaskTemplateProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /** @return list<int>|null */
-    public function getTaskTemplates(): ?array { return $this->taskTemplates; }
+    public function getTaskTemplates(): ?array
+    {
+        return $this->taskTemplates;
+    }
 }

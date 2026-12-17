@@ -46,7 +46,8 @@ final class UserActivityDTO extends AbstractDTO
         private ?string $userEmail,
         /** Telephone or mobile number of a user. Only used if user is not provided. */
         private ?string $userPhoneNumber
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -95,22 +96,76 @@ final class UserActivityDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getProcessed(): ?bool { return $this->processed; }
-    public function getContactEmail(): ?string { return $this->contactEmail; }
-    public function getContactPhoneNumber(): ?string { return $this->contactPhoneNumber; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
-    public function getDaily(): ?bool { return $this->daily; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getDuration(): ?int { return $this->duration; }
-    public function getStartDate(): ?string { return $this->startDate; }
-    public function getTitle(): ?string { return $this->title; }
-    public function getType(): ?string { return $this->type; }
-    public function getUrl(): ?string { return $this->url; }
-    public function getUser(): ?int { return $this->user; }
-    public function getUserEmail(): ?string { return $this->userEmail; }
-    public function getUserPhoneNumber(): ?string { return $this->userPhoneNumber; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getProcessed(): ?bool
+    {
+        return $this->processed;
+    }
+    public function getContactEmail(): ?string
+    {
+        return $this->contactEmail;
+    }
+    public function getContactPhoneNumber(): ?string
+    {
+        return $this->contactPhoneNumber;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
+    public function getDaily(): ?bool
+    {
+        return $this->daily;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getDuration(): ?int
+    {
+        return $this->duration;
+    }
+    public function getStartDate(): ?string
+    {
+        return $this->startDate;
+    }
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getUrl(): ?string
+    {
+        return $this->url;
+    }
+    public function getUser(): ?int
+    {
+        return $this->user;
+    }
+    public function getUserEmail(): ?string
+    {
+        return $this->userEmail;
+    }
+    public function getUserPhoneNumber(): ?string
+    {
+        return $this->userPhoneNumber;
+    }
 }

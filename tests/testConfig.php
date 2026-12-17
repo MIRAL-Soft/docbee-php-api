@@ -12,4 +12,4 @@
  */
 
 define('DOCBEE_TEST_TENANT', getenv('DOCBEE_TENANT') ?: '');
-define('DOCBEE_TEST_TOKEN',  getenv('DOCBEE_TOKEN')  ?: '');
+define('DOCBEE_TEST_TOKEN', getenv('DOCBEE_TOKEN')  ?: '');

@@ -51,9 +51,9 @@ final class DocbeeConfig
     public function __construct(
         string $tenant,
         string $token,
-        private readonly int $timeout        = self::DEFAULT_TIMEOUT,
+        private readonly int $timeout = self::DEFAULT_TIMEOUT,
         private readonly int $connectTimeout = self::DEFAULT_CONNECT_TIMEOUT,
-        private readonly int $maxRetries     = self::DEFAULT_MAX_RETRIES,
+        private readonly int $maxRetries = self::DEFAULT_MAX_RETRIES,
     ) {
         $tenant = trim($tenant);
         $token  = trim($token);

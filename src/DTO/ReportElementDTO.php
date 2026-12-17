@@ -24,7 +24,8 @@ final class ReportElementDTO extends AbstractDTO
          * @var array<string, mixed>|null viewConfiguration
          */
         private ?array $viewConfiguration
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -48,15 +49,30 @@ final class ReportElementDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getSettings(): ?array { return $this->settings; }
+    public function getSettings(): ?array
+    {
+        return $this->settings;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getViewConfiguration(): ?array { return $this->viewConfiguration; }
+    public function getViewConfiguration(): ?array
+    {
+        return $this->viewConfiguration;
+    }
 }

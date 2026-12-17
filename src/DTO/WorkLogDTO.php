@@ -11,7 +11,7 @@ final class WorkLogDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific workLog */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** created date */
         private readonly ?string $created,
         /** modified date */
@@ -19,42 +19,43 @@ final class WorkLogDTO extends AbstractDTO
         /** REST API Link */
         private readonly ?string $link,
         /** factor */
-        private readonly ?float  $factor,
+        private readonly ?float $factor,
         /** agreement identifier */
-        private readonly ?int    $agreement,
+        private readonly ?int $agreement,
         /** invoice time */
-        private readonly ?int    $invoiceTime,
+        private readonly ?int $invoiceTime,
         /** invoice time with agreement */
-        private readonly ?int    $invoiceTimeWithAgreement,
+        private readonly ?int $invoiceTimeWithAgreement,
         /** revised time */
-        private readonly ?int    $revisedTime,
+        private readonly ?int $revisedTime,
         /** contingent time */
-        private readonly ?int    $contingentTime,
+        private readonly ?int $contingentTime,
         /** price */
-        private readonly ?float  $price,
+        private readonly ?float $price,
         /** internal price */
-        private readonly ?float  $internalPrice,
+        private readonly ?float $internalPrice,
         /** revised price */
-        private readonly ?float  $revisedPrice,
+        private readonly ?float $revisedPrice,
         /** contingent price */
-        private readonly ?float  $contingentPrice,
+        private readonly ?float $contingentPrice,
         /** invoice price */
-        private readonly ?float  $invoicePrice,
+        private readonly ?float $invoicePrice,
         /** invoice price with agreement */
-        private readonly ?float  $invoicePriceWithAgreement,
+        private readonly ?float $invoicePriceWithAgreement,
         /** erp amount */
-        private readonly ?float  $erpAmount,
+        private readonly ?float $erpAmount,
         /** started */
-        private ?string          $started,
+        private ?string $started,
         /** time */
-        private ?int             $time,
+        private ?int $time,
         /** user identifier */
-        private ?int             $worker,
+        private ?int $worker,
         /** comment */
-        private ?string          $comment,
+        private ?string $comment,
         /** remainingEstimate of the task */
-        private ?int             $remainingEstimate,
-    ) {}
+        private ?int $remainingEstimate,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -97,26 +98,92 @@ final class WorkLogDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int                          { return $this->id; }
-    public function getCreated(): ?string                  { return $this->created; }
-    public function getModified(): ?string                 { return $this->modified; }
-    public function getLink(): ?string                     { return $this->link; }
-    public function getFactor(): ?float                    { return $this->factor; }
-    public function getAgreement(): ?int                   { return $this->agreement; }
-    public function getInvoiceTime(): ?int                 { return $this->invoiceTime; }
-    public function getInvoiceTimeWithAgreement(): ?int    { return $this->invoiceTimeWithAgreement; }
-    public function getRevisedTime(): ?int                 { return $this->revisedTime; }
-    public function getContingentTime(): ?int              { return $this->contingentTime; }
-    public function getPrice(): ?float                     { return $this->price; }
-    public function getInternalPrice(): ?float             { return $this->internalPrice; }
-    public function getRevisedPrice(): ?float              { return $this->revisedPrice; }
-    public function getContingentPrice(): ?float           { return $this->contingentPrice; }
-    public function getInvoicePrice(): ?float              { return $this->invoicePrice; }
-    public function getInvoicePriceWithAgreement(): ?float { return $this->invoicePriceWithAgreement; }
-    public function getErpAmount(): ?float                 { return $this->erpAmount; }
-    public function getStarted(): ?string                  { return $this->started; }
-    public function getTime(): ?int                        { return $this->time; }
-    public function getWorker(): ?int                      { return $this->worker; }
-    public function getComment(): ?string                  { return $this->comment; }
-    public function getRemainingEstimate(): ?int           { return $this->remainingEstimate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getFactor(): ?float
+    {
+        return $this->factor;
+    }
+    public function getAgreement(): ?int
+    {
+        return $this->agreement;
+    }
+    public function getInvoiceTime(): ?int
+    {
+        return $this->invoiceTime;
+    }
+    public function getInvoiceTimeWithAgreement(): ?int
+    {
+        return $this->invoiceTimeWithAgreement;
+    }
+    public function getRevisedTime(): ?int
+    {
+        return $this->revisedTime;
+    }
+    public function getContingentTime(): ?int
+    {
+        return $this->contingentTime;
+    }
+    public function getPrice(): ?float
+    {
+        return $this->price;
+    }
+    public function getInternalPrice(): ?float
+    {
+        return $this->internalPrice;
+    }
+    public function getRevisedPrice(): ?float
+    {
+        return $this->revisedPrice;
+    }
+    public function getContingentPrice(): ?float
+    {
+        return $this->contingentPrice;
+    }
+    public function getInvoicePrice(): ?float
+    {
+        return $this->invoicePrice;
+    }
+    public function getInvoicePriceWithAgreement(): ?float
+    {
+        return $this->invoicePriceWithAgreement;
+    }
+    public function getErpAmount(): ?float
+    {
+        return $this->erpAmount;
+    }
+    public function getStarted(): ?string
+    {
+        return $this->started;
+    }
+    public function getTime(): ?int
+    {
+        return $this->time;
+    }
+    public function getWorker(): ?int
+    {
+        return $this->worker;
+    }
+    public function getComment(): ?string
+    {
+        return $this->comment;
+    }
+    public function getRemainingEstimate(): ?int
+    {
+        return $this->remainingEstimate;
+    }
 }

@@ -10,7 +10,9 @@ use miralsoft\docbee\api\DTO\SearchDTO;
 /** Provides access to the Docbee global search. */
 final class SearchResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     public function search(string $query): SearchDTO
     {

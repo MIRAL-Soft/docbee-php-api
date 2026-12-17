@@ -26,7 +26,8 @@ final class MessageBucketDTO extends AbstractDTO
         private ?bool $sendMail,
         /** send web notification flag */
         private ?bool $sendWebNotification
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -56,12 +57,36 @@ final class MessageBucketDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getSendingTime(): ?string { return $this->sendingTime; }
-    public function getMessageTemplate(): ?int { return $this->messageTemplate; }
-    public function getWebNotificationMessageTemplate(): ?int { return $this->webNotificationMessageTemplate; }
-    public function isSendMail(): ?bool { return $this->sendMail; }
-    public function isSendWebNotification(): ?bool { return $this->sendWebNotification; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSendingTime(): ?string
+    {
+        return $this->sendingTime;
+    }
+    public function getMessageTemplate(): ?int
+    {
+        return $this->messageTemplate;
+    }
+    public function getWebNotificationMessageTemplate(): ?int
+    {
+        return $this->webNotificationMessageTemplate;
+    }
+    public function isSendMail(): ?bool
+    {
+        return $this->sendMail;
+    }
+    public function isSendWebNotification(): ?bool
+    {
+        return $this->sendWebNotification;
+    }
 }

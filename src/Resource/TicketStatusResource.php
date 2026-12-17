@@ -91,5 +91,8 @@ final class TicketStatusResource extends AbstractResource
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function guess(array $data): array { return $this->http->post("{$this->endpoint}/guess", $data); }
+    public function guess(array $data): array
+    {
+        return $this->http->post("{$this->endpoint}/guess", $data);
+    }
 }

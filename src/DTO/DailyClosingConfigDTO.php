@@ -40,7 +40,8 @@ final class DailyClosingConfigDTO extends AbstractDTO
          * @var array<string, mixed>|null
          */
         private ?array $webNotificationTemplate
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -85,22 +86,58 @@ final class DailyClosingConfigDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCcMailRecievers(): ?string { return $this->ccMailRecievers; }
-    public function getCountOnlyExternalTimes(): ?bool { return $this->countOnlyExternalTimes; }
-    public function getCountOnlyFinishedTimes(): ?bool { return $this->countOnlyFinishedTimes; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCcMailRecievers(): ?string
+    {
+        return $this->ccMailRecievers;
+    }
+    public function getCountOnlyExternalTimes(): ?bool
+    {
+        return $this->countOnlyExternalTimes;
+    }
+    public function getCountOnlyFinishedTimes(): ?bool
+    {
+        return $this->countOnlyFinishedTimes;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getMessageTemplate(): ?array { return $this->messageTemplate; }
-    public function getMinTime(): ?int { return $this->minTime; }
-    public function getName(): ?string { return $this->name; }
-    public function getSendMail(): ?bool { return $this->sendMail; }
-    public function getSendWebNotification(): ?bool { return $this->sendWebNotification; }
-    public function getShowReminder(): ?bool { return $this->showReminder; }
-    public function getTimeOffset(): ?int { return $this->timeOffset; }
+    public function getMessageTemplate(): ?array
+    {
+        return $this->messageTemplate;
+    }
+    public function getMinTime(): ?int
+    {
+        return $this->minTime;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSendMail(): ?bool
+    {
+        return $this->sendMail;
+    }
+    public function getSendWebNotification(): ?bool
+    {
+        return $this->sendWebNotification;
+    }
+    public function getShowReminder(): ?bool
+    {
+        return $this->showReminder;
+    }
+    public function getTimeOffset(): ?int
+    {
+        return $this->timeOffset;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getWebNotificationTemplate(): ?array { return $this->webNotificationTemplate; }
+    public function getWebNotificationTemplate(): ?array
+    {
+        return $this->webNotificationTemplate;
+    }
 }

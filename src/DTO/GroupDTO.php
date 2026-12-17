@@ -56,7 +56,8 @@ final class GroupDTO extends AbstractDTO
         private ?string $pdfOrientation,
         /** pdfStyle */
         private ?string $pdfStyle
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -112,29 +113,95 @@ final class GroupDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getComponent(): ?int { return $this->component; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getComponent(): ?int
+    {
+        return $this->component;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getEntryMappings(): ?array { return $this->entryMappings; }
-    public function getName(): ?string { return $this->name; }
-    public function getInternalName(): ?string { return $this->internalName; }
-    public function getPdfName(): ?string { return $this->pdfName; }
-    public function getAvoidBreak(): ?bool { return $this->avoidBreak; }
-    public function getPdfHide(): ?bool { return $this->pdfHide; }
-    public function getIsMultiGroup(): ?bool { return $this->isMultiGroup; }
-    public function getShowMultiGroupAsTable(): ?bool { return $this->showMultiGroupAsTable; }
-    public function getMultiGroupMinSize(): ?int { return $this->multiGroupMinSize; }
-    public function getMultiGroupMaxSize(): ?int { return $this->multiGroupMaxSize; }
-    public function getMultiGroupAddButtonLabel(): ?string { return $this->multiGroupAddButtonLabel; }
-    public function getPosition(): ?int { return $this->position; }
-    public function getGroupContainer(): ?int { return $this->groupContainer; }
-    public function getGroupStyle(): ?int { return $this->groupStyle; }
-    public function getPdfTableLayout(): ?bool { return $this->pdfTableLayout; }
-    public function getOrientation(): ?string { return $this->orientation; }
-    public function getPdfOrientation(): ?string { return $this->pdfOrientation; }
-    public function getPdfStyle(): ?string { return $this->pdfStyle; }
+    public function getEntryMappings(): ?array
+    {
+        return $this->entryMappings;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getInternalName(): ?string
+    {
+        return $this->internalName;
+    }
+    public function getPdfName(): ?string
+    {
+        return $this->pdfName;
+    }
+    public function getAvoidBreak(): ?bool
+    {
+        return $this->avoidBreak;
+    }
+    public function getPdfHide(): ?bool
+    {
+        return $this->pdfHide;
+    }
+    public function getIsMultiGroup(): ?bool
+    {
+        return $this->isMultiGroup;
+    }
+    public function getShowMultiGroupAsTable(): ?bool
+    {
+        return $this->showMultiGroupAsTable;
+    }
+    public function getMultiGroupMinSize(): ?int
+    {
+        return $this->multiGroupMinSize;
+    }
+    public function getMultiGroupMaxSize(): ?int
+    {
+        return $this->multiGroupMaxSize;
+    }
+    public function getMultiGroupAddButtonLabel(): ?string
+    {
+        return $this->multiGroupAddButtonLabel;
+    }
+    public function getPosition(): ?int
+    {
+        return $this->position;
+    }
+    public function getGroupContainer(): ?int
+    {
+        return $this->groupContainer;
+    }
+    public function getGroupStyle(): ?int
+    {
+        return $this->groupStyle;
+    }
+    public function getPdfTableLayout(): ?bool
+    {
+        return $this->pdfTableLayout;
+    }
+    public function getOrientation(): ?string
+    {
+        return $this->orientation;
+    }
+    public function getPdfOrientation(): ?string
+    {
+        return $this->pdfOrientation;
+    }
+    public function getPdfStyle(): ?string
+    {
+        return $this->pdfStyle;
+    }
 }

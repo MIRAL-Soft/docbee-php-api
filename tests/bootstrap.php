@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * PHPUnit bootstrap file.
  *
@@ -9,6 +7,8 @@ declare(strict_types=1);
  * so that integration tests can access real API credentials without
  * committing sensitive data to version control.
  */
+
+declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 

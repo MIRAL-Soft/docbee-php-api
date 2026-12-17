@@ -9,7 +9,9 @@ use miralsoft\docbee\api\Client\HttpClientInterface;
 /** Provides access to Docbee AI features. */
 final class AiResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     /**
      * Generate a mail message using AI.

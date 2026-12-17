@@ -10,7 +10,9 @@ use miralsoft\docbee\api\DTO\UsageStatisticDTO;
 /** Provides access to Docbee usage statistics. */
 final class UsageStatisticsResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     public function get(): UsageStatisticDTO
     {

@@ -19,7 +19,13 @@ final class DocBeeDocumentRecurrenceResource extends AbstractResource
     protected string $listKey  = 'docBeeDocumentRecurrence';
 
     /** @return array<string, mixed> */
-    public function clone(int $id): array { return $this->http->put("{$this->endpoint}/{$id}/clone", []); }
+    public function clone(int $id): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/clone", []);
+    }
     /** @return array<string, mixed> */
-    public function createPastDocuments(int $id): array { return $this->http->put("{$this->endpoint}/{$id}/createPastDocuments", []); }
+    public function createPastDocuments(int $id): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/createPastDocuments", []);
+    }
 }

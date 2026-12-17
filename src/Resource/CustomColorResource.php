@@ -6,8 +6,8 @@ namespace miralsoft\docbee\api\Resource;
 
 use miralsoft\docbee\api\DTO\CustomColorDTO;
 use miralsoft\docbee\api\Query\QueryBuilder;
-
 use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
+
 /**
  * Provides access to Docbee CustomColor records.
  *
@@ -16,6 +16,7 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 final class CustomColorResource extends AbstractResource
 {
     use NotSearchable;
+
     protected string $endpoint = 'customColor';
     protected string $dtoClass = CustomColorDTO::class;
     protected string $listKey  = 'customColor';

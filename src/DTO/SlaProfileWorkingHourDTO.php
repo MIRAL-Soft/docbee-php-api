@@ -18,7 +18,8 @@ final class SlaProfileWorkingHourDTO extends AbstractDTO
         private ?int $from,
         /** end time */
         private ?int $till
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -41,8 +42,20 @@ final class SlaProfileWorkingHourDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getDayOfWeek(): ?string { return $this->dayOfWeek; }
-    public function getFrom(): ?int { return $this->from; }
-    public function getTill(): ?int { return $this->till; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getDayOfWeek(): ?string
+    {
+        return $this->dayOfWeek;
+    }
+    public function getFrom(): ?int
+    {
+        return $this->from;
+    }
+    public function getTill(): ?int
+    {
+        return $this->till;
+    }
 }

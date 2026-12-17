@@ -28,7 +28,8 @@ final class GroupContainerDTO extends AbstractDTO
         private ?string $orientation,
         /** pdfOrientation */
         private ?string $pdfOrientation
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -58,13 +59,40 @@ final class GroupContainerDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getType(): ?string { return $this->type; }
-    public function getName(): ?string { return $this->name; }
-    public function getIcon(): ?int { return $this->icon; }
-    public function getPosition(): ?int { return $this->position; }
-    public function getOrientation(): ?string { return $this->orientation; }
-    public function getPdfOrientation(): ?string { return $this->pdfOrientation; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getIcon(): ?int
+    {
+        return $this->icon;
+    }
+    public function getPosition(): ?int
+    {
+        return $this->position;
+    }
+    public function getOrientation(): ?string
+    {
+        return $this->orientation;
+    }
+    public function getPdfOrientation(): ?string
+    {
+        return $this->pdfOrientation;
+    }
 }

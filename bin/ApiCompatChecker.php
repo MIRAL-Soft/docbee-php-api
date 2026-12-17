@@ -34,7 +34,8 @@ final class FieldInfo
         public readonly bool $specNullable,
         public readonly ?string $specRef,        // original $ref target, if any
         public readonly bool $isNestedPath,      // e.g. "address.city"
-    ) {}
+    ) {
+    }
 }
 
 final class DtoFieldInfo
@@ -45,7 +46,8 @@ final class DtoFieldInfo
         public readonly bool $phpNullable,
         public readonly bool $phpReadOnly,
         public readonly ?string $nestedDtoClass = null,  // e.g. "WorkLogDTO" from @var WorkLogDTO[]|null
-    ) {}
+    ) {
+    }
 }
 
 final class DtoReport
@@ -125,15 +127,19 @@ final class CompatReport
     public function hasIssues(): bool
     {
         foreach ($this->dtoReports as $r) {
-            if (!empty($r->missingFields) || !empty($r->extraFields)
-                || !empty($r->readonlyMismatches) || !empty($r->typeMismatches)) {
+            if (
+                !empty($r->missingFields) || !empty($r->extraFields)
+                || !empty($r->readonlyMismatches) || !empty($r->typeMismatches)
+            ) {
                 return true;
             }
             // Also check nested DTO results
             foreach ($r->nestedDtoResults as $nested) {
                 $nr = $nested['report'];
-                if (!empty($nr->missingFields) || !empty($nr->extraFields)
-                    || !empty($nr->readonlyMismatches) || !empty($nr->typeMismatches)) {
+                if (
+                    !empty($nr->missingFields) || !empty($nr->extraFields)
+                    || !empty($nr->readonlyMismatches) || !empty($nr->typeMismatches)
+                ) {
                     return true;
                 }
             }
@@ -185,15 +191,15 @@ final class ApiCompatChecker
 {
     private readonly string $specUrl;
     private readonly string $snapshotFile;
-    private readonly int    $fetchTimeout;
+    private readonly int $fetchTimeout;
     private readonly string $dtoPath;
     private readonly string $dtoNamespace;
     private readonly string $resourcePath;
     private readonly string $resourceNamespace;
     /** @var list<string> */
-    private readonly array  $dtoSkip;
+    private readonly array $dtoSkip;
     /** @var array<string,string> short DTO name → spec schema name overrides */
-    private readonly array  $dtoSchemaMap;
+    private readonly array $dtoSchemaMap;
 
     public function __construct(array $config)
     {
@@ -613,12 +619,14 @@ final class ApiCompatChecker
                         //   private ?array $workLogs,
                         // We find each /** ... */ block that is immediately followed by a
                         // property declaration ($varName).
-                        if (preg_match_all(
-                            '/\/\*\*\s*(.*?)\s*\*\/\s*(?:private|protected|public|readonly|\s)*\s*\?\s*array\s+\$(\w+)/s',
-                            $ctorSrc,
-                            $matches,
-                            PREG_SET_ORDER,
-                        )) {
+                        if (
+                            preg_match_all(
+                                '/\/\*\*\s*(.*?)\s*\*\/\s*(?:private|protected|public|readonly|\s)*\s*\?\s*array\s+\$(\w+)/s',
+                                $ctorSrc,
+                                $matches,
+                                PREG_SET_ORDER,
+                            )
+                        ) {
                             foreach ($matches as $m) {
                                 $docContent = $m[1];
                                 $paramName  = $m[2];
@@ -847,10 +855,14 @@ final class ApiCompatChecker
             $helperMethods = [];
             // Note: [^}]{0,2000} – no /s flag needed (character classes match newlines by default);
             // the upper bound prevents excessive backtracking on pathological input.
-            if (preg_match_all(
-                '/private\s+function\s+(\w+)\s*\([^)]*\)\s*:\s*string\s*\{[^}]{0,2000}return\s*"([^"]+)"\s*;/',
-                $src, $helperMatches, PREG_SET_ORDER
-            ) !== false) {
+            if (
+                preg_match_all(
+                    '/private\s+function\s+(\w+)\s*\([^)]*\)\s*:\s*string\s*\{[^}]{0,2000}return\s*"([^"]+)"\s*;/',
+                    $src,
+                    $helperMatches,
+                    PREG_SET_ORDER
+                ) !== false
+            ) {
                 foreach ($helperMatches as $hm) {
                     $tpl = str_replace(['{$this->endpoint}', '{$this->base}'], $baseEndpoint, $hm[2]);
                     $tpl = preg_replace('/\{\$[^}]+\}/', '*', $tpl) ?? $tpl;
@@ -863,19 +875,25 @@ final class ApiCompatChecker
             foreach ($helperMethods as $helperName => $helperBase) {
                 $hp = preg_quote($helperName, '/');
                 // Single-quoted suffix: . '/entries'
-                if (preg_match_all(
-                    '/\$this->http->\w+\s*\(\s*\$this->' . $hp . '\s*\([^)]*\)\s*\.\s*\'([^\']+)\'/',
-                    $src, $sfxMatches
-                ) !== false) {
+                if (
+                    preg_match_all(
+                        '/\$this->http->\w+\s*\(\s*\$this->' . $hp . '\s*\([^)]*\)\s*\.\s*\'([^\']+)\'/',
+                        $src,
+                        $sfxMatches
+                    ) !== false
+                ) {
                     foreach ($sfxMatches[1] as $sfx) {
                         $paths[] = $helperBase . $sfx;
                     }
                 }
                 // Double-quoted suffix (may contain variables): . "/{$groupIdx}/entries"
-                if (preg_match_all(
-                    '/\$this->http->\w+\s*\(\s*\$this->' . $hp . '\s*\([^)]*\)\s*\.\s*"([^"]+)"/',
-                    $src, $sfxMatches
-                ) !== false) {
+                if (
+                    preg_match_all(
+                        '/\$this->http->\w+\s*\(\s*\$this->' . $hp . '\s*\([^)]*\)\s*\.\s*"([^"]+)"/',
+                        $src,
+                        $sfxMatches
+                    ) !== false
+                ) {
                     foreach ($sfxMatches[1] as $sfx) {
                         $sfx = preg_replace('/\{\$[^}]+\}/', '*', $sfx) ?? $sfx;
                         if (!str_contains($sfx, '$')) {
@@ -1028,7 +1046,7 @@ final class ApiCompatChecker
             if ($specField->specReadOnly !== $dtoField->phpReadOnly) {
                 $report->readonlyMismatches[] = [
                     'field'       => $fieldName,
-                    'specReadOnly'=> $specField->specReadOnly,
+                    'specReadOnly' => $specField->specReadOnly,
                     'dtoReadOnly' => $dtoField->phpReadOnly,
                 ];
             }
@@ -1038,7 +1056,7 @@ final class ApiCompatChecker
             if ($specPhpType !== null && !$this->typesAreCompatible($specPhpType, $dtoField->phpType)) {
                 $report->typeMismatches[] = [
                     'field'   => $fieldName,
-                    'specType'=> $specField->specType . ($specField->specRef ? " (\$ref)" : ''),
+                    'specType' => $specField->specType . ($specField->specRef ? " (\$ref)" : ''),
                     'dtoType' => $dtoField->phpType,
                 ];
             }
@@ -1360,9 +1378,9 @@ final class ApiCompatChecker
 
         sort($coverage->implemented);
         sort($coverage->notImplemented);
-        usort($coverage->missingResources,    fn($a, $b) => strcmp($a['path'], $b['path']));
+        usort($coverage->missingResources, fn($a, $b) => strcmp($a['path'], $b['path']));
         usort($coverage->missingSubResources, fn($a, $b) => strcmp($a['path'], $b['path']));
-        usort($coverage->missingActions,      fn($a, $b) => strcmp($a['path'], $b['path']));
+        usort($coverage->missingActions, fn($a, $b) => strcmp($a['path'], $b['path']));
 
         return $coverage;
     }
@@ -1383,7 +1401,7 @@ final class ApiCompatChecker
         $liveSchemas     = array_keys($spec['components']['schemas']     ?? []);
         $snapshotSchemas = array_keys($snapshot['components']['schemas'] ?? []);
 
-        $change->schemasAdded   = array_values(array_diff($liveSchemas,     $snapshotSchemas));
+        $change->schemasAdded   = array_values(array_diff($liveSchemas, $snapshotSchemas));
         $change->schemasRemoved = array_values(array_diff($snapshotSchemas, $liveSchemas));
 
         // Per-schema field diff for schemas present in both
@@ -1393,7 +1411,7 @@ final class ApiCompatChecker
             $snapshotSchema = $snapshot['components']['schemas'][$schemaName];
 
             $liveVisited = $snapVisited = [];
-            $liveFields  = $this->extractFields($spec,     $liveSchema,     $liveVisited, '');
+            $liveFields  = $this->extractFields($spec, $liveSchema, $liveVisited, '');
             $snapFields  = $this->extractFields($snapshot, $snapshotSchema, $snapVisited, '');
 
             $liveNames = array_keys($liveFields);
@@ -1424,7 +1442,7 @@ final class ApiCompatChecker
         $livePaths     = array_keys($spec['paths']     ?? []);
         $snapshotPaths = array_keys($snapshot['paths'] ?? []);
 
-        $change->pathsAdded   = array_values(array_diff($livePaths,     $snapshotPaths));
+        $change->pathsAdded   = array_values(array_diff($livePaths, $snapshotPaths));
         $change->pathsRemoved = array_values(array_diff($snapshotPaths, $livePaths));
 
         // --- Deprecated operations ---
@@ -1461,8 +1479,12 @@ function formatTextReport(CompatReport $report): string
     $out[] = $sep;
     $out[] = "  Generated : {$report->generatedAt}";
     $out[] = "  Spec URL  : {$report->specUrl}";
-    if ($report->specTitle)   $out[] = "  API Title : {$report->specTitle}";
-    if ($report->specVersion) $out[] = "  API Ver.  : {$report->specVersion}";
+    if ($report->specTitle) {
+        $out[] = "  API Title : {$report->specTitle}";
+    }
+    if ($report->specVersion) {
+        $out[] = "  API Ver.  : {$report->specVersion}";
+    }
     if ($report->snapshotDate) {
         $out[] = "  Snapshot  : {$report->snapshotDate}";
     } else {
@@ -1477,39 +1499,57 @@ function formatTextReport(CompatReport $report): string
         $out[] = '[ API CHANGES SINCE LAST SNAPSHOT ]';
         $out[] = $dash;
 
-        if ($ch->schemasAdded === [] && $ch->schemasRemoved === []
+        if (
+            $ch->schemasAdded === [] && $ch->schemasRemoved === []
             && $ch->schemasModified === [] && $ch->pathsAdded === []
-            && $ch->pathsRemoved === [] && $ch->operationsDeprecated === []) {
+            && $ch->pathsRemoved === [] && $ch->operationsDeprecated === []
+        ) {
             $out[] = '  (no API changes detected)';
         }
 
         if ($ch->schemasAdded !== []) {
             $out[] = '  NEW schemas (' . count($ch->schemasAdded) . '):';
-            foreach ($ch->schemasAdded as $s) $out[] = "    + {$s}";
+            foreach ($ch->schemasAdded as $s) {
+                $out[] = "    + {$s}";
+            }
         }
         if ($ch->schemasRemoved !== []) {
             $out[] = '  REMOVED schemas (' . count($ch->schemasRemoved) . '):';
-            foreach ($ch->schemasRemoved as $s) $out[] = "    - {$s}";
+            foreach ($ch->schemasRemoved as $s) {
+                $out[] = "    - {$s}";
+            }
         }
         if ($ch->pathsAdded !== []) {
             $out[] = '  NEW paths (' . count($ch->pathsAdded) . '):';
-            foreach ($ch->pathsAdded as $p) $out[] = "    + {$p}";
+            foreach ($ch->pathsAdded as $p) {
+                $out[] = "    + {$p}";
+            }
         }
         if ($ch->pathsRemoved !== []) {
             $out[] = '  REMOVED paths (' . count($ch->pathsRemoved) . '):';
-            foreach ($ch->pathsRemoved as $p) $out[] = "    - {$p}";
+            foreach ($ch->pathsRemoved as $p) {
+                $out[] = "    - {$p}";
+            }
         }
         if ($ch->operationsDeprecated !== []) {
             $out[] = '  DEPRECATED operations (' . count($ch->operationsDeprecated) . '):';
-            foreach ($ch->operationsDeprecated as $op) $out[] = "    ! {$op}";
+            foreach ($ch->operationsDeprecated as $op) {
+                $out[] = "    ! {$op}";
+            }
         }
         if ($ch->schemasModified !== []) {
             $out[] = '  MODIFIED schemas (' . count($ch->schemasModified) . '):';
             foreach ($ch->schemasModified as $name => $diff) {
                 $out[] = "    ~ {$name}";
-                foreach ($diff['added']       as $f) $out[] = "        + field: {$f}";
-                foreach ($diff['removed']     as $f) $out[] = "        - field: {$f}";
-                foreach ($diff['typeChanges'] as $f) $out[] = "        ~ type : {$f}";
+                foreach ($diff['added'] as $f) {
+                    $out[] = "        + field: {$f}";
+                }
+                foreach ($diff['removed'] as $f) {
+                    $out[] = "        - field: {$f}";
+                }
+                foreach ($diff['typeChanges'] as $f) {
+                    $out[] = "        ~ type : {$f}";
+                }
             }
         }
         $out[] = '';
@@ -1715,11 +1755,11 @@ function formatTextReport(CompatReport $report): string
     $missingSubRes = count($report->endpointCoverage->missingSubResources);
     $missingAct    = count($report->endpointCoverage->missingActions);
 
-    $totalMissing   = array_sum(array_map(fn($r) => count($r->missingFields),       $report->dtoReports));
-    $totalExtra     = array_sum(array_map(fn($r) => count($r->extraFields),         $report->dtoReports));
-    $totalReadonly  = array_sum(array_map(fn($r) => count($r->readonlyMismatches),  $report->dtoReports));
-    $totalType      = array_sum(array_map(fn($r) => count($r->typeMismatches),      $report->dtoReports));
-    $totalDeprecated = array_sum(array_map(fn($r) => count($r->deprecatedFields),   $report->dtoReports));
+    $totalMissing   = array_sum(array_map(fn($r) => count($r->missingFields), $report->dtoReports));
+    $totalExtra     = array_sum(array_map(fn($r) => count($r->extraFields), $report->dtoReports));
+    $totalReadonly  = array_sum(array_map(fn($r) => count($r->readonlyMismatches), $report->dtoReports));
+    $totalType      = array_sum(array_map(fn($r) => count($r->typeMismatches), $report->dtoReports));
+    $totalDeprecated = array_sum(array_map(fn($r) => count($r->deprecatedFields), $report->dtoReports));
 
     // Include nested DTO issue counts in summary totals
     foreach ($report->dtoReports as $r) {
@@ -1733,18 +1773,18 @@ function formatTextReport(CompatReport $report): string
         }
     }
 
-    $out[] = sprintf('  %-44s %d', 'DTOs checked:',                      $totalDtos);
-    $out[] = sprintf('  %-44s %d', 'DTOs without spec schema:',           $missingDtos);
-    $out[] = sprintf('  %-44s %d', 'Spec schemas without DTO:',           $extraSchemas);
-    $out[] = sprintf('  %-44s %d', 'Fields missing in DTOs:',             $totalMissing);
-    $out[] = sprintf('  %-44s %d', 'Extra fields in DTOs:',               $totalExtra);
-    $out[] = sprintf('  %-44s %d', 'Read-only mismatches:',               $totalReadonly);
-    $out[] = sprintf('  %-44s %d', 'Type mismatches:',                    $totalType);
-    $out[] = sprintf('  %-44s %d', 'Deprecated spec fields:',             $totalDeprecated);
-    $out[] = sprintf('  %-44s %d', 'Unimplemented endpoints (total):',    $unimplemented);
-    $out[] = sprintf('  %-44s %d', '  · Missing resources:',              $missingRes);
-    $out[] = sprintf('  %-44s %d', '  · Missing sub-resources:',          $missingSubRes);
-    $out[] = sprintf('  %-44s %d', '  · Missing actions/operations:',     $missingAct);
+    $out[] = sprintf('  %-44s %d', 'DTOs checked:', $totalDtos);
+    $out[] = sprintf('  %-44s %d', 'DTOs without spec schema:', $missingDtos);
+    $out[] = sprintf('  %-44s %d', 'Spec schemas without DTO:', $extraSchemas);
+    $out[] = sprintf('  %-44s %d', 'Fields missing in DTOs:', $totalMissing);
+    $out[] = sprintf('  %-44s %d', 'Extra fields in DTOs:', $totalExtra);
+    $out[] = sprintf('  %-44s %d', 'Read-only mismatches:', $totalReadonly);
+    $out[] = sprintf('  %-44s %d', 'Type mismatches:', $totalType);
+    $out[] = sprintf('  %-44s %d', 'Deprecated spec fields:', $totalDeprecated);
+    $out[] = sprintf('  %-44s %d', 'Unimplemented endpoints (total):', $unimplemented);
+    $out[] = sprintf('  %-44s %d', '  · Missing resources:', $missingRes);
+    $out[] = sprintf('  %-44s %d', '  · Missing sub-resources:', $missingSubRes);
+    $out[] = sprintf('  %-44s %d', '  · Missing actions/operations:', $missingAct);
 
     $hasIssues = ($totalMissing + $totalExtra + $totalReadonly + $totalType
         + $missingDtos + $unimplemented) > 0;
@@ -1776,11 +1816,11 @@ function formatJsonReport(CompatReport $report): string
             'dtosChecked'         => count($report->dtoReports),
             'dtosMissingSchema'   => count($report->dtosMissingSchema),
             'schemasMissingDto'   => count($report->schemasMissingDto),
-            'totalMissingFields'  => array_sum(array_map(fn($r) => count($r->missingFields),      $report->dtoReports)),
-            'totalExtraFields'    => array_sum(array_map(fn($r) => count($r->extraFields),        $report->dtoReports)),
+            'totalMissingFields'  => array_sum(array_map(fn($r) => count($r->missingFields), $report->dtoReports)),
+            'totalExtraFields'    => array_sum(array_map(fn($r) => count($r->extraFields), $report->dtoReports)),
             'totalReadonlyMismatches' => array_sum(array_map(fn($r) => count($r->readonlyMismatches), $report->dtoReports)),
-            'totalTypeMismatches' => array_sum(array_map(fn($r) => count($r->typeMismatches),     $report->dtoReports)),
-            'totalDeprecated'     => array_sum(array_map(fn($r) => count($r->deprecatedFields),   $report->dtoReports)),
+            'totalTypeMismatches' => array_sum(array_map(fn($r) => count($r->typeMismatches), $report->dtoReports)),
+            'totalDeprecated'     => array_sum(array_map(fn($r) => count($r->deprecatedFields), $report->dtoReports)),
             'unimplementedEndpoints'       => count($report->endpointCoverage->notImplemented),
             'missingResources'             => count($report->endpointCoverage->missingResources),
             'missingSubResources'          => count($report->endpointCoverage->missingSubResources),

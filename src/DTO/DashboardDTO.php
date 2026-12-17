@@ -24,7 +24,8 @@ final class DashboardDTO extends AbstractDTO
         private ?int $user,
         /** @var DashboardWidgetDTO[]|null list of dashboard widgets */
         private ?array $widgets
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -58,14 +59,35 @@ final class DashboardDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getForcedSubscribed(): ?bool { return $this->forcedSubscribed; }
-    public function getName(): ?string { return $this->name; }
-    public function getShared(): ?bool { return $this->shared; }
-    public function getUser(): ?int { return $this->user; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getForcedSubscribed(): ?bool
+    {
+        return $this->forcedSubscribed;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getShared(): ?bool
+    {
+        return $this->shared;
+    }
+    public function getUser(): ?int
+    {
+        return $this->user;
+    }
     /**
      * @return list<DashboardWidgetDTO>|null
      */
-    public function getWidgets(): ?array { return $this->widgets; }
+    public function getWidgets(): ?array
+    {
+        return $this->widgets;
+    }
 }

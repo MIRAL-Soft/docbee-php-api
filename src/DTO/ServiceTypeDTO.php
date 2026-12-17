@@ -22,7 +22,8 @@ final class ServiceTypeDTO extends AbstractDTO
         private ?string $name,
         /** number */
         private ?string $number
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -47,10 +48,28 @@ final class ServiceTypeDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function isDeactivated(): ?bool { return $this->deactivated; }
-    public function getName(): ?string { return $this->name; }
-    public function getNumber(): ?string { return $this->number; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function isDeactivated(): ?bool
+    {
+        return $this->deactivated;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getNumber(): ?string
+    {
+        return $this->number;
+    }
 }

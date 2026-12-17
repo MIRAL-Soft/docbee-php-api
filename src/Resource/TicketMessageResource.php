@@ -76,12 +76,12 @@ final class TicketMessageResource extends AbstractResource
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
      */
     public function add(
-        string  $content,
+        string $content,
         ?string $subject = null,
-        bool    $internal = false,
-        array   $attachments = [],
-        ?bool   $hidden = null,
-        bool    $reopenTicket = false,
+        bool $internal = false,
+        array $attachments = [],
+        ?bool $hidden = null,
+        bool $reopenTicket = false,
     ): TicketMessageDTO {
         $payload = ['content' => $content, 'internal' => $internal];
 

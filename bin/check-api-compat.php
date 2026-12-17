@@ -1,8 +1,6 @@
 #!/usr/bin/env php
 <?php
 
-declare(strict_types=1);
-
 /**
  * Docbee API Compatibility Check, CLI entry point.
  *
@@ -32,6 +30,8 @@ declare(strict_types=1);
  *   1  Compatibility issues were found.
  *   2  An unexpected error occurred.
  */
+
+declare(strict_types=1);
 
 // ---------------------------------------------------------------------------
 // Bootstrap
@@ -89,7 +89,8 @@ if (isset($flags['help'])) {
                 explode("\n", file_get_contents(__FILE__)),
                 fn($l) => str_starts_with($l, ' * ') || str_starts_with($l, ' */'),
             ),
-            0, 20,
+            0,
+            20,
         )) . "\n"
         : '';
     // Fall through to normal execution so the help text from the docblock is shown

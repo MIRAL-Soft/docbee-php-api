@@ -30,7 +30,8 @@ final class MandantSettingsDTO extends AbstractDTO
         private ?int $personDaysInPersonWeek,
         /** admin user reference */
         private ?int $adminUser
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -65,15 +66,48 @@ final class MandantSettingsDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return null; }
-    public function getLink(): ?string { return $this->link; }
-    public function getPasswordMinLength(): ?int { return $this->passwordMinLength; }
-    public function getPasswordMinUppers(): ?int { return $this->passwordMinUppers; }
-    public function getPasswordMinLowers(): ?int { return $this->passwordMinLowers; }
-    public function getPasswordMinDigits(): ?int { return $this->passwordMinDigits; }
-    public function getPasswordMinSpecials(): ?int { return $this->passwordMinSpecials; }
-    public function getTimeStringFormat(): ?string { return $this->timeStringFormat; }
-    public function getHoursInPersonDay(): ?int { return $this->hoursInPersonDay; }
-    public function getPersonDaysInPersonWeek(): ?int { return $this->personDaysInPersonWeek; }
-    public function getAdminUser(): ?int { return $this->adminUser; }
+    public function getId(): ?int
+    {
+        return null;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getPasswordMinLength(): ?int
+    {
+        return $this->passwordMinLength;
+    }
+    public function getPasswordMinUppers(): ?int
+    {
+        return $this->passwordMinUppers;
+    }
+    public function getPasswordMinLowers(): ?int
+    {
+        return $this->passwordMinLowers;
+    }
+    public function getPasswordMinDigits(): ?int
+    {
+        return $this->passwordMinDigits;
+    }
+    public function getPasswordMinSpecials(): ?int
+    {
+        return $this->passwordMinSpecials;
+    }
+    public function getTimeStringFormat(): ?string
+    {
+        return $this->timeStringFormat;
+    }
+    public function getHoursInPersonDay(): ?int
+    {
+        return $this->hoursInPersonDay;
+    }
+    public function getPersonDaysInPersonWeek(): ?int
+    {
+        return $this->personDaysInPersonWeek;
+    }
+    public function getAdminUser(): ?int
+    {
+        return $this->adminUser;
+    }
 }

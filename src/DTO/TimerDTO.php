@@ -34,7 +34,8 @@ final class TimerDTO extends AbstractDTO
         private ?string $timerIdentifier,
         /** user identifier */
         private ?int $user
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -73,16 +74,52 @@ final class TimerDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCapturedTime(): ?int { return $this->capturedTime; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
-    public function getCustomerObject(): ?int { return $this->customerObject; }
-    public function getName(): ?string { return $this->name; }
-    public function getRunningStartDate(): ?string { return $this->runningStartDate; }
-    public function getStatus(): ?string { return $this->status; }
-    public function getStatusOrder(): ?int { return $this->statusOrder; }
-    public function getTask(): ?int { return $this->task; }
-    public function getTimerIdentifier(): ?string { return $this->timerIdentifier; }
-    public function getUser(): ?int { return $this->user; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCapturedTime(): ?int
+    {
+        return $this->capturedTime;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
+    public function getCustomerObject(): ?int
+    {
+        return $this->customerObject;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getRunningStartDate(): ?string
+    {
+        return $this->runningStartDate;
+    }
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+    public function getStatusOrder(): ?int
+    {
+        return $this->statusOrder;
+    }
+    public function getTask(): ?int
+    {
+        return $this->task;
+    }
+    public function getTimerIdentifier(): ?string
+    {
+        return $this->timerIdentifier;
+    }
+    public function getUser(): ?int
+    {
+        return $this->user;
+    }
 }

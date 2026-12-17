@@ -11,7 +11,7 @@ final class TravelLogDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific travelLog */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** created date */
         private readonly ?string $created,
         /** modified date */
@@ -19,34 +19,35 @@ final class TravelLogDTO extends AbstractDTO
         /** REST API Link */
         private readonly ?string $link,
         /** invoice time */
-        private readonly ?int    $invoiceTime,
+        private readonly ?int $invoiceTime,
         /** revised time */
-        private readonly ?int    $revisedTime,
+        private readonly ?int $revisedTime,
         /** price */
-        private readonly ?float  $price,
+        private readonly ?float $price,
         /** internal price */
-        private readonly ?float  $internalPrice,
+        private readonly ?float $internalPrice,
         /** revised price */
-        private readonly ?float  $revisedPrice,
+        private readonly ?float $revisedPrice,
         /** invoice price */
-        private readonly ?float  $invoicePrice,
+        private readonly ?float $invoicePrice,
         /** erp amount */
-        private readonly ?float  $erpAmount,
+        private readonly ?float $erpAmount,
         /** distance */
-        private ?float           $distance,
+        private ?float $distance,
         /** travelType identifier */
-        private ?int             $travelType,
+        private ?int $travelType,
         /** factor */
-        private ?float           $factor,
+        private ?float $factor,
         /** started */
-        private ?string          $started,
+        private ?string $started,
         /** time */
-        private ?int             $time,
+        private ?int $time,
         /** user identifier */
-        private ?int             $worker,
+        private ?int $worker,
         /** comment */
-        private ?string          $comment,
-    ) {}
+        private ?string $comment,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -87,22 +88,76 @@ final class TravelLogDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int             { return $this->id; }
-    public function getCreated(): ?string     { return $this->created; }
-    public function getModified(): ?string    { return $this->modified; }
-    public function getLink(): ?string        { return $this->link; }
-    public function getInvoiceTime(): ?int    { return $this->invoiceTime; }
-    public function getRevisedTime(): ?int    { return $this->revisedTime; }
-    public function getPrice(): ?float        { return $this->price; }
-    public function getInternalPrice(): ?float { return $this->internalPrice; }
-    public function getRevisedPrice(): ?float { return $this->revisedPrice; }
-    public function getInvoicePrice(): ?float { return $this->invoicePrice; }
-    public function getErpAmount(): ?float    { return $this->erpAmount; }
-    public function getDistance(): ?float     { return $this->distance; }
-    public function getTravelType(): ?int     { return $this->travelType; }
-    public function getFactor(): ?float       { return $this->factor; }
-    public function getStarted(): ?string     { return $this->started; }
-    public function getTime(): ?int           { return $this->time; }
-    public function getWorker(): ?int         { return $this->worker; }
-    public function getComment(): ?string     { return $this->comment; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getInvoiceTime(): ?int
+    {
+        return $this->invoiceTime;
+    }
+    public function getRevisedTime(): ?int
+    {
+        return $this->revisedTime;
+    }
+    public function getPrice(): ?float
+    {
+        return $this->price;
+    }
+    public function getInternalPrice(): ?float
+    {
+        return $this->internalPrice;
+    }
+    public function getRevisedPrice(): ?float
+    {
+        return $this->revisedPrice;
+    }
+    public function getInvoicePrice(): ?float
+    {
+        return $this->invoicePrice;
+    }
+    public function getErpAmount(): ?float
+    {
+        return $this->erpAmount;
+    }
+    public function getDistance(): ?float
+    {
+        return $this->distance;
+    }
+    public function getTravelType(): ?int
+    {
+        return $this->travelType;
+    }
+    public function getFactor(): ?float
+    {
+        return $this->factor;
+    }
+    public function getStarted(): ?string
+    {
+        return $this->started;
+    }
+    public function getTime(): ?int
+    {
+        return $this->time;
+    }
+    public function getWorker(): ?int
+    {
+        return $this->worker;
+    }
+    public function getComment(): ?string
+    {
+        return $this->comment;
+    }
 }

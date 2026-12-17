@@ -18,7 +18,8 @@ final class WorkingHolidayDTO extends AbstractDTO
         private ?string $endDate,
         /** holiday name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -41,8 +42,20 @@ final class WorkingHolidayDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getStartDate(): ?string { return $this->startDate; }
-    public function getEndDate(): ?string { return $this->endDate; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getStartDate(): ?string
+    {
+        return $this->startDate;
+    }
+    public function getEndDate(): ?string
+    {
+        return $this->endDate;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

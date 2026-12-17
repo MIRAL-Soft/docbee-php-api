@@ -9,7 +9,9 @@ use miralsoft\docbee\api\Client\HttpClientInterface;
 /** Provides access to Docbee table config storage settings. */
 final class TableConfigStorageSettingResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     /**
      * @throws \InvalidArgumentException when $type is empty.

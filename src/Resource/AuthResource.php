@@ -10,7 +10,9 @@ use miralsoft\docbee\api\DTO\LoginResultDTO;
 /** Provides access to Docbee authentication endpoints. */
 final class AuthResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     /**
      * Login and get access token.

@@ -38,7 +38,8 @@ final class CustomerSettingsDTO extends AbstractDTO
         private ?string $customerIdPrefix,
         /** default customer reference */
         private ?int $defaultCustomer
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -81,19 +82,64 @@ final class CustomerSettingsDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return null; }
-    public function getCustomerIdValue(): ?int { return $this->customerIdValue; }
-    public function getCustomerMode(): ?string { return $this->customerMode; }
-    public function getCustomerInfoDataMode(): ?string { return $this->customerInfoDataMode; }
-    public function getCustomerLocationInfoDataMode(): ?string { return $this->customerLocationInfoDataMode; }
-    public function getCustomerContactInfoDataMode(): ?string { return $this->customerContactInfoDataMode; }
-    public function isCreateDynamicCustomerLocationCardsServiceLink(): ?bool { return $this->createDynamicCustomerLocationCardsServiceLink; }
-    public function isReverseCustomerSelection(): ?bool { return $this->reverseCustomerSelection; }
-    public function isCustomerCreateDynamicLink(): ?bool { return $this->customerCreateDynamicLink; }
-    public function isContactCreateDynamicLink(): ?bool { return $this->contactCreateDynamicLink; }
-    public function isLocationCreateDynamicLink(): ?bool { return $this->locationCreateDynamicLink; }
-    public function isWithSyncToAppFlag(): ?bool { return $this->withSyncToAppFlag; }
-    public function isWithCustomerIdGenerator(): ?bool { return $this->withCustomerIdGenerator; }
-    public function getCustomerIdPrefix(): ?string { return $this->customerIdPrefix; }
-    public function getDefaultCustomer(): ?int { return $this->defaultCustomer; }
+    public function getId(): ?int
+    {
+        return null;
+    }
+    public function getCustomerIdValue(): ?int
+    {
+        return $this->customerIdValue;
+    }
+    public function getCustomerMode(): ?string
+    {
+        return $this->customerMode;
+    }
+    public function getCustomerInfoDataMode(): ?string
+    {
+        return $this->customerInfoDataMode;
+    }
+    public function getCustomerLocationInfoDataMode(): ?string
+    {
+        return $this->customerLocationInfoDataMode;
+    }
+    public function getCustomerContactInfoDataMode(): ?string
+    {
+        return $this->customerContactInfoDataMode;
+    }
+    public function isCreateDynamicCustomerLocationCardsServiceLink(): ?bool
+    {
+        return $this->createDynamicCustomerLocationCardsServiceLink;
+    }
+    public function isReverseCustomerSelection(): ?bool
+    {
+        return $this->reverseCustomerSelection;
+    }
+    public function isCustomerCreateDynamicLink(): ?bool
+    {
+        return $this->customerCreateDynamicLink;
+    }
+    public function isContactCreateDynamicLink(): ?bool
+    {
+        return $this->contactCreateDynamicLink;
+    }
+    public function isLocationCreateDynamicLink(): ?bool
+    {
+        return $this->locationCreateDynamicLink;
+    }
+    public function isWithSyncToAppFlag(): ?bool
+    {
+        return $this->withSyncToAppFlag;
+    }
+    public function isWithCustomerIdGenerator(): ?bool
+    {
+        return $this->withCustomerIdGenerator;
+    }
+    public function getCustomerIdPrefix(): ?string
+    {
+        return $this->customerIdPrefix;
+    }
+    public function getDefaultCustomer(): ?int
+    {
+        return $this->defaultCustomer;
+    }
 }

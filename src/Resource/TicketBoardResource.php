@@ -18,6 +18,12 @@ final class TicketBoardResource extends AbstractResource
     protected string $dtoClass = TicketBoardDTO::class;
     protected string $listKey  = 'ticketBoard';
 
-    public function setFavorite(int $id): void { $this->http->put("{$this->endpoint}/{$id}/setFavorite", []); }
-    public function unsetFavorite(int $id): void { $this->http->put("{$this->endpoint}/{$id}/unsetFavorite", []); }
+    public function setFavorite(int $id): void
+    {
+        $this->http->put("{$this->endpoint}/{$id}/setFavorite", []);
+    }
+    public function unsetFavorite(int $id): void
+    {
+        $this->http->put("{$this->endpoint}/{$id}/unsetFavorite", []);
+    }
 }

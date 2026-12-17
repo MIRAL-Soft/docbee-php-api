@@ -22,7 +22,8 @@ final class RuleEngineConditionDTO extends AbstractDTO
         private ?array $data,
         /** type */
         private ?string $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -46,12 +47,27 @@ final class RuleEngineConditionDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getComparator(): ?string { return $this->comparator; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getComparator(): ?string
+    {
+        return $this->comparator;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getData(): ?array { return $this->data; }
-    public function getType(): ?string { return $this->type; }
+    public function getData(): ?array
+    {
+        return $this->data;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

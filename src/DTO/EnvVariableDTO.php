@@ -24,7 +24,8 @@ final class EnvVariableDTO extends AbstractDTO
         private ?bool $secret,
         /** Value of the envVariable (If the value is stored as secret no value will returned) */
         private ?string $value
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -50,11 +51,32 @@ final class EnvVariableDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getSecret(): ?bool { return $this->secret; }
-    public function getValue(): ?string { return $this->value; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSecret(): ?bool
+    {
+        return $this->secret;
+    }
+    public function getValue(): ?string
+    {
+        return $this->value;
+    }
 }

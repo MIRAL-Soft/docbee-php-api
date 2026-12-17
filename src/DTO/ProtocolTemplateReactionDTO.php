@@ -30,7 +30,8 @@ final class ProtocolTemplateReactionDTO extends AbstractDTO
         private ?string $domain,
         /** property */
         private ?string $property
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -61,14 +62,44 @@ final class ProtocolTemplateReactionDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDomainName(): ?string { return $this->domainName; }
-    public function getPropertyName(): ?string { return $this->propertyName; }
-    public function getPropertyType(): ?string { return $this->propertyType; }
-    public function getType(): ?string { return $this->type; }
-    public function getValue(): ?string { return $this->value; }
-    public function getData(): ?string { return $this->data; }
-    public function getDomain(): ?string { return $this->domain; }
-    public function getProperty(): ?string { return $this->property; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDomainName(): ?string
+    {
+        return $this->domainName;
+    }
+    public function getPropertyName(): ?string
+    {
+        return $this->propertyName;
+    }
+    public function getPropertyType(): ?string
+    {
+        return $this->propertyType;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getValue(): ?string
+    {
+        return $this->value;
+    }
+    public function getData(): ?string
+    {
+        return $this->data;
+    }
+    public function getDomain(): ?string
+    {
+        return $this->domain;
+    }
+    public function getProperty(): ?string
+    {
+        return $this->property;
+    }
 }

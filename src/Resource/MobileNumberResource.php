@@ -9,7 +9,9 @@ use miralsoft\docbee\api\Client\HttpClientInterface;
 /** Provides access to Docbee mobile numbers. */
 final class MobileNumberResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     /**
      * Returns a list of mobile numbers.

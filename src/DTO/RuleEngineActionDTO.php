@@ -38,7 +38,8 @@ final class RuleEngineActionDTO extends AbstractDTO
         private ?array $settings,
         /** trigger */
         private ?string $trigger
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -72,23 +73,53 @@ final class RuleEngineActionDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function isActive(): ?bool { return $this->active; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function isActive(): ?bool
+    {
+        return $this->active;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getConditions(): ?array { return $this->conditions; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getName(): ?string { return $this->name; }
+    public function getConditions(): ?array
+    {
+        return $this->conditions;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getReactions(): ?array { return $this->reactions; }
-    public function getRecurrence(): mixed { return $this->recurrence; }
+    public function getReactions(): ?array
+    {
+        return $this->reactions;
+    }
+    public function getRecurrence(): mixed
+    {
+        return $this->recurrence;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getSettings(): ?array { return $this->settings; }
-    public function getTrigger(): ?string { return $this->trigger; }
+    public function getSettings(): ?array
+    {
+        return $this->settings;
+    }
+    public function getTrigger(): ?string
+    {
+        return $this->trigger;
+    }
 }

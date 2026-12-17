@@ -26,7 +26,8 @@ final class DocumentTaskDeletionCheckDTO
         private readonly int $workLogCount,
         private readonly int $planningTimeCount,
         private readonly int $materialCount,
-    ) {}
+    ) {
+    }
 
     /**
      * Returns true when no linked records block deletion.
@@ -62,7 +63,16 @@ final class DocumentTaskDeletionCheckDTO
         return $blockers;
     }
 
-    public function getWorkLogCount(): int      { return $this->workLogCount; }
-    public function getPlanningTimeCount(): int  { return $this->planningTimeCount; }
-    public function getMaterialCount(): int      { return $this->materialCount; }
+    public function getWorkLogCount(): int
+    {
+        return $this->workLogCount;
+    }
+    public function getPlanningTimeCount(): int
+    {
+        return $this->planningTimeCount;
+    }
+    public function getMaterialCount(): int
+    {
+        return $this->materialCount;
+    }
 }

@@ -82,7 +82,8 @@ final class DocBeeDocumentTemplateDTO extends AbstractDTO
          * @var array<int|string, mixed>|null
          */
         private ?array $tags
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -163,37 +164,118 @@ final class DocBeeDocumentTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getTaskTemplates(): ?array { return $this->taskTemplates; }
+    public function getTaskTemplates(): ?array
+    {
+        return $this->taskTemplates;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getTravelLogTemplates(): ?array { return $this->travelLogTemplates; }
+    public function getTravelLogTemplates(): ?array
+    {
+        return $this->travelLogTemplates;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getWorkers(): ?array { return $this->workers; }
-    public function getBillable(): ?bool { return $this->billable; }
-    public function getCompletedSuccessfully(): ?bool { return $this->completedSuccessfully; }
-    public function getConfidentialTag(): ?int { return $this->confidentialTag; }
+    public function getWorkers(): ?array
+    {
+        return $this->workers;
+    }
+    public function getBillable(): ?bool
+    {
+        return $this->billable;
+    }
+    public function getCompletedSuccessfully(): ?bool
+    {
+        return $this->completedSuccessfully;
+    }
+    public function getConfidentialTag(): ?int
+    {
+        return $this->confidentialTag;
+    }
     /** @return array<int, CustomFieldValueDTO>|null */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
-    public function getErpReferenceNumber(): ?string { return $this->erpReferenceNumber; }
-    public function getExternalReferenceNumber(): ?string { return $this->externalReferenceNumber; }
-    public function getIsDraft(): ?bool { return $this->isDraft; }
-    public function getName(): ?string { return $this->name; }
-    public function getNeedFinishPin(): ?bool { return $this->needFinishPin; }
-    public function getNeedSignature(): ?bool { return $this->needSignature; }
-    public function getPersonInCharge(): ?int { return $this->personInCharge; }
-    public function getPriority(): ?int { return $this->priority; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
+    public function getErpReferenceNumber(): ?string
+    {
+        return $this->erpReferenceNumber;
+    }
+    public function getExternalReferenceNumber(): ?string
+    {
+        return $this->externalReferenceNumber;
+    }
+    public function getIsDraft(): ?bool
+    {
+        return $this->isDraft;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getNeedFinishPin(): ?bool
+    {
+        return $this->needFinishPin;
+    }
+    public function getNeedSignature(): ?bool
+    {
+        return $this->needSignature;
+    }
+    public function getPersonInCharge(): ?int
+    {
+        return $this->personInCharge;
+    }
+    public function getPriority(): ?int
+    {
+        return $this->priority;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getProtocolDocumentTemplates(): ?array { return $this->protocolDocumentTemplates; }
-    public function getRecordTravelTimeAfterPreFinished(): ?bool { return $this->recordTravelTimeAfterPreFinished; }
-    public function getReferenceNumber(): ?string { return $this->referenceNumber; }
-    public function getReleaseOffset(): ?int { return $this->releaseOffset; }
-    public function getSendMessage(): ?bool { return $this->sendMessage; }
+    public function getProtocolDocumentTemplates(): ?array
+    {
+        return $this->protocolDocumentTemplates;
+    }
+    public function getRecordTravelTimeAfterPreFinished(): ?bool
+    {
+        return $this->recordTravelTimeAfterPreFinished;
+    }
+    public function getReferenceNumber(): ?string
+    {
+        return $this->referenceNumber;
+    }
+    public function getReleaseOffset(): ?int
+    {
+        return $this->releaseOffset;
+    }
+    public function getSendMessage(): ?bool
+    {
+        return $this->sendMessage;
+    }
     /** @return array<int|string, mixed>|null */
-    public function getTags(): ?array { return $this->tags; }
+    public function getTags(): ?array
+    {
+        return $this->tags;
+    }
 }

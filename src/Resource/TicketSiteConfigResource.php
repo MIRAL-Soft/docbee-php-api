@@ -10,7 +10,9 @@ use miralsoft\docbee\api\DTO\SiteConfigDTO;
 /** Provides access to the Docbee ticket site configuration. */
 final class TicketSiteConfigResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     public function get(): SiteConfigDTO
     {

@@ -20,7 +20,8 @@ final class TicketCategoryDTO extends AbstractDTO
         private ?string $name,
         /** @var list<int>|null protocolTemplateProfile identifiers */
         private ?array $protocolTemplateProfiles
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -43,10 +44,25 @@ final class TicketCategoryDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /** @return list<int>|null */
-    public function getProtocolTemplateProfiles(): ?array { return $this->protocolTemplateProfiles; }
+    public function getProtocolTemplateProfiles(): ?array
+    {
+        return $this->protocolTemplateProfiles;
+    }
 }

@@ -16,7 +16,8 @@ final class SiteConfigDTO extends AbstractDTO
         private ?array $config,
         /** forced flag (UserSiteConfig extension, readOnly) */
         private readonly ?bool $forced = null,
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -36,9 +37,21 @@ final class SiteConfigDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return null; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return null;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /** @return array<string, mixed>|null */
-    public function getConfig(): ?array { return $this->config; }
-    public function getForcedConfig(): ?bool { return $this->forced; }
+    public function getConfig(): ?array
+    {
+        return $this->config;
+    }
+    public function getForcedConfig(): ?bool
+    {
+        return $this->forced;
+    }
 }

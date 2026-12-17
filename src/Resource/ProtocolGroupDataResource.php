@@ -24,5 +24,8 @@ final class ProtocolGroupDataResource extends AbstractResource
         parent::__construct($http);
     }
 
-    public function markFinish(): void { $this->http->put("{$this->endpoint}/markFinish", []); }
+    public function markFinish(): void
+    {
+        $this->http->put("{$this->endpoint}/markFinish", []);
+    }
 }

@@ -11,7 +11,7 @@ final class PlanningTimeDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific planningTime */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** modified date */
         private readonly ?string $modified,
         /** REST API Link */
@@ -21,10 +21,11 @@ final class PlanningTimeDTO extends AbstractDTO
         /** endDate */
         private readonly ?string $endDate,
         /** startDate */
-        private ?string          $startDate,
+        private ?string $startDate,
         /** estimated time per worker */
-        private ?int             $estimate,
-    ) {}
+        private ?int $estimate,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -49,11 +50,32 @@ final class PlanningTimeDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int             { return $this->id; }
-    public function getModified(): ?string    { return $this->modified; }
-    public function getLink(): ?string        { return $this->link; }
-    public function getEstimateType(): ?string { return $this->estimateType; }
-    public function getEndDate(): ?string     { return $this->endDate; }
-    public function getStartDate(): ?string   { return $this->startDate; }
-    public function getEstimate(): ?int       { return $this->estimate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getEstimateType(): ?string
+    {
+        return $this->estimateType;
+    }
+    public function getEndDate(): ?string
+    {
+        return $this->endDate;
+    }
+    public function getStartDate(): ?string
+    {
+        return $this->startDate;
+    }
+    public function getEstimate(): ?int
+    {
+        return $this->estimate;
+    }
 }

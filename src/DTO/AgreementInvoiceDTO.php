@@ -26,7 +26,8 @@ final class AgreementInvoiceDTO extends AbstractDTO
         private ?string $invoiceNumber,
         /** startDate */
         private ?string $tillDate
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -54,12 +55,36 @@ final class AgreementInvoiceDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getAgreement(): ?int { return $this->agreement; }
-    public function getAmount(): ?float { return $this->amount; }
-    public function getFromDate(): ?string { return $this->fromDate; }
-    public function getInvoiceNumber(): ?string { return $this->invoiceNumber; }
-    public function getTillDate(): ?string { return $this->tillDate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getAgreement(): ?int
+    {
+        return $this->agreement;
+    }
+    public function getAmount(): ?float
+    {
+        return $this->amount;
+    }
+    public function getFromDate(): ?string
+    {
+        return $this->fromDate;
+    }
+    public function getInvoiceNumber(): ?string
+    {
+        return $this->invoiceNumber;
+    }
+    public function getTillDate(): ?string
+    {
+        return $this->tillDate;
+    }
 }

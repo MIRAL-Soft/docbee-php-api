@@ -77,7 +77,8 @@ final class AgreementDTO extends AbstractDTO
         private ?bool $withInvoice,
         /** withinWorkingSla */
         private ?bool $withinWorkingSla
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -146,35 +147,113 @@ final class AgreementDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /** @return list<int>|null */
-    public function getComponents(): ?array { return $this->components; }
-    public function getFinished(): ?bool { return $this->finished; }
+    public function getComponents(): ?array
+    {
+        return $this->components;
+    }
+    public function getFinished(): ?bool
+    {
+        return $this->finished;
+    }
     /** @return list<int>|null */
-    public function getInvoices(): ?array { return $this->invoices; }
+    public function getInvoices(): ?array
+    {
+        return $this->invoices;
+    }
     /** @return list<int>|null */
-    public function getPeriods(): ?array { return $this->periods; }
-    public function getType(): ?string { return $this->type; }
-    public function getAgreementCategory(): ?int { return $this->agreementCategory; }
-    public function getAutoRenew(): ?bool { return $this->autoRenew; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
+    public function getPeriods(): ?array
+    {
+        return $this->periods;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getAgreementCategory(): ?int
+    {
+        return $this->agreementCategory;
+    }
+    public function getAutoRenew(): ?bool
+    {
+        return $this->autoRenew;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
     /** @return list<int>|null */
-    public function getCustomerObjects(): ?array { return $this->customerObjects; }
-    public function getDescription(): ?string { return $this->description; }
+    public function getCustomerObjects(): ?array
+    {
+        return $this->customerObjects;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
     /** @return list<int>|null */
-    public function getInfoFiles(): ?array { return $this->infoFiles; }
-    public function getInvoiceCycle(): ?string { return $this->invoiceCycle; }
-    public function getName(): ?string { return $this->name; }
-    public function getNoticePeriod(): ?int { return $this->noticePeriod; }
-    public function getNumber(): ?string { return $this->number; }
-    public function getPrice(): ?float { return $this->price; }
-    public function getRenewCycle(): ?string { return $this->renewCycle; }
-    public function getThreshold(): ?string { return $this->threshold; }
-    public function getTicketSla(): ?int { return $this->ticketSla; }
-    public function getTimeEstimate(): ?float { return $this->timeEstimate; }
-    public function getWithInvoice(): ?bool { return $this->withInvoice; }
-    public function getWithinWorkingSla(): ?bool { return $this->withinWorkingSla; }
+    public function getInfoFiles(): ?array
+    {
+        return $this->infoFiles;
+    }
+    public function getInvoiceCycle(): ?string
+    {
+        return $this->invoiceCycle;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getNoticePeriod(): ?int
+    {
+        return $this->noticePeriod;
+    }
+    public function getNumber(): ?string
+    {
+        return $this->number;
+    }
+    public function getPrice(): ?float
+    {
+        return $this->price;
+    }
+    public function getRenewCycle(): ?string
+    {
+        return $this->renewCycle;
+    }
+    public function getThreshold(): ?string
+    {
+        return $this->threshold;
+    }
+    public function getTicketSla(): ?int
+    {
+        return $this->ticketSla;
+    }
+    public function getTimeEstimate(): ?float
+    {
+        return $this->timeEstimate;
+    }
+    public function getWithInvoice(): ?bool
+    {
+        return $this->withInvoice;
+    }
+    public function getWithinWorkingSla(): ?bool
+    {
+        return $this->withinWorkingSla;
+    }
 }

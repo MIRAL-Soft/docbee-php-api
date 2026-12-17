@@ -16,7 +16,8 @@ final class RangePlanningTemplateItemElementDTO extends AbstractDTO
         private readonly ?string $link,
         /** docBeeDocumentTemplate */
         private ?int $docBeeDocumentTemplate
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -36,7 +37,16 @@ final class RangePlanningTemplateItemElementDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDocBeeDocumentTemplate(): ?int { return $this->docBeeDocumentTemplate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDocBeeDocumentTemplate(): ?int
+    {
+        return $this->docBeeDocumentTemplate;
+    }
 }

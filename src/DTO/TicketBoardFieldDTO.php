@@ -26,7 +26,8 @@ final class TicketBoardFieldDTO extends AbstractDTO
         private ?string $sortType,
         /** field type */
         private ?string $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -55,12 +56,36 @@ final class TicketBoardFieldDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCustomField(): ?int { return $this->customField; }
-    public function getProtocolColumnName(): ?string { return $this->protocolColumnName; }
-    public function getSortOrder(): ?int { return $this->sortOrder; }
-    public function getSortType(): ?string { return $this->sortType; }
-    public function getType(): ?string { return $this->type; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCustomField(): ?int
+    {
+        return $this->customField;
+    }
+    public function getProtocolColumnName(): ?string
+    {
+        return $this->protocolColumnName;
+    }
+    public function getSortOrder(): ?int
+    {
+        return $this->sortOrder;
+    }
+    public function getSortType(): ?string
+    {
+        return $this->sortType;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

@@ -37,7 +37,8 @@ final class ObserverDTO extends AbstractDTO
          * @var array<int|string, mixed>|null
          */
         private ?array $customFields
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -70,19 +71,55 @@ final class ObserverDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getDetails(): ?string { return $this->details; }
-    public function getObserverType(): ?int { return $this->observerType; }
-    public function getObserverCategory(): ?int { return $this->observerCategory; }
-    public function getName(): ?string { return $this->name; }
-    public function getEmail(): ?string { return $this->email; }
-    public function getTelefax(): ?string { return $this->telefax; }
-    public function getMessageDelivery(): ?string { return $this->messageDelivery; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getDetails(): ?string
+    {
+        return $this->details;
+    }
+    public function getObserverType(): ?int
+    {
+        return $this->observerType;
+    }
+    public function getObserverCategory(): ?int
+    {
+        return $this->observerCategory;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+    public function getTelefax(): ?string
+    {
+        return $this->telefax;
+    }
+    public function getMessageDelivery(): ?string
+    {
+        return $this->messageDelivery;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getCustomFields(): ?array { return $this->customFields; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
 }

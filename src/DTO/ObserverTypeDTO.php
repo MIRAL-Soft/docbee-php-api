@@ -26,7 +26,8 @@ final class ObserverTypeDTO extends AbstractDTO
         private ?bool $sendDocBeeDocumentMessage,
         /** sendProtocolMessage */
         private ?bool $sendProtocolMessage
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -54,12 +55,36 @@ final class ObserverTypeDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function isDeactivated(): ?bool { return $this->deactivated; }
-    public function getName(): ?string { return $this->name; }
-    public function getSendDocBeeDocumentMessage(): ?bool { return $this->sendDocBeeDocumentMessage; }
-    public function getSendProtocolMessage(): ?bool { return $this->sendProtocolMessage; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function isDeactivated(): ?bool
+    {
+        return $this->deactivated;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSendDocBeeDocumentMessage(): ?bool
+    {
+        return $this->sendDocBeeDocumentMessage;
+    }
+    public function getSendProtocolMessage(): ?bool
+    {
+        return $this->sendProtocolMessage;
+    }
 }

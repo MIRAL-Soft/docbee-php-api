@@ -30,38 +30,68 @@ final class PermissionGroupResource extends AbstractResource
         return $this->http->get("{$this->endpoint}/" . rawurlencode($type) . '/hierarchy');
     }
     /** @return array<string, mixed> */
-    public function getCalendarSiteConfig(int $id): array { return $this->http->get("{$this->endpoint}/{$id}/calendarSiteConfig"); }
+    public function getCalendarSiteConfig(int $id): array
+    {
+        return $this->http->get("{$this->endpoint}/{$id}/calendarSiteConfig");
+    }
     /**
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function updateCalendarSiteConfig(int $id, array $data): array { return $this->http->put("{$this->endpoint}/{$id}/calendarSiteConfig", $data); }
+    public function updateCalendarSiteConfig(int $id, array $data): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/calendarSiteConfig", $data);
+    }
     /** @return array<string, mixed> */
-    public function getDocBeeDocumentSiteConfig(int $id): array { return $this->http->get("{$this->endpoint}/{$id}/docBeeDocumentSiteConfig"); }
+    public function getDocBeeDocumentSiteConfig(int $id): array
+    {
+        return $this->http->get("{$this->endpoint}/{$id}/docBeeDocumentSiteConfig");
+    }
     /**
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function updateDocBeeDocumentSiteConfig(int $id, array $data): array { return $this->http->put("{$this->endpoint}/{$id}/docBeeDocumentSiteConfig", $data); }
+    public function updateDocBeeDocumentSiteConfig(int $id, array $data): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/docBeeDocumentSiteConfig", $data);
+    }
     /** @return array<string, mixed> */
-    public function getProtocolSiteConfig(int $id): array { return $this->http->get("{$this->endpoint}/{$id}/protocolSiteConfig"); }
+    public function getProtocolSiteConfig(int $id): array
+    {
+        return $this->http->get("{$this->endpoint}/{$id}/protocolSiteConfig");
+    }
     /**
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function updateProtocolSiteConfig(int $id, array $data): array { return $this->http->put("{$this->endpoint}/{$id}/protocolSiteConfig", $data); }
+    public function updateProtocolSiteConfig(int $id, array $data): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/protocolSiteConfig", $data);
+    }
     /** @return array<string, mixed> */
-    public function getSchedulerSiteConfig(int $id): array { return $this->http->get("{$this->endpoint}/{$id}/schedulerSiteConfig"); }
+    public function getSchedulerSiteConfig(int $id): array
+    {
+        return $this->http->get("{$this->endpoint}/{$id}/schedulerSiteConfig");
+    }
     /**
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function updateSchedulerSiteConfig(int $id, array $data): array { return $this->http->put("{$this->endpoint}/{$id}/schedulerSiteConfig", $data); }
+    public function updateSchedulerSiteConfig(int $id, array $data): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/schedulerSiteConfig", $data);
+    }
     /** @return array<string, mixed> */
-    public function getTicketSiteConfig(int $id): array { return $this->http->get("{$this->endpoint}/{$id}/ticketSiteConfig"); }
+    public function getTicketSiteConfig(int $id): array
+    {
+        return $this->http->get("{$this->endpoint}/{$id}/ticketSiteConfig");
+    }
     /**
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function updateTicketSiteConfig(int $id, array $data): array { return $this->http->put("{$this->endpoint}/{$id}/ticketSiteConfig", $data); }
+    public function updateTicketSiteConfig(int $id, array $data): array
+    {
+        return $this->http->put("{$this->endpoint}/{$id}/ticketSiteConfig", $data);
+    }
 }

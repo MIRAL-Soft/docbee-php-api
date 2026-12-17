@@ -26,7 +26,8 @@ final class PresetProfileDTO extends AbstractDTO
         private readonly ?array $users,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -48,15 +49,30 @@ final class PresetProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getPresetValues(): ?array { return $this->presetValues; }
+    public function getPresetValues(): ?array
+    {
+        return $this->presetValues;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getUsers(): ?array { return $this->users; }
-    public function getName(): ?string { return $this->name; }
+    public function getUsers(): ?array
+    {
+        return $this->users;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

@@ -11,24 +11,25 @@ final class CustomFieldValueDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific customFieldValue */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** name */
         private readonly ?string $name,
         /** indicates if this is customer info data */
-        private readonly ?bool   $isCustomerInfoData,
+        private readonly ?bool $isCustomerInfoData,
         /** important */
-        private readonly ?bool   $important,
+        private readonly ?bool $important,
         /** selectionCategory identifier */
-        private readonly ?int    $selectionCategory,
+        private readonly ?int $selectionCategory,
         /** observerCategory identifier */
-        private readonly ?int    $observerCategory,
+        private readonly ?int $observerCategory,
         /** modified date */
         private readonly ?string $modified,
         /** the custom field value */
-        private mixed            $value,
+        private mixed $value,
         /** type */
-        private ?string          $type,
-    ) {}
+        private ?string $type,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -60,13 +61,40 @@ final class CustomFieldValueDTO extends AbstractDTO
         return $out;
     }
 
-    public function getId(): ?int              { return $this->id; }
-    public function getName(): ?string         { return $this->name; }
-    public function isCustomerInfoData(): ?bool { return $this->isCustomerInfoData; }
-    public function isImportant(): ?bool       { return $this->important; }
-    public function getSelectionCategory(): ?int { return $this->selectionCategory; }
-    public function getObserverCategory(): ?int  { return $this->observerCategory; }
-    public function getModified(): ?string     { return $this->modified; }
-    public function getValue(): mixed          { return $this->value; }
-    public function getType(): ?string         { return $this->type; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function isCustomerInfoData(): ?bool
+    {
+        return $this->isCustomerInfoData;
+    }
+    public function isImportant(): ?bool
+    {
+        return $this->important;
+    }
+    public function getSelectionCategory(): ?int
+    {
+        return $this->selectionCategory;
+    }
+    public function getObserverCategory(): ?int
+    {
+        return $this->observerCategory;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getValue(): mixed
+    {
+        return $this->value;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

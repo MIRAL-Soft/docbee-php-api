@@ -22,7 +22,8 @@ final class FileDTO extends AbstractDTO
         private readonly ?string $name,
         /** public file flag */
         private ?bool $publicFile
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -45,10 +46,28 @@ final class FileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getFileExtension(): ?string { return $this->fileExtension; }
-    public function getMimeType(): ?string { return $this->mimeType; }
-    public function getName(): ?string { return $this->name; }
-    public function isPublicFile(): ?bool { return $this->publicFile; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getFileExtension(): ?string
+    {
+        return $this->fileExtension;
+    }
+    public function getMimeType(): ?string
+    {
+        return $this->mimeType;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function isPublicFile(): ?bool
+    {
+        return $this->publicFile;
+    }
 }

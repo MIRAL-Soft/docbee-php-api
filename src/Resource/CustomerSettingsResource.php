@@ -10,7 +10,9 @@ use miralsoft\docbee\api\DTO\CustomerSettingsDTO;
 /** Provides access to Docbee customer settings. */
 final class CustomerSettingsResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     public function get(): CustomerSettingsDTO
     {

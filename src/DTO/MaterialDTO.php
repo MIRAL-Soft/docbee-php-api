@@ -11,27 +11,28 @@ final class MaterialDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific material */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** modified date */
         private readonly ?string $modified,
         /** REST API Link */
         private readonly ?string $link,
         /** amount */
-        private ?float           $amount,
+        private ?float $amount,
         /** materialItem identifier */
-        private ?int             $materialItem,
+        private ?int $materialItem,
         /** name */
-        private ?string          $name,
+        private ?string $name,
         /** Serial number. Mandatory if materialItem hasSerialNumber is true & optional without materialItem */
-        private ?string          $serial,
+        private ?string $serial,
         /**
          * additional data
          * @var array<string, mixed>|null
          */
-        private ?array           $additionalData,
+        private ?array $additionalData,
         /** storage location */
-        private ?string          $storageLocation,
-    ) {}
+        private ?string $storageLocation,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -62,16 +63,43 @@ final class MaterialDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int              { return $this->id; }
-    public function getModified(): ?string     { return $this->modified; }
-    public function getLink(): ?string         { return $this->link; }
-    public function getAmount(): ?float        { return $this->amount; }
-    public function getMaterialItem(): ?int    { return $this->materialItem; }
-    public function getName(): ?string         { return $this->name; }
-    public function getSerial(): ?string       { return $this->serial; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getAmount(): ?float
+    {
+        return $this->amount;
+    }
+    public function getMaterialItem(): ?int
+    {
+        return $this->materialItem;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSerial(): ?string
+    {
+        return $this->serial;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getAdditionalData(): ?array { return $this->additionalData; }
-    public function getStorageLocation(): ?string { return $this->storageLocation; }
+    public function getAdditionalData(): ?array
+    {
+        return $this->additionalData;
+    }
+    public function getStorageLocation(): ?string
+    {
+        return $this->storageLocation;
+    }
 }

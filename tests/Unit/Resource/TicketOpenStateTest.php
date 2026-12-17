@@ -105,8 +105,11 @@ final class TicketOpenStateTest extends TestCase
 
         $this->assertSame($expected, $resource->isOpen(5));
         $this->assertSame(['id,ticketStatus'], [$this->queryOf(0)['fields'] ?? null]);
-        $this->assertSame('id,behaviour', $this->queryOf(1)['fields'] ?? null,
-            'Without fields the status comes back without behaviour (live-verified).');
+        $this->assertSame(
+            'id,behaviour',
+            $this->queryOf(1)['fields'] ?? null,
+            'Without fields the status comes back without behaviour (live-verified).'
+        );
     }
 
     /**

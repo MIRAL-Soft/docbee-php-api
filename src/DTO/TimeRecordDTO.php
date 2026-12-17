@@ -30,7 +30,8 @@ final class TimeRecordDTO extends AbstractDTO
         private ?int $time,
         /** User identifier. If not provided the identifier of the logged in user. */
         private ?int $user
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -63,14 +64,44 @@ final class TimeRecordDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getEnabled(): ?bool { return $this->enabled; }
-    public function getComment(): ?string { return $this->comment; }
-    public function getCurrent(): ?bool { return $this->current; }
-    public function getExternalAppName(): ?string { return $this->externalAppName; }
-    public function getExternalId(): ?string { return $this->externalId; }
-    public function getStarted(): ?string { return $this->started; }
-    public function getTime(): ?int { return $this->time; }
-    public function getUser(): ?int { return $this->user; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getEnabled(): ?bool
+    {
+        return $this->enabled;
+    }
+    public function getComment(): ?string
+    {
+        return $this->comment;
+    }
+    public function getCurrent(): ?bool
+    {
+        return $this->current;
+    }
+    public function getExternalAppName(): ?string
+    {
+        return $this->externalAppName;
+    }
+    public function getExternalId(): ?string
+    {
+        return $this->externalId;
+    }
+    public function getStarted(): ?string
+    {
+        return $this->started;
+    }
+    public function getTime(): ?int
+    {
+        return $this->time;
+    }
+    public function getUser(): ?int
+    {
+        return $this->user;
+    }
 }

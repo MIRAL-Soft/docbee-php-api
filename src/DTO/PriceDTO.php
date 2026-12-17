@@ -24,7 +24,8 @@ final class PriceDTO extends AbstractDTO
         private ?int $travelType,
         /** serviceType */
         private ?int $serviceType
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -52,11 +53,32 @@ final class PriceDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getPrice(): ?float { return $this->price; }
-    public function getInternalPrice(): ?float { return $this->internalPrice; }
-    public function getPriceType(): ?string { return $this->priceType; }
-    public function getTravelType(): ?int { return $this->travelType; }
-    public function getServiceType(): ?int { return $this->serviceType; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getPrice(): ?float
+    {
+        return $this->price;
+    }
+    public function getInternalPrice(): ?float
+    {
+        return $this->internalPrice;
+    }
+    public function getPriceType(): ?string
+    {
+        return $this->priceType;
+    }
+    public function getTravelType(): ?int
+    {
+        return $this->travelType;
+    }
+    public function getServiceType(): ?int
+    {
+        return $this->serviceType;
+    }
 }

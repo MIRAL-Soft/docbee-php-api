@@ -28,7 +28,8 @@ final class SlaProfileSpecializationDTO extends AbstractDTO
         private ?bool $useDefaultTargetTicketStatuses,
         /** weight */
         private ?float $weight
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -61,14 +62,41 @@ final class SlaProfileSpecializationDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getDepartment(): ?int { return $this->department; }
-    public function getName(): ?string { return $this->name; }
-    public function getPriority(): ?int { return $this->priority; }
-    public function getSla(): ?float { return $this->sla; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getDepartment(): ?int
+    {
+        return $this->department;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getPriority(): ?int
+    {
+        return $this->priority;
+    }
+    public function getSla(): ?float
+    {
+        return $this->sla;
+    }
     /** @return list<int>|null */
-    public function getTargetTicketStatuses(): ?array { return $this->targetTicketStatuses; }
-    public function getTicketCategory(): ?int { return $this->ticketCategory; }
-    public function getUseDefaultTargetTicketStatuses(): ?bool { return $this->useDefaultTargetTicketStatuses; }
-    public function getWeight(): ?float { return $this->weight; }
+    public function getTargetTicketStatuses(): ?array
+    {
+        return $this->targetTicketStatuses;
+    }
+    public function getTicketCategory(): ?int
+    {
+        return $this->ticketCategory;
+    }
+    public function getUseDefaultTargetTicketStatuses(): ?bool
+    {
+        return $this->useDefaultTargetTicketStatuses;
+    }
+    public function getWeight(): ?float
+    {
+        return $this->weight;
+    }
 }

@@ -60,7 +60,8 @@ final class SearchDTO extends AbstractDTO
         private readonly ?array $tickets,
         /** @var list<mixed>|null users search results */
         private readonly ?array $users
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -100,55 +101,133 @@ final class SearchDTO extends AbstractDTO
         return [];
     }
 
-    public function getId(): ?int { return null; }
+    public function getId(): ?int
+    {
+        return null;
+    }
     /** @return list<mixed>|null */
-    public function getAgreements(): ?array { return $this->agreements; }
+    public function getAgreements(): ?array
+    {
+        return $this->agreements;
+    }
     /** @return list<mixed>|null */
-    public function getCostEstimations(): ?array { return $this->costEstimations; }
+    public function getCostEstimations(): ?array
+    {
+        return $this->costEstimations;
+    }
     /** @return list<mixed>|null */
-    public function getSlaProfiles(): ?array { return $this->slaProfiles; }
+    public function getSlaProfiles(): ?array
+    {
+        return $this->slaProfiles;
+    }
     /** @return list<mixed>|null */
-    public function getObjectCategories(): ?array { return $this->objectCategories; }
+    public function getObjectCategories(): ?array
+    {
+        return $this->objectCategories;
+    }
     /** @return list<mixed>|null */
-    public function getObjects(): ?array { return $this->objects; }
+    public function getObjects(): ?array
+    {
+        return $this->objects;
+    }
     /** @return list<mixed>|null */
-    public function getCustomerObjects(): ?array { return $this->customerObjects; }
+    public function getCustomerObjects(): ?array
+    {
+        return $this->customerObjects;
+    }
     /** @return list<mixed>|null */
-    public function getCustomerContacts(): ?array { return $this->customerContacts; }
+    public function getCustomerContacts(): ?array
+    {
+        return $this->customerContacts;
+    }
     /** @return list<mixed>|null */
-    public function getCustomerLocations(): ?array { return $this->customerLocations; }
+    public function getCustomerLocations(): ?array
+    {
+        return $this->customerLocations;
+    }
     /** @return list<mixed>|null */
-    public function getCustomerProfiles(): ?array { return $this->customerProfiles; }
+    public function getCustomerProfiles(): ?array
+    {
+        return $this->customerProfiles;
+    }
     /** @return list<mixed>|null */
-    public function getCustomers(): ?array { return $this->customers; }
+    public function getCustomers(): ?array
+    {
+        return $this->customers;
+    }
     /** @return list<mixed>|null */
-    public function getDocBeeScripts(): ?array { return $this->docBeeScripts; }
+    public function getDocBeeScripts(): ?array
+    {
+        return $this->docBeeScripts;
+    }
     /** @return list<mixed>|null */
-    public function getContingents(): ?array { return $this->contingents; }
+    public function getContingents(): ?array
+    {
+        return $this->contingents;
+    }
     /** @return list<mixed>|null */
-    public function getDocBeeDocuments(): ?array { return $this->docBeeDocuments; }
+    public function getDocBeeDocuments(): ?array
+    {
+        return $this->docBeeDocuments;
+    }
     /** @return list<mixed>|null */
-    public function getServiceTypes(): ?array { return $this->serviceTypes; }
+    public function getServiceTypes(): ?array
+    {
+        return $this->serviceTypes;
+    }
     /** @return list<mixed>|null */
-    public function getPriorities(): ?array { return $this->priorities; }
+    public function getPriorities(): ?array
+    {
+        return $this->priorities;
+    }
     /** @return list<mixed>|null */
-    public function getServiceProviders(): ?array { return $this->serviceProviders; }
+    public function getServiceProviders(): ?array
+    {
+        return $this->serviceProviders;
+    }
     /** @return list<mixed>|null */
-    public function getProtocols(): ?array { return $this->protocols; }
+    public function getProtocols(): ?array
+    {
+        return $this->protocols;
+    }
     /** @return list<mixed>|null */
-    public function getProtocolTemplates(): ?array { return $this->protocolTemplates; }
+    public function getProtocolTemplates(): ?array
+    {
+        return $this->protocolTemplates;
+    }
     /** @return list<mixed>|null */
-    public function getProtocolTemplateTypes(): ?array { return $this->protocolTemplateTypes; }
+    public function getProtocolTemplateTypes(): ?array
+    {
+        return $this->protocolTemplateTypes;
+    }
     /** @return list<mixed>|null */
-    public function getStatus(): ?array { return $this->status; }
+    public function getStatus(): ?array
+    {
+        return $this->status;
+    }
     /** @return list<mixed>|null */
-    public function getTicketCategories(): ?array { return $this->ticketCategories; }
+    public function getTicketCategories(): ?array
+    {
+        return $this->ticketCategories;
+    }
     /** @return list<mixed>|null */
-    public function getTicketLinkTypes(): ?array { return $this->ticketLinkTypes; }
+    public function getTicketLinkTypes(): ?array
+    {
+        return $this->ticketLinkTypes;
+    }
     /** @return list<mixed>|null */
-    public function getTicketMessages(): ?array { return $this->ticketMessages; }
+    public function getTicketMessages(): ?array
+    {
+        return $this->ticketMessages;
+    }
     /** @return list<mixed>|null */
-    public function getTickets(): ?array { return $this->tickets; }
+    public function getTickets(): ?array
+    {
+        return $this->tickets;
+    }
     /** @return list<mixed>|null */
-    public function getUsers(): ?array { return $this->users; }
+    public function getUsers(): ?array
+    {
+        return $this->users;
+    }
 }

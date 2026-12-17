@@ -24,7 +24,8 @@ final class LinkDTO extends AbstractDTO
         private ?string $timerName,
         /** type */
         private ?string $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -52,11 +53,32 @@ final class LinkDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getUrl(): ?string { return $this->url; }
-    public function getStartTimer(): ?bool { return $this->startTimer; }
-    public function getTimerName(): ?string { return $this->timerName; }
-    public function getType(): ?string { return $this->type; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getUrl(): ?string
+    {
+        return $this->url;
+    }
+    public function getStartTimer(): ?bool
+    {
+        return $this->startTimer;
+    }
+    public function getTimerName(): ?string
+    {
+        return $this->timerName;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

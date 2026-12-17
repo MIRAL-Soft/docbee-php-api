@@ -24,7 +24,8 @@ final class PresetValueDTO extends AbstractDTO
         private ?string $value,
         /** value searchable */
         private ?bool $valueSearchable
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -50,11 +51,32 @@ final class PresetValueDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getGroup(): ?string { return $this->group; }
-    public function getCode(): ?string { return $this->code; }
-    public function getValue(): ?string { return $this->value; }
-    public function getValueSearchable(): ?bool { return $this->valueSearchable; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getGroup(): ?string
+    {
+        return $this->group;
+    }
+    public function getCode(): ?string
+    {
+        return $this->code;
+    }
+    public function getValue(): ?string
+    {
+        return $this->value;
+    }
+    public function getValueSearchable(): ?bool
+    {
+        return $this->valueSearchable;
+    }
 }

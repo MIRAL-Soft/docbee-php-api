@@ -28,7 +28,8 @@ final class SelectionCategoryDTO extends AbstractDTO
         private ?bool $uniqueValues,
         /** withScanCode */
         private ?bool $withScanCode
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -57,14 +58,41 @@ final class SelectionCategoryDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /** @return list<CustomFieldMappingDTO>|null */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getDetailsPattern(): ?string { return $this->detailsPattern; }
-    public function getName(): ?string { return $this->name; }
-    public function getUniqueValues(): ?bool { return $this->uniqueValues; }
-    public function getWithScanCode(): ?bool { return $this->withScanCode; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getDetailsPattern(): ?string
+    {
+        return $this->detailsPattern;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getUniqueValues(): ?bool
+    {
+        return $this->uniqueValues;
+    }
+    public function getWithScanCode(): ?bool
+    {
+        return $this->withScanCode;
+    }
 }

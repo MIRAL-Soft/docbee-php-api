@@ -22,7 +22,8 @@ final class PaymentProfileDTO extends AbstractDTO
         private ?string $name,
         /** type */
         private ?string $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -48,10 +49,28 @@ final class PaymentProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDefaultPrice(): ?float { return $this->defaultPrice; }
-    public function getIsDefault(): ?bool { return $this->isDefault; }
-    public function getName(): ?string { return $this->name; }
-    public function getType(): ?string { return $this->type; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDefaultPrice(): ?float
+    {
+        return $this->defaultPrice;
+    }
+    public function getIsDefault(): ?bool
+    {
+        return $this->isDefault;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

@@ -64,10 +64,10 @@ final class ResponseParser
      * @throws DocbeeApiException always.
      */
     public static function throw(
-        int    $statusCode,
+        int $statusCode,
         string $responseBody,
         string $requestUrl,
-        array  $responseHeaders = [],
+        array $responseHeaders = [],
     ): never {
         $message = self::extractMessage($responseBody) ?? "HTTP {$statusCode} from Docbee API.";
 

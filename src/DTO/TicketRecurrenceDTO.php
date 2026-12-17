@@ -18,7 +18,8 @@ final class TicketRecurrenceDTO extends AbstractDTO
         private ?string $name,
         private mixed $recurrence,
         private mixed $template
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -42,9 +43,24 @@ final class TicketRecurrenceDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getRecurrence(): mixed { return $this->recurrence; }
-    public function getTemplate(): mixed { return $this->template; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getRecurrence(): mixed
+    {
+        return $this->recurrence;
+    }
+    public function getTemplate(): mixed
+    {
+        return $this->template;
+    }
 }

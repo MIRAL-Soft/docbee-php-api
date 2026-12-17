@@ -22,7 +22,8 @@ final class DueDateColorDTO extends AbstractDTO
         private ?string $name,
         /** time in milliseconds */
         private ?int $timeOffset
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -47,10 +48,28 @@ final class DueDateColorDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getColor(): ?string { return $this->color; }
-    public function getName(): ?string { return $this->name; }
-    public function getTimeOffset(): ?int { return $this->timeOffset; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getColor(): ?string
+    {
+        return $this->color;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getTimeOffset(): ?int
+    {
+        return $this->timeOffset;
+    }
 }

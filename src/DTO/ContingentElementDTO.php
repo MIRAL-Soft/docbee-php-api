@@ -26,7 +26,8 @@ final class ContingentElementDTO extends AbstractDTO
         private ?int $postedTime,
         /** task identifier */
         private ?int $task
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -56,12 +57,36 @@ final class ContingentElementDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getContingentItem(): ?int { return $this->contingentItem; }
-    public function getDate(): ?string { return $this->date; }
-    public function getPostType(): ?string { return $this->postType; }
-    public function getPostedMoney(): ?float { return $this->postedMoney; }
-    public function getPostedTime(): ?int { return $this->postedTime; }
-    public function getTask(): ?int { return $this->task; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getContingentItem(): ?int
+    {
+        return $this->contingentItem;
+    }
+    public function getDate(): ?string
+    {
+        return $this->date;
+    }
+    public function getPostType(): ?string
+    {
+        return $this->postType;
+    }
+    public function getPostedMoney(): ?float
+    {
+        return $this->postedMoney;
+    }
+    public function getPostedTime(): ?int
+    {
+        return $this->postedTime;
+    }
+    public function getTask(): ?int
+    {
+        return $this->task;
+    }
 }

@@ -70,7 +70,8 @@ final class UserDTO extends AbstractDTO
         private ?string $username,
         /** is time recoding enabled for this user */
         private ?bool $withTimeRecord
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -144,44 +145,134 @@ final class UserDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /** @return list<int>|null */
-    public function getAssignableDepartmentProfiles(): ?array { return $this->assignableDepartmentProfiles; }
+    public function getAssignableDepartmentProfiles(): ?array
+    {
+        return $this->assignableDepartmentProfiles;
+    }
     /** @return list<int>|null */
-    public function getAssignableUserProfiles(): ?array { return $this->assignableUserProfiles; }
-    public function getCalendarEnabled(): ?bool { return $this->calendarEnabled; }
+    public function getAssignableUserProfiles(): ?array
+    {
+        return $this->assignableUserProfiles;
+    }
+    public function getCalendarEnabled(): ?bool
+    {
+        return $this->calendarEnabled;
+    }
     /** @return list<int>|null */
-    public function getConfidentialTags(): ?array { return $this->confidentialTags; }
-    public function getDailyClosingConfig(): ?int { return $this->dailyClosingConfig; }
-    public function getDailyClosingStartDate(): ?string { return $this->dailyClosingStartDate; }
-    public function getDepartment(): ?int { return $this->department; }
+    public function getConfidentialTags(): ?array
+    {
+        return $this->confidentialTags;
+    }
+    public function getDailyClosingConfig(): ?int
+    {
+        return $this->dailyClosingConfig;
+    }
+    public function getDailyClosingStartDate(): ?string
+    {
+        return $this->dailyClosingStartDate;
+    }
+    public function getDepartment(): ?int
+    {
+        return $this->department;
+    }
     /** @return list<int>|null */
-    public function getDepartmentProfiles(): ?array { return $this->departmentProfiles; }
-    public function getEmail(): ?string { return $this->email; }
-    public function getEnabled(): ?bool { return $this->enabled; }
-    public function getExternalErpNumber(): ?string { return $this->externalErpNumber; }
-    public function getMobile(): ?string { return $this->mobile; }
-    public function getName(): ?string { return $this->name; }
-    public function getPassword(): ?string { return $this->password; }
-    public function getPermissionGroup(): ?int { return $this->permissionGroup; }
+    public function getDepartmentProfiles(): ?array
+    {
+        return $this->departmentProfiles;
+    }
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+    public function getEnabled(): ?bool
+    {
+        return $this->enabled;
+    }
+    public function getExternalErpNumber(): ?string
+    {
+        return $this->externalErpNumber;
+    }
+    public function getMobile(): ?string
+    {
+        return $this->mobile;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getPassword(): ?string
+    {
+        return $this->password;
+    }
+    public function getPermissionGroup(): ?int
+    {
+        return $this->permissionGroup;
+    }
     /** @return list<int>|null */
-    public function getPresetProfiles(): ?array { return $this->presetProfiles; }
-    public function getProfileImage(): ?int { return $this->profileImage; }
+    public function getPresetProfiles(): ?array
+    {
+        return $this->presetProfiles;
+    }
+    public function getProfileImage(): ?int
+    {
+        return $this->profileImage;
+    }
     /** @return list<int>|null */
-    public function getProtocolTemplateProfiles(): ?array { return $this->protocolTemplateProfiles; }
+    public function getProtocolTemplateProfiles(): ?array
+    {
+        return $this->protocolTemplateProfiles;
+    }
     /** @return list<int>|null */
-    public function getServiceTypeProfiles(): ?array { return $this->serviceTypeProfiles; }
-    public function getShorthandName(): ?string { return $this->shorthandName; }
+    public function getServiceTypeProfiles(): ?array
+    {
+        return $this->serviceTypeProfiles;
+    }
+    public function getShorthandName(): ?string
+    {
+        return $this->shorthandName;
+    }
     /** @return list<int>|null */
-    public function getSkills(): ?array { return $this->skills; }
-    public function getSystemUser(): ?bool { return $this->systemUser; }
-    public function getTelephone(): ?string { return $this->telephone; }
+    public function getSkills(): ?array
+    {
+        return $this->skills;
+    }
+    public function getSystemUser(): ?bool
+    {
+        return $this->systemUser;
+    }
+    public function getTelephone(): ?string
+    {
+        return $this->telephone;
+    }
     /** @return list<int>|null */
-    public function getTicketBoardProfiles(): ?array { return $this->ticketBoardProfiles; }
-    public function getUse2FA(): ?bool { return $this->use2FA; }
+    public function getTicketBoardProfiles(): ?array
+    {
+        return $this->ticketBoardProfiles;
+    }
+    public function getUse2FA(): ?bool
+    {
+        return $this->use2FA;
+    }
     /** @return list<int>|null */
-    public function getUserProfiles(): ?array { return $this->userProfiles; }
-    public function getUsername(): ?string { return $this->username; }
-    public function getWithTimeRecord(): ?bool { return $this->withTimeRecord; }
+    public function getUserProfiles(): ?array
+    {
+        return $this->userProfiles;
+    }
+    public function getUsername(): ?string
+    {
+        return $this->username;
+    }
+    public function getWithTimeRecord(): ?bool
+    {
+        return $this->withTimeRecord;
+    }
 }

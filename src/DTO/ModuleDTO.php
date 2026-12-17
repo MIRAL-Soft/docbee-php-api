@@ -17,7 +17,8 @@ final class ModuleDTO extends AbstractDTO
          * @var array<string, mixed>|null
          */
         private ?array $settings
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -37,10 +38,19 @@ final class ModuleDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return null; }
-    public function isEnabled(): ?bool { return $this->enabled; }
+    public function getId(): ?int
+    {
+        return null;
+    }
+    public function isEnabled(): ?bool
+    {
+        return $this->enabled;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getSettings(): ?array { return $this->settings; }
+    public function getSettings(): ?array
+    {
+        return $this->settings;
+    }
 }

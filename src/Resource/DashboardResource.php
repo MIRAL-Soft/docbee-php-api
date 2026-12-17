@@ -35,8 +35,14 @@ final class DashboardResource extends AbstractResource
     }
 
     /** Subscribe to a dashboard. */
-    public function subscribe(int $id): void { $this->http->put("{$this->endpoint}/{$id}/subscribe", []); }
+    public function subscribe(int $id): void
+    {
+        $this->http->put("{$this->endpoint}/{$id}/subscribe", []);
+    }
 
     /** Unsubscribe from a dashboard. */
-    public function unsubscribe(int $id): void { $this->http->put("{$this->endpoint}/{$id}/unsubscribe", []); }
+    public function unsubscribe(int $id): void
+    {
+        $this->http->put("{$this->endpoint}/{$id}/unsubscribe", []);
+    }
 }

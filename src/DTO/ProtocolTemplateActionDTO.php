@@ -36,7 +36,8 @@ final class ProtocolTemplateActionDTO extends AbstractDTO
          * @var array<int|string, mixed>|null list of conditionCollections
          */
         private ?array $conditionCollections
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -66,23 +67,53 @@ final class ProtocolTemplateActionDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getGroup(): ?int { return $this->group; }
-    public function getGroupEntryMapping(): ?int { return $this->groupEntryMapping; }
-    public function getGroupContainer(): ?int { return $this->groupContainer; }
-    public function getConditionCollection(): ?int { return $this->conditionCollection; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getGroup(): ?int
+    {
+        return $this->group;
+    }
+    public function getGroupEntryMapping(): ?int
+    {
+        return $this->groupEntryMapping;
+    }
+    public function getGroupContainer(): ?int
+    {
+        return $this->groupContainer;
+    }
+    public function getConditionCollection(): ?int
+    {
+        return $this->conditionCollection;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getConditions(): ?array { return $this->conditions; }
+    public function getConditions(): ?array
+    {
+        return $this->conditions;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getReactions(): ?array { return $this->reactions; }
+    public function getReactions(): ?array
+    {
+        return $this->reactions;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getConditionCollections(): ?array { return $this->conditionCollections; }
+    public function getConditionCollections(): ?array
+    {
+        return $this->conditionCollections;
+    }
 }

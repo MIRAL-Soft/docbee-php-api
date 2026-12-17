@@ -11,7 +11,7 @@ final class ContingentItemDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific item */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** created date */
         private readonly ?string $created,
         /** modified date */
@@ -19,18 +19,19 @@ final class ContingentItemDTO extends AbstractDTO
         /** REST API Link */
         private readonly ?string $link,
         /** money */
-        private ?float           $money,
+        private ?float $money,
         /** time in milliseconds */
-        private ?int             $time,
+        private ?int $time,
         /** comment */
-        private ?string          $comment,
+        private ?string $comment,
         /** invoiceNumber */
-        private ?string          $invoiceNumber,
+        private ?string $invoiceNumber,
         /** posted date */
-        private ?string          $postedDate,
+        private ?string $postedDate,
         /** expired date */
-        private ?string          $expiredDate,
-    ) {}
+        private ?string $expiredDate,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -62,14 +63,44 @@ final class ContingentItemDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int             { return $this->id; }
-    public function getCreated(): ?string     { return $this->created; }
-    public function getModified(): ?string    { return $this->modified; }
-    public function getLink(): ?string        { return $this->link; }
-    public function getMoney(): ?float        { return $this->money; }
-    public function getTime(): ?int           { return $this->time; }
-    public function getComment(): ?string     { return $this->comment; }
-    public function getInvoiceNumber(): ?string { return $this->invoiceNumber; }
-    public function getPostedDate(): ?string  { return $this->postedDate; }
-    public function getExpiredDate(): ?string { return $this->expiredDate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getMoney(): ?float
+    {
+        return $this->money;
+    }
+    public function getTime(): ?int
+    {
+        return $this->time;
+    }
+    public function getComment(): ?string
+    {
+        return $this->comment;
+    }
+    public function getInvoiceNumber(): ?string
+    {
+        return $this->invoiceNumber;
+    }
+    public function getPostedDate(): ?string
+    {
+        return $this->postedDate;
+    }
+    public function getExpiredDate(): ?string
+    {
+        return $this->expiredDate;
+    }
 }

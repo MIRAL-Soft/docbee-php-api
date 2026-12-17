@@ -16,7 +16,8 @@ final class WorkingDaysDTO extends AbstractDTO
         private ?array $workingHolidays,
         /** @var list<mixed>|null list of working hours */
         private ?array $workingHours
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,10 +41,22 @@ final class WorkingDaysDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return null; }
-    public function getCalendarRegion(): ?string { return $this->calendarRegion; }
+    public function getId(): ?int
+    {
+        return null;
+    }
+    public function getCalendarRegion(): ?string
+    {
+        return $this->calendarRegion;
+    }
     /** @return list<mixed>|null */
-    public function getWorkingHolidays(): ?array { return $this->workingHolidays; }
+    public function getWorkingHolidays(): ?array
+    {
+        return $this->workingHolidays;
+    }
     /** @return list<mixed>|null */
-    public function getWorkingHours(): ?array { return $this->workingHours; }
+    public function getWorkingHours(): ?array
+    {
+        return $this->workingHours;
+    }
 }

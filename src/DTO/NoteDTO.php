@@ -16,7 +16,8 @@ final class NoteDTO extends AbstractDTO
         private readonly ?string $link,
         /** The text content of the note */
         private ?string $note
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -36,7 +37,16 @@ final class NoteDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getNote(): ?string { return $this->note; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getNote(): ?string
+    {
+        return $this->note;
+    }
 }

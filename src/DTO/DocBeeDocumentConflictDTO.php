@@ -20,7 +20,8 @@ final class DocBeeDocumentConflictDTO extends AbstractDTO
         private readonly ?string $link,
         /** text */
         private readonly ?string $text
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -41,9 +42,24 @@ final class DocBeeDocumentConflictDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getText(): ?string { return $this->text; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getText(): ?string
+    {
+        return $this->text;
+    }
 }

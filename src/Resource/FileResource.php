@@ -29,7 +29,9 @@ final class FileResource
     /** Name used when sanitising leaves nothing of the given file name. */
     private const string FALLBACK_FILENAME = 'upload';
 
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     /**
      * Uploads a file from memory (`POST /file/upload`, `multipart/form-data`).

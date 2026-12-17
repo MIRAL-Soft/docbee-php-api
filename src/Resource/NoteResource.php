@@ -16,6 +16,7 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 final class NoteResource extends AbstractResource
 {
     use NotSearchable;
+
     protected string $endpoint = 'note';
     protected string $dtoClass = NoteDTO::class;
     protected string $listKey  = 'note';

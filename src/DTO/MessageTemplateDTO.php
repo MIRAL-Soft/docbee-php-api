@@ -34,7 +34,8 @@ final class MessageTemplateDTO extends AbstractDTO
         private ?string $textBody,
         /** Type of the messageTemplate */
         private ?string $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -71,16 +72,52 @@ final class MessageTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getLayout(): ?int { return $this->layout; }
-    public function getBody(): ?string { return $this->body; }
-    public function getCreateHtmlFromText(): ?bool { return $this->createHtmlFromText; }
-    public function getIsDefault(): ?bool { return $this->isDefault; }
-    public function getMessageFormat(): ?string { return $this->messageFormat; }
-    public function getName(): ?string { return $this->name; }
-    public function getSubject(): ?string { return $this->subject; }
-    public function getTargetLink(): ?string { return $this->targetLink; }
-    public function getTextBody(): ?string { return $this->textBody; }
-    public function getType(): ?string { return $this->type; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getLayout(): ?int
+    {
+        return $this->layout;
+    }
+    public function getBody(): ?string
+    {
+        return $this->body;
+    }
+    public function getCreateHtmlFromText(): ?bool
+    {
+        return $this->createHtmlFromText;
+    }
+    public function getIsDefault(): ?bool
+    {
+        return $this->isDefault;
+    }
+    public function getMessageFormat(): ?string
+    {
+        return $this->messageFormat;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSubject(): ?string
+    {
+        return $this->subject;
+    }
+    public function getTargetLink(): ?string
+    {
+        return $this->targetLink;
+    }
+    public function getTextBody(): ?string
+    {
+        return $this->textBody;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

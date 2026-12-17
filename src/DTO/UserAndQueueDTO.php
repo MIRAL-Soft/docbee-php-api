@@ -40,7 +40,8 @@ final class UserAndQueueDTO extends AbstractDTO
         private ?int $serviceProvider,
         /** user type */
         private ?string $userType
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -85,19 +86,64 @@ final class UserAndQueueDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getName(): ?string { return $this->name; }
-    public function getEmail(): ?string { return $this->email; }
-    public function getUsername(): ?string { return $this->username; }
-    public function getShorthandName(): ?string { return $this->shorthandName; }
-    public function isEnabled(): ?bool { return $this->enabled; }
-    public function getMobile(): ?string { return $this->mobile; }
-    public function getTelephone(): ?string { return $this->telephone; }
-    public function getPermissionGroup(): ?int { return $this->permissionGroup; }
-    public function getExternalErpNumber(): ?string { return $this->externalErpNumber; }
-    public function isCalendarEnabled(): ?bool { return $this->calendarEnabled; }
-    public function getDepartment(): ?int { return $this->department; }
-    public function getProfileImage(): ?int { return $this->profileImage; }
-    public function getServiceProvider(): ?int { return $this->serviceProvider; }
-    public function getUserType(): ?string { return $this->userType; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+    public function getUsername(): ?string
+    {
+        return $this->username;
+    }
+    public function getShorthandName(): ?string
+    {
+        return $this->shorthandName;
+    }
+    public function isEnabled(): ?bool
+    {
+        return $this->enabled;
+    }
+    public function getMobile(): ?string
+    {
+        return $this->mobile;
+    }
+    public function getTelephone(): ?string
+    {
+        return $this->telephone;
+    }
+    public function getPermissionGroup(): ?int
+    {
+        return $this->permissionGroup;
+    }
+    public function getExternalErpNumber(): ?string
+    {
+        return $this->externalErpNumber;
+    }
+    public function isCalendarEnabled(): ?bool
+    {
+        return $this->calendarEnabled;
+    }
+    public function getDepartment(): ?int
+    {
+        return $this->department;
+    }
+    public function getProfileImage(): ?int
+    {
+        return $this->profileImage;
+    }
+    public function getServiceProvider(): ?int
+    {
+        return $this->serviceProvider;
+    }
+    public function getUserType(): ?string
+    {
+        return $this->userType;
+    }
 }

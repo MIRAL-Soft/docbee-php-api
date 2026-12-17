@@ -37,7 +37,8 @@ final class CostEstimationTaskDTO extends AbstractDTO
         private ?bool $sofarCost,
         /** ticketCategory identifier (only valid for mode SUBTASK2DOCUMENT_TASK2TICKET). If not provided the defaultTicketCategory of costEstimation is used */
         private ?int $ticketCategory
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -77,19 +78,55 @@ final class CostEstimationTaskDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDocBeeDocument(): ?int { return $this->docBeeDocument; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDocBeeDocument(): ?int
+    {
+        return $this->docBeeDocument;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getSubTasks(): ?array { return $this->subTasks; }
-    public function getTicket(): ?int { return $this->ticket; }
-    public function getBuffer(): ?float { return $this->buffer; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getInternalDescription(): ?string { return $this->internalDescription; }
-    public function getName(): ?string { return $this->name; }
-    public function getSofarCost(): ?bool { return $this->sofarCost; }
-    public function getTicketCategory(): ?int { return $this->ticketCategory; }
+    public function getSubTasks(): ?array
+    {
+        return $this->subTasks;
+    }
+    public function getTicket(): ?int
+    {
+        return $this->ticket;
+    }
+    public function getBuffer(): ?float
+    {
+        return $this->buffer;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSofarCost(): ?bool
+    {
+        return $this->sofarCost;
+    }
+    public function getTicketCategory(): ?int
+    {
+        return $this->ticketCategory;
+    }
 }

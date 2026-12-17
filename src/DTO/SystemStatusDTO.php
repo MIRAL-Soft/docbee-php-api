@@ -12,7 +12,8 @@ final class SystemStatusDTO extends AbstractDTO
     public function __construct(
         /** @var list<mixed>|null list of jobs */
         private ?array $jobs
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -28,7 +29,13 @@ final class SystemStatusDTO extends AbstractDTO
         return array_filter(['jobs' => $this->jobs], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return null; }
+    public function getId(): ?int
+    {
+        return null;
+    }
     /** @return list<mixed>|null */
-    public function getJobs(): ?array { return $this->jobs; }
+    public function getJobs(): ?array
+    {
+        return $this->jobs;
+    }
 }

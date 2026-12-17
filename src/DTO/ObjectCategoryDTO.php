@@ -28,7 +28,8 @@ final class ObjectCategoryDTO extends AbstractDTO
         private ?string $regex,
         /** withScanCode */
         private ?bool $withScanCode
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -57,16 +58,43 @@ final class ObjectCategoryDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /**
      * @return list<CustomFieldMappingDTO>|null
      */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getIsMonitored(): ?bool { return $this->isMonitored; }
-    public function getName(): ?string { return $this->name; }
-    public function getRegex(): ?string { return $this->regex; }
-    public function getWithScanCode(): ?bool { return $this->withScanCode; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getIsMonitored(): ?bool
+    {
+        return $this->isMonitored;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getRegex(): ?string
+    {
+        return $this->regex;
+    }
+    public function getWithScanCode(): ?bool
+    {
+        return $this->withScanCode;
+    }
 }

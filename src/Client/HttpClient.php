@@ -30,7 +30,7 @@ final class HttpClient implements HttpClientInterface
 
     public function __construct(
         private readonly DocbeeConfig $config,
-        ?GuzzleClient    $guzzle = null,
+        ?GuzzleClient $guzzle = null,
         ?LoggerInterface $logger = null,
     ) {
         $this->logger = $logger ?? new NullLogger();

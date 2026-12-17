@@ -30,7 +30,8 @@ final class ObserverUserDTO extends AbstractDTO
         private ?bool $use2FA,
         /** username */
         private ?string $username
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -64,14 +65,44 @@ final class ObserverUserDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getEmail(): ?string { return $this->email; }
-    public function getEnabled(): ?bool { return $this->enabled; }
-    public function getName(): ?string { return $this->name; }
-    public function getObserver(): ?int { return $this->observer; }
-    public function getPassword(): ?string { return $this->password; }
-    public function getShorthandName(): ?string { return $this->shorthandName; }
-    public function getUse2FA(): ?bool { return $this->use2FA; }
-    public function getUsername(): ?string { return $this->username; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+    public function getEnabled(): ?bool
+    {
+        return $this->enabled;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getObserver(): ?int
+    {
+        return $this->observer;
+    }
+    public function getPassword(): ?string
+    {
+        return $this->password;
+    }
+    public function getShorthandName(): ?string
+    {
+        return $this->shorthandName;
+    }
+    public function getUse2FA(): ?bool
+    {
+        return $this->use2FA;
+    }
+    public function getUsername(): ?string
+    {
+        return $this->username;
+    }
 }

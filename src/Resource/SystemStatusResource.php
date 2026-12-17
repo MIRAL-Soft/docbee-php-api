@@ -10,7 +10,9 @@ use miralsoft\docbee\api\DTO\SystemStatusDTO;
 /** Provides access to the Docbee system status. */
 final class SystemStatusResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     public function get(): SystemStatusDTO
     {

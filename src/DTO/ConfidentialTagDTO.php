@@ -18,7 +18,8 @@ final class ConfidentialTagDTO extends AbstractDTO
         private ?bool $addOwnerAccess,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,8 +41,20 @@ final class ConfidentialTagDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getAddOwnerAccess(): ?bool { return $this->addOwnerAccess; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getAddOwnerAccess(): ?bool
+    {
+        return $this->addOwnerAccess;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

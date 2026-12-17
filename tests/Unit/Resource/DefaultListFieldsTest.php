@@ -37,7 +37,7 @@ final class DefaultListFieldsTest extends TestCase
         HttpClientInterface $http,
         array $defaultListFields,
     ): AbstractResource {
-        return new class($http, $defaultListFields) extends AbstractResource {
+        return new class ($http, $defaultListFields) extends AbstractResource {
             protected string $endpoint = 'ticket';
             protected string $dtoClass = TicketDTO::class;
             protected string $listKey  = 'ticket';

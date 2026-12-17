@@ -22,7 +22,8 @@ final class LoginResultDTO extends AbstractDTO
         private readonly ?string $token_type,
         /** token name */
         private readonly ?string $token_name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -43,10 +44,28 @@ final class LoginResultDTO extends AbstractDTO
         return [];
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getAccessToken(): ?string { return $this->access_token; }
-    public function getUsername(): ?string { return $this->username; }
-    public function getExpiresDate(): ?string { return $this->expires_date; }
-    public function getTokenType(): ?string { return $this->token_type; }
-    public function getTokenName(): ?string { return $this->token_name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getAccessToken(): ?string
+    {
+        return $this->access_token;
+    }
+    public function getUsername(): ?string
+    {
+        return $this->username;
+    }
+    public function getExpiresDate(): ?string
+    {
+        return $this->expires_date;
+    }
+    public function getTokenType(): ?string
+    {
+        return $this->token_type;
+    }
+    public function getTokenName(): ?string
+    {
+        return $this->token_name;
+    }
 }

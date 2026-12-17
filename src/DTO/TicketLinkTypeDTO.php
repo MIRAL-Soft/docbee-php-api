@@ -20,7 +20,8 @@ final class TicketLinkTypeDTO extends AbstractDTO
         private ?string $name,
         /** outward label */
         private ?string $outward
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -44,9 +45,24 @@ final class TicketLinkTypeDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getInward(): ?string { return $this->inward; }
-    public function getName(): ?string { return $this->name; }
-    public function getOutward(): ?string { return $this->outward; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getInward(): ?string
+    {
+        return $this->inward;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getOutward(): ?string
+    {
+        return $this->outward;
+    }
 }

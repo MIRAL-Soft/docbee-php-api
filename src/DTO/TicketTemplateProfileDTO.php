@@ -18,7 +18,8 @@ final class TicketTemplateProfileDTO extends AbstractDTO
         private ?string $name,
         /** @var list<int>|null list of ticketTemplate identifiers */
         private ?array $ticketTemplates
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,9 +41,21 @@ final class TicketTemplateProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /** @return list<int>|null */
-    public function getTicketTemplates(): ?array { return $this->ticketTemplates; }
+    public function getTicketTemplates(): ?array
+    {
+        return $this->ticketTemplates;
+    }
 }

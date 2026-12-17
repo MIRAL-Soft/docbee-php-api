@@ -10,7 +10,9 @@ use miralsoft\docbee\api\DTO\SiteConfigDTO;
 /** Provides access to the Docbee scheduler site configuration. */
 final class SchedulerSiteConfigResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     public function get(): SiteConfigDTO
     {

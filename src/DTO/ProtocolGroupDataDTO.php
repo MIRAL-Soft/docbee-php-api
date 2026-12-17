@@ -16,7 +16,8 @@ final class ProtocolGroupDataDTO extends AbstractDTO
         private readonly ?bool $finished,
         /** templateGroup */
         private readonly ?int $templateGroup
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -41,7 +42,16 @@ final class ProtocolGroupDataDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getFinished(): ?bool { return $this->finished; }
-    public function getTemplateGroup(): ?int { return $this->templateGroup; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getFinished(): ?bool
+    {
+        return $this->finished;
+    }
+    public function getTemplateGroup(): ?int
+    {
+        return $this->templateGroup;
+    }
 }

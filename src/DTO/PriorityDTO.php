@@ -28,7 +28,8 @@ final class PriorityDTO extends AbstractDTO
         private ?int $priority,
         /** Sla in milliseconds */
         private ?int $sla
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -59,13 +60,40 @@ final class PriorityDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getColor(): ?string { return $this->color; }
-    public function getCustomerSelectable(): ?bool { return $this->customerSelectable; }
-    public function getIsDefault(): ?bool { return $this->isDefault; }
-    public function getName(): ?string { return $this->name; }
-    public function getPriority(): ?int { return $this->priority; }
-    public function getSla(): ?int { return $this->sla; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getColor(): ?string
+    {
+        return $this->color;
+    }
+    public function getCustomerSelectable(): ?bool
+    {
+        return $this->customerSelectable;
+    }
+    public function getIsDefault(): ?bool
+    {
+        return $this->isDefault;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getPriority(): ?int
+    {
+        return $this->priority;
+    }
+    public function getSla(): ?int
+    {
+        return $this->sla;
+    }
 }

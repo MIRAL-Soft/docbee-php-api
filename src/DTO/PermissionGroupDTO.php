@@ -39,7 +39,8 @@ final class PermissionGroupDTO extends AbstractDTO
          * @var array<int|string, mixed>|null
          */
         private ?array $tableConfigStorages
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -71,23 +72,53 @@ final class PermissionGroupDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getType(): ?string { return $this->type; }
-    public function getEnabled(): ?bool { return $this->enabled; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getEnabled(): ?bool
+    {
+        return $this->enabled;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getFavoritTableConfigStorages(): ?array { return $this->favoritTableConfigStorages; }
-    public function getForce2FA(): ?bool { return $this->force2FA; }
-    public function getName(): ?string { return $this->name; }
+    public function getFavoritTableConfigStorages(): ?array
+    {
+        return $this->favoritTableConfigStorages;
+    }
+    public function getForce2FA(): ?bool
+    {
+        return $this->force2FA;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getRoles(): ?array { return $this->roles; }
+    public function getRoles(): ?array
+    {
+        return $this->roles;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getTableConfigStorages(): ?array { return $this->tableConfigStorages; }
+    public function getTableConfigStorages(): ?array
+    {
+        return $this->tableConfigStorages;
+    }
 }

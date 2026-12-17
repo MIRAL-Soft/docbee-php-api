@@ -28,7 +28,8 @@ final class SelectionValueDTO extends AbstractDTO
         private ?string $name,
         /** scanCode */
         private ?string $scanCode
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -57,15 +58,42 @@ final class SelectionValueDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDetails(): ?string { return $this->details; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDetails(): ?string
+    {
+        return $this->details;
+    }
     /** @return list<CustomFieldValueDTO>|null */
-    public function getCustomFields(): ?array { return $this->customFields; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
     /** @return list<int>|null */
-    public function getFilterNames(): ?array { return $this->filterNames; }
-    public function getName(): ?string { return $this->name; }
-    public function getScanCode(): ?string { return $this->scanCode; }
+    public function getFilterNames(): ?array
+    {
+        return $this->filterNames;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getScanCode(): ?string
+    {
+        return $this->scanCode;
+    }
 }

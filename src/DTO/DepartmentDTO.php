@@ -18,7 +18,8 @@ final class DepartmentDTO extends AbstractDTO
         private ?string $calendarRegion,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,8 +41,20 @@ final class DepartmentDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCalendarRegion(): ?string { return $this->calendarRegion; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCalendarRegion(): ?string
+    {
+        return $this->calendarRegion;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

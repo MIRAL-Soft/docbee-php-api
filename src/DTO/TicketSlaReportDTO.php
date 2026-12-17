@@ -11,16 +11,17 @@ final class TicketSlaReportDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** sla identifier */
-        private readonly ?int    $sla,
+        private readonly ?int $sla,
         /** sla running time */
-        private readonly ?int    $slaRunning,
+        private readonly ?int $slaRunning,
         /** finish date */
         private readonly ?string $finishDate,
         /** finish status identifier */
-        private readonly ?int    $finishStatusId,
-    ) {}
+        private readonly ?int $finishStatusId,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,9 +41,24 @@ final class TicketSlaReportDTO extends AbstractDTO
         return [];
     }
 
-    public function getId(): ?int             { return $this->id; }
-    public function getSla(): ?int            { return $this->sla; }
-    public function getSlaRunning(): ?int     { return $this->slaRunning; }
-    public function getFinishDate(): ?string  { return $this->finishDate; }
-    public function getFinishStatusId(): ?int { return $this->finishStatusId; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getSla(): ?int
+    {
+        return $this->sla;
+    }
+    public function getSlaRunning(): ?int
+    {
+        return $this->slaRunning;
+    }
+    public function getFinishDate(): ?string
+    {
+        return $this->finishDate;
+    }
+    public function getFinishStatusId(): ?int
+    {
+        return $this->finishStatusId;
+    }
 }

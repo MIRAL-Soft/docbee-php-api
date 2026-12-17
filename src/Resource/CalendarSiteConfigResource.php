@@ -10,7 +10,9 @@ use miralsoft\docbee\api\DTO\SiteConfigDTO;
 /** Provides access to the Docbee calendar site configuration. */
 final class CalendarSiteConfigResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     public function get(): SiteConfigDTO
     {

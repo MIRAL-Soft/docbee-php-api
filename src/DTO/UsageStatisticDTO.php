@@ -20,7 +20,8 @@ final class UsageStatisticDTO extends AbstractDTO
         private ?int $activeServiceProviders,
         /** current monthly finished webhook protocols count */
         private ?int $currentMonthlyFinishedWebhookProtocols
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -46,10 +47,28 @@ final class UsageStatisticDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return null; }
-    public function getMaxUsers(): ?int { return $this->maxUsers; }
-    public function getActiveUsers(): ?int { return $this->activeUsers; }
-    public function getMaxServiceProviders(): ?int { return $this->maxServiceProviders; }
-    public function getActiveServiceProviders(): ?int { return $this->activeServiceProviders; }
-    public function getCurrentMonthlyFinishedWebhookProtocols(): ?int { return $this->currentMonthlyFinishedWebhookProtocols; }
+    public function getId(): ?int
+    {
+        return null;
+    }
+    public function getMaxUsers(): ?int
+    {
+        return $this->maxUsers;
+    }
+    public function getActiveUsers(): ?int
+    {
+        return $this->activeUsers;
+    }
+    public function getMaxServiceProviders(): ?int
+    {
+        return $this->maxServiceProviders;
+    }
+    public function getActiveServiceProviders(): ?int
+    {
+        return $this->activeServiceProviders;
+    }
+    public function getCurrentMonthlyFinishedWebhookProtocols(): ?int
+    {
+        return $this->currentMonthlyFinishedWebhookProtocols;
+    }
 }

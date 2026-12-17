@@ -59,7 +59,8 @@ final class CostEstimationDTO extends AbstractDTO
         private ?bool $prependNameToTaskName,
         /** taskPersonInCharge identifier */
         private ?int $taskPersonInCharge
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -112,30 +113,99 @@ final class CostEstimationDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getApproved(): ?bool { return $this->approved; }
-    public function getApprovedDate(): ?string { return $this->approvedDate; }
-    public function getDefaultTicketCategory(): ?int { return $this->defaultTicketCategory; }
-    public function getFile(): ?int { return $this->file; }
-    public function getFinished(): ?bool { return $this->finished; }
-    public function getFinishedDate(): ?string { return $this->finishedDate; }
-    public function getMode(): ?string { return $this->mode; }
-    public function getNextRevision(): ?int { return $this->nextRevision; }
-    public function getPreviousRevision(): ?int { return $this->previousRevision; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getApproved(): ?bool
+    {
+        return $this->approved;
+    }
+    public function getApprovedDate(): ?string
+    {
+        return $this->approvedDate;
+    }
+    public function getDefaultTicketCategory(): ?int
+    {
+        return $this->defaultTicketCategory;
+    }
+    public function getFile(): ?int
+    {
+        return $this->file;
+    }
+    public function getFinished(): ?bool
+    {
+        return $this->finished;
+    }
+    public function getFinishedDate(): ?string
+    {
+        return $this->finishedDate;
+    }
+    public function getMode(): ?string
+    {
+        return $this->mode;
+    }
+    public function getNextRevision(): ?int
+    {
+        return $this->nextRevision;
+    }
+    public function getPreviousRevision(): ?int
+    {
+        return $this->previousRevision;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getTasks(): ?array { return $this->tasks; }
-    public function getTicket(): ?int { return $this->ticket; }
-    public function getTicketLinkType(): ?int { return $this->ticketLinkType; }
-    public function getAgreement(): ?int { return $this->agreement; }
-    public function getDefaultBuffer(): ?float { return $this->defaultBuffer; }
-    public function getDefaultServiceType(): ?int { return $this->defaultServiceType; }
-    public function getName(): ?string { return $this->name; }
-    public function getPdfLayout(): ?int { return $this->pdfLayout; }
-    public function getPersonInCharge(): ?int { return $this->personInCharge; }
-    public function getPrependNameToTaskName(): ?bool { return $this->prependNameToTaskName; }
-    public function getTaskPersonInCharge(): ?int { return $this->taskPersonInCharge; }
+    public function getTasks(): ?array
+    {
+        return $this->tasks;
+    }
+    public function getTicket(): ?int
+    {
+        return $this->ticket;
+    }
+    public function getTicketLinkType(): ?int
+    {
+        return $this->ticketLinkType;
+    }
+    public function getAgreement(): ?int
+    {
+        return $this->agreement;
+    }
+    public function getDefaultBuffer(): ?float
+    {
+        return $this->defaultBuffer;
+    }
+    public function getDefaultServiceType(): ?int
+    {
+        return $this->defaultServiceType;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getPdfLayout(): ?int
+    {
+        return $this->pdfLayout;
+    }
+    public function getPersonInCharge(): ?int
+    {
+        return $this->personInCharge;
+    }
+    public function getPrependNameToTaskName(): ?bool
+    {
+        return $this->prependNameToTaskName;
+    }
+    public function getTaskPersonInCharge(): ?int
+    {
+        return $this->taskPersonInCharge;
+    }
 }

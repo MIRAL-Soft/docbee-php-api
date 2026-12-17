@@ -12,8 +12,9 @@ final class RequestTypeDTO extends AbstractDTO
     public function __construct(
         /** Unique identifier */
         private readonly ?int $id,
-        private ?string       $name,
-    ) {}
+        private ?string $name,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -32,6 +33,12 @@ final class RequestTypeDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int      { return $this->id; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

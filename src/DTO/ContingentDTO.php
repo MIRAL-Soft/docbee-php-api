@@ -50,7 +50,8 @@ final class ContingentDTO extends AbstractDTO
         private ?int $timeThreshold,
         /** visibleForCustomer */
         private ?bool $visibleForCustomer
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -96,27 +97,78 @@ final class ContingentDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getBehavior(): ?string { return $this->behavior; }
-    public function getCustomer(): ?int { return $this->customer; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getBehavior(): ?string
+    {
+        return $this->behavior;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getItems(): ?array { return $this->items; }
-    public function getMoneyStat(): ?float { return $this->moneyStat; }
-    public function getTimeStat(): ?int { return $this->timeStat; }
-    public function getType(): ?string { return $this->type; }
-    public function isDeactivated(): ?bool { return $this->deactivated; }
+    public function getItems(): ?array
+    {
+        return $this->items;
+    }
+    public function getMoneyStat(): ?float
+    {
+        return $this->moneyStat;
+    }
+    public function getTimeStat(): ?int
+    {
+        return $this->timeStat;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function isDeactivated(): ?bool
+    {
+        return $this->deactivated;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getFiles(): ?array { return $this->files; }
-    public function getMoneyThreshold(): ?float { return $this->moneyThreshold; }
-    public function getName(): ?string { return $this->name; }
-    public function getShowOnInvoice(): ?bool { return $this->showOnInvoice; }
-    public function getTimeThreshold(): ?int { return $this->timeThreshold; }
-    public function getVisibleForCustomer(): ?bool { return $this->visibleForCustomer; }
+    public function getFiles(): ?array
+    {
+        return $this->files;
+    }
+    public function getMoneyThreshold(): ?float
+    {
+        return $this->moneyThreshold;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getShowOnInvoice(): ?bool
+    {
+        return $this->showOnInvoice;
+    }
+    public function getTimeThreshold(): ?int
+    {
+        return $this->timeThreshold;
+    }
+    public function getVisibleForCustomer(): ?bool
+    {
+        return $this->visibleForCustomer;
+    }
 }

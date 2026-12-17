@@ -86,7 +86,8 @@ final class CustomerContactDTO extends AbstractDTO
          * Not included in default list/detail responses; request via fields=['website'].
          */
         private ?string $website,
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -153,30 +154,99 @@ final class CustomerContactDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
-    public function getTemporary(): ?bool { return $this->temporary; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
+    public function getTemporary(): ?bool
+    {
+        return $this->temporary;
+    }
     /**
      * @return list<CustomFieldValueDTO>|null
      */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getEmail(): ?string { return $this->email; }
-    public function getFirstName(): ?string { return $this->firstName; }
-    public function getGender(): ?string { return $this->gender; }
-    public function getInfo(): ?string { return $this->info; }
-    public function getLabeling(): ?string { return $this->labeling; }
-    public function getLastName(): ?string { return $this->lastName; }
-    public function getMobile(): ?string { return $this->mobile; }
-    public function getName(): ?string { return $this->name; }
-    public function getSendEmail(): ?bool { return $this->sendEmail; }
-    public function getSendEmailIfSelected(): ?bool { return $this->sendEmailIfSelected; }
-    public function getSendFax(): ?bool { return $this->sendFax; }
-    public function getSendFaxIfSelected(): ?bool { return $this->sendFaxIfSelected; }
-    public function isSyncToApp(): ?bool { return $this->syncToApp; }
-    public function getTelefax(): ?string { return $this->telefax; }
-    public function getTelephone(): ?string { return $this->telephone; }
-    public function getWebsite(): ?string { return $this->website; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+    public function getFirstName(): ?string
+    {
+        return $this->firstName;
+    }
+    public function getGender(): ?string
+    {
+        return $this->gender;
+    }
+    public function getInfo(): ?string
+    {
+        return $this->info;
+    }
+    public function getLabeling(): ?string
+    {
+        return $this->labeling;
+    }
+    public function getLastName(): ?string
+    {
+        return $this->lastName;
+    }
+    public function getMobile(): ?string
+    {
+        return $this->mobile;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSendEmail(): ?bool
+    {
+        return $this->sendEmail;
+    }
+    public function getSendEmailIfSelected(): ?bool
+    {
+        return $this->sendEmailIfSelected;
+    }
+    public function getSendFax(): ?bool
+    {
+        return $this->sendFax;
+    }
+    public function getSendFaxIfSelected(): ?bool
+    {
+        return $this->sendFaxIfSelected;
+    }
+    public function isSyncToApp(): ?bool
+    {
+        return $this->syncToApp;
+    }
+    public function getTelefax(): ?string
+    {
+        return $this->telefax;
+    }
+    public function getTelephone(): ?string
+    {
+        return $this->telephone;
+    }
+    public function getWebsite(): ?string
+    {
+        return $this->website;
+    }
 }

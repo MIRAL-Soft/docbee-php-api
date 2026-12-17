@@ -42,7 +42,8 @@ final class CustomerDTO extends AbstractDTO
         private ?string $warning,
         /** Wildcard email address. For Example "docbee.com" to automatically assign tickets to customer */
         private ?string $wildcardAddress
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -91,23 +92,71 @@ final class CustomerDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDefaultCustomerLocation(): ?int { return $this->defaultCustomerLocation; }
-    public function getCompanyData(): ?int { return $this->companyData; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDefaultCustomerLocation(): ?int
+    {
+        return $this->defaultCustomerLocation;
+    }
+    public function getCompanyData(): ?int
+    {
+        return $this->companyData;
+    }
     /**
      * @return list<CustomFieldValueDTO>|null
      */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getCustomerId(): ?string { return $this->customerId; }
-    public function getCustomerStatus(): ?int { return $this->customerStatus; }
-    public function getInfo(): ?string { return $this->info; }
-    public function isInhouse(): ?bool { return $this->inhouse; }
-    public function getName(): ?string { return $this->name; }
-    public function getShortName(): ?string { return $this->shortName; }
-    public function isSyncToApp(): ?bool { return $this->syncToApp; }
-    public function getWarning(): ?string { return $this->warning; }
-    public function getWildcardAddress(): ?string { return $this->wildcardAddress; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getCustomerId(): ?string
+    {
+        return $this->customerId;
+    }
+    public function getCustomerStatus(): ?int
+    {
+        return $this->customerStatus;
+    }
+    public function getInfo(): ?string
+    {
+        return $this->info;
+    }
+    public function isInhouse(): ?bool
+    {
+        return $this->inhouse;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getShortName(): ?string
+    {
+        return $this->shortName;
+    }
+    public function isSyncToApp(): ?bool
+    {
+        return $this->syncToApp;
+    }
+    public function getWarning(): ?string
+    {
+        return $this->warning;
+    }
+    public function getWildcardAddress(): ?string
+    {
+        return $this->wildcardAddress;
+    }
 }

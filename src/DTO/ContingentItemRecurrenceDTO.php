@@ -11,16 +11,17 @@ final class ContingentItemRecurrenceDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific itemRecurrence */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** REST API Link */
         private readonly ?string $link,
         /** money */
-        private ?float           $money,
+        private ?float $money,
         /** time in milliseconds */
-        private ?int             $time,
+        private ?int $time,
         /** description */
-        private ?string          $description,
-    ) {}
+        private ?string $description,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -44,9 +45,24 @@ final class ContingentItemRecurrenceDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int             { return $this->id; }
-    public function getLink(): ?string        { return $this->link; }
-    public function getMoney(): ?float        { return $this->money; }
-    public function getTime(): ?int           { return $this->time; }
-    public function getDescription(): ?string { return $this->description; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getMoney(): ?float
+    {
+        return $this->money;
+    }
+    public function getTime(): ?int
+    {
+        return $this->time;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
 }

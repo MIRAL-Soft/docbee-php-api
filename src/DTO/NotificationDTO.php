@@ -30,7 +30,8 @@ final class NotificationDTO extends AbstractDTO
         private ?string $type,
         /** user id if type is User */
         private ?int $user
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -64,14 +65,44 @@ final class NotificationDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getBody(): ?string { return $this->body; }
-    public function getLinkUrl(): ?string { return $this->linkUrl; }
-    public function getSenderUser(): ?int { return $this->senderUser; }
-    public function getSubject(): ?string { return $this->subject; }
-    public function getTag(): ?string { return $this->tag; }
-    public function getTracked(): ?bool { return $this->tracked; }
-    public function getType(): ?string { return $this->type; }
-    public function getUser(): ?int { return $this->user; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getBody(): ?string
+    {
+        return $this->body;
+    }
+    public function getLinkUrl(): ?string
+    {
+        return $this->linkUrl;
+    }
+    public function getSenderUser(): ?int
+    {
+        return $this->senderUser;
+    }
+    public function getSubject(): ?string
+    {
+        return $this->subject;
+    }
+    public function getTag(): ?string
+    {
+        return $this->tag;
+    }
+    public function getTracked(): ?bool
+    {
+        return $this->tracked;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getUser(): ?int
+    {
+        return $this->user;
+    }
 }

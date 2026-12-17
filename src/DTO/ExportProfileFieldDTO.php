@@ -11,7 +11,7 @@ final class ExportProfileFieldDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** REST API Link */
         private readonly ?string $link,
         /** data formatter name */
@@ -34,7 +34,8 @@ final class ExportProfileFieldDTO extends AbstractDTO
         private ?string $dataFormatter,
         /** sort */
         private ?string $sort,
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -72,16 +73,52 @@ final class ExportProfileFieldDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int                  { return $this->id; }
-    public function getLink(): ?string             { return $this->link; }
-    public function getDataFormatterName(): ?string { return $this->dataFormatterName; }
-    public function getDomainName(): ?string        { return $this->domainName; }
-    public function getPropertyName(): ?string      { return $this->propertyName; }
-    public function getPropertySortable(): ?string  { return $this->propertySortable; }
-    public function getDomain(): ?string            { return $this->domain; }
-    public function getProperty(): ?string          { return $this->property; }
-    public function getValue(): ?string             { return $this->value; }
-    public function getHeaderName(): ?string        { return $this->headerName; }
-    public function getDataFormatter(): ?string     { return $this->dataFormatter; }
-    public function getSort(): ?string              { return $this->sort; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDataFormatterName(): ?string
+    {
+        return $this->dataFormatterName;
+    }
+    public function getDomainName(): ?string
+    {
+        return $this->domainName;
+    }
+    public function getPropertyName(): ?string
+    {
+        return $this->propertyName;
+    }
+    public function getPropertySortable(): ?string
+    {
+        return $this->propertySortable;
+    }
+    public function getDomain(): ?string
+    {
+        return $this->domain;
+    }
+    public function getProperty(): ?string
+    {
+        return $this->property;
+    }
+    public function getValue(): ?string
+    {
+        return $this->value;
+    }
+    public function getHeaderName(): ?string
+    {
+        return $this->headerName;
+    }
+    public function getDataFormatter(): ?string
+    {
+        return $this->dataFormatter;
+    }
+    public function getSort(): ?string
+    {
+        return $this->sort;
+    }
 }

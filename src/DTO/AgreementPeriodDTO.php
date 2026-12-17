@@ -11,18 +11,19 @@ final class AgreementPeriodDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific period */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** modified date */
         private readonly ?string $modified,
         /** REST API Link */
         private readonly ?string $link,
         /** cycleAmount */
-        private ?int             $cycleAmount,
+        private ?int $cycleAmount,
         /** startDate */
-        private ?string          $startDate,
+        private ?string $startDate,
         /** endDate */
-        private ?string          $endDate,
-    ) {}
+        private ?string $endDate,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -47,10 +48,28 @@ final class AgreementPeriodDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int          { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string     { return $this->link; }
-    public function getCycleAmount(): ?int { return $this->cycleAmount; }
-    public function getStartDate(): ?string { return $this->startDate; }
-    public function getEndDate(): ?string  { return $this->endDate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCycleAmount(): ?int
+    {
+        return $this->cycleAmount;
+    }
+    public function getStartDate(): ?string
+    {
+        return $this->startDate;
+    }
+    public function getEndDate(): ?string
+    {
+        return $this->endDate;
+    }
 }

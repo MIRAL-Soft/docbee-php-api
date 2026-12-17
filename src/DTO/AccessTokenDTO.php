@@ -24,7 +24,8 @@ final class AccessTokenDTO extends AbstractDTO
         private ?string $name,
         /** expiry date */
         private ?string $expireDate
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -53,11 +54,32 @@ final class AccessTokenDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLastUsedDate(): ?string { return $this->lastUsedDate; }
-    public function isLifeTimeRefresh(): ?bool { return $this->lifeTimeRefresh; }
-    public function getToken(): ?string { return $this->token; }
-    public function getLifeTime(): ?int { return $this->lifeTime; }
-    public function getName(): ?string { return $this->name; }
-    public function getExpireDate(): ?string { return $this->expireDate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLastUsedDate(): ?string
+    {
+        return $this->lastUsedDate;
+    }
+    public function isLifeTimeRefresh(): ?bool
+    {
+        return $this->lifeTimeRefresh;
+    }
+    public function getToken(): ?string
+    {
+        return $this->token;
+    }
+    public function getLifeTime(): ?int
+    {
+        return $this->lifeTime;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getExpireDate(): ?string
+    {
+        return $this->expireDate;
+    }
 }

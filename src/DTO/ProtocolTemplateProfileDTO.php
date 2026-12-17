@@ -18,7 +18,8 @@ final class ProtocolTemplateProfileDTO extends AbstractDTO
          * @var array<int|string, mixed>|null list of protocolTemplates
          */
         private ?array $protocolTemplates
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -39,10 +40,19 @@ final class ProtocolTemplateProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getProtocolTemplates(): ?array { return $this->protocolTemplates; }
+    public function getProtocolTemplates(): ?array
+    {
+        return $this->protocolTemplates;
+    }
 }

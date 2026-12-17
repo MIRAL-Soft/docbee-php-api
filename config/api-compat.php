@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Configuration for the Docbee API compatibility checker.
  *
@@ -22,6 +20,9 @@ declare(strict_types=1);
  *   # Combined: update snapshot and write both report formats
  *   php bin/check-api-compat.php --save-snapshot --output=var/api-compat/report.txt --json-output=var/api-compat/report.json
  */
+
+declare(strict_types=1);
+
 return [
 
     // -------------------------------------------------------------------------

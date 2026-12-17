@@ -72,7 +72,7 @@ final class DocumentResourceTest extends TestCase
             ->method('get')
             ->willReturn(['customFields' => [['id' => 102, 'value' => 42], ['id' => 104, 'value' => 'hello']]]);
 
-        $this->assertSame(42,      $this->resource->getCustomFieldValue(5, 102));
+        $this->assertSame(42, $this->resource->getCustomFieldValue(5, 102));
         $this->assertSame('hello', $this->resource->getCustomFieldValue(5, 104));
     }
 
@@ -167,8 +167,7 @@ final class DocumentResourceTest extends TestCase
                 $this->callback(fn(array $p): bool =>
                     count($p['customFields']) === 2
                     && in_array(['id' => 101, 'value' => 'abc'], $p['customFields'], true)
-                    && in_array(['id' => 102, 'value' => 'xyz'], $p['customFields'], true)
-                )
+                    && in_array(['id' => 102, 'value' => 'xyz'], $p['customFields'], true))
             );
 
         $this->resource->setCustomFieldValues(10, [101 => 'abc', 102 => 'xyz']);
@@ -227,8 +226,11 @@ final class DocumentResourceTest extends TestCase
         $this->http
             ->method('post')
             ->willReturnCallback(function (string $url, array $body): array {
-                $this->assertArrayNotHasKey('template', $body,
-                    "fromTemplate() must not send 'template' key, Docbee requires 'templateId'.");
+                $this->assertArrayNotHasKey(
+                    'template',
+                    $body,
+                    "fromTemplate() must not send 'template' key, Docbee requires 'templateId'."
+                );
                 return ['id' => 1, 'name' => 'x'];
             });
 
@@ -261,8 +263,7 @@ final class DocumentResourceTest extends TestCase
                     $body['name']     === 'Wartungsprotokoll'        // from template
                     && $body['tasks'] === [['description' => 'Task 1']] // from template
                     && $body['customer'] === 205023                  // from overrides
-                    && $body['ticket']   === 261861                  // from overrides
-                ),
+                    && $body['ticket']   === 261861),                  // from overrides
             )
             ->willReturn(['id' => 71200, 'name' => 'Wartungsprotokoll']);
 

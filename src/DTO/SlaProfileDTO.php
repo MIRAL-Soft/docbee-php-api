@@ -26,7 +26,8 @@ final class SlaProfileDTO extends AbstractDTO
         private ?array $targetTicketStatuses,
         /** @var list<mixed>|null workingHours */
         private ?array $workingHours
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -56,15 +57,39 @@ final class SlaProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDefaultSla(): ?int { return $this->defaultSla; }
-    public function getScope(): ?string { return $this->scope; }
-    public function getSetDueDate(): ?bool { return $this->setDueDate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDefaultSla(): ?int
+    {
+        return $this->defaultSla;
+    }
+    public function getScope(): ?string
+    {
+        return $this->scope;
+    }
+    public function getSetDueDate(): ?bool
+    {
+        return $this->setDueDate;
+    }
     /** @return list<mixed>|null */
-    public function getSpecializations(): ?array { return $this->specializations; }
+    public function getSpecializations(): ?array
+    {
+        return $this->specializations;
+    }
     /** @return list<int>|null */
-    public function getTargetTicketStatuses(): ?array { return $this->targetTicketStatuses; }
+    public function getTargetTicketStatuses(): ?array
+    {
+        return $this->targetTicketStatuses;
+    }
     /** @return list<mixed>|null */
-    public function getWorkingHours(): ?array { return $this->workingHours; }
+    public function getWorkingHours(): ?array
+    {
+        return $this->workingHours;
+    }
 }

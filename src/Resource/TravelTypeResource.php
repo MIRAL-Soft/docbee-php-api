@@ -16,6 +16,7 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 final class TravelTypeResource extends AbstractResource
 {
     use NotSearchable;
+
     protected string $endpoint = 'travelType';
     protected string $dtoClass = TravelTypeDTO::class;
     protected string $listKey  = 'travelType';
@@ -24,5 +25,8 @@ final class TravelTypeResource extends AbstractResource
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    public function guess(array $data): array { return $this->http->post("{$this->endpoint}/guess", $data); }
+    public function guess(array $data): array
+    {
+        return $this->http->post("{$this->endpoint}/guess", $data);
+    }
 }

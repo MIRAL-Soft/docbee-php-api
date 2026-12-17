@@ -18,7 +18,9 @@ use miralsoft\docbee\api\Client\HttpClientInterface;
  */
 final class MisResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     /**
      * Builds the endpoint path including the optional query parameters.
@@ -55,110 +57,188 @@ final class MisResource
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getAgreementChart(array $params = []): array { return $this->chart('mis/agreementChart', $params); }
+    public function getAgreementChart(array $params = []): array
+    {
+        return $this->chart('mis/agreementChart', $params);
+    }
     /** @param array<string, mixed> $params */
-    public function getAgreementChartCsv(array $params = []): string { return $this->chartCsv('mis/agreementChartCsv', $params); }
+    public function getAgreementChartCsv(array $params = []): string
+    {
+        return $this->chartCsv('mis/agreementChartCsv', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getAgreementChartSum(array $params = []): array { return $this->chart('mis/agreementChartSum', $params); }
+    public function getAgreementChartSum(array $params = []): array
+    {
+        return $this->chart('mis/agreementChartSum', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getContingentChart(array $params = []): array { return $this->chart('mis/contingentChart', $params); }
+    public function getContingentChart(array $params = []): array
+    {
+        return $this->chart('mis/contingentChart', $params);
+    }
     /** @param array<string, mixed> $params */
-    public function getContingentChartCsv(array $params = []): string { return $this->chartCsv('mis/contingentChartCsv', $params); }
+    public function getContingentChartCsv(array $params = []): string
+    {
+        return $this->chartCsv('mis/contingentChartCsv', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getContingentChartSum(array $params = []): array { return $this->chart('mis/contingentChartSum', $params); }
+    public function getContingentChartSum(array $params = []): array
+    {
+        return $this->chart('mis/contingentChartSum', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getCustomerChart(array $params = []): array { return $this->chart('mis/customerChart', $params); }
+    public function getCustomerChart(array $params = []): array
+    {
+        return $this->chart('mis/customerChart', $params);
+    }
     /** @param array<string, mixed> $params */
-    public function getCustomerChartCsv(array $params = []): string { return $this->chartCsv('mis/customerChartCsv', $params); }
+    public function getCustomerChartCsv(array $params = []): string
+    {
+        return $this->chartCsv('mis/customerChartCsv', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getCustomerChartSum(array $params = []): array { return $this->chart('mis/customerChartSum', $params); }
+    public function getCustomerChartSum(array $params = []): array
+    {
+        return $this->chart('mis/customerChartSum', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getCustomerDailyChart(array $params = []): array { return $this->chart('mis/customerDailyChart', $params); }
+    public function getCustomerDailyChart(array $params = []): array
+    {
+        return $this->chart('mis/customerDailyChart', $params);
+    }
     /** @param array<string, mixed> $params */
-    public function getCustomerDailyChartCsv(array $params = []): string { return $this->chartCsv('mis/customerDailyChartCsv', $params); }
+    public function getCustomerDailyChartCsv(array $params = []): string
+    {
+        return $this->chartCsv('mis/customerDailyChartCsv', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getCustomerDailyChartSum(array $params = []): array { return $this->chart('mis/customerDailyChartSum', $params); }
+    public function getCustomerDailyChartSum(array $params = []): array
+    {
+        return $this->chart('mis/customerDailyChartSum', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getProtocolChart(array $params = []): array { return $this->chart('mis/protocolChart', $params); }
+    public function getProtocolChart(array $params = []): array
+    {
+        return $this->chart('mis/protocolChart', $params);
+    }
     /** @param array<string, mixed> $params */
-    public function getProtocolChartCsv(array $params = []): string { return $this->chartCsv('mis/protocolChartCsv', $params); }
+    public function getProtocolChartCsv(array $params = []): string
+    {
+        return $this->chartCsv('mis/protocolChartCsv', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getProtocolChartSum(array $params = []): array { return $this->chart('mis/protocolChartSum', $params); }
+    public function getProtocolChartSum(array $params = []): array
+    {
+        return $this->chart('mis/protocolChartSum', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getServiceTypeChart(array $params = []): array { return $this->chart('mis/serviceTypeChart', $params); }
+    public function getServiceTypeChart(array $params = []): array
+    {
+        return $this->chart('mis/serviceTypeChart', $params);
+    }
     /** @param array<string, mixed> $params */
-    public function getServiceTypeChartCsv(array $params = []): string { return $this->chartCsv('mis/serviceTypeChartCsv', $params); }
+    public function getServiceTypeChartCsv(array $params = []): string
+    {
+        return $this->chartCsv('mis/serviceTypeChartCsv', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getServiceTypeChartSum(array $params = []): array { return $this->chart('mis/serviceTypeChartSum', $params); }
+    public function getServiceTypeChartSum(array $params = []): array
+    {
+        return $this->chart('mis/serviceTypeChartSum', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getWorkerChart(array $params = []): array { return $this->chart('mis/workerChart', $params); }
+    public function getWorkerChart(array $params = []): array
+    {
+        return $this->chart('mis/workerChart', $params);
+    }
     /** @param array<string, mixed> $params */
-    public function getWorkerChartCsv(array $params = []): string { return $this->chartCsv('mis/workerChartCsv', $params); }
+    public function getWorkerChartCsv(array $params = []): string
+    {
+        return $this->chartCsv('mis/workerChartCsv', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getWorkerChartSum(array $params = []): array { return $this->chart('mis/workerChartSum', $params); }
+    public function getWorkerChartSum(array $params = []): array
+    {
+        return $this->chart('mis/workerChartSum', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getWorkerDailyChart(array $params = []): array { return $this->chart('mis/workerDailyChart', $params); }
+    public function getWorkerDailyChart(array $params = []): array
+    {
+        return $this->chart('mis/workerDailyChart', $params);
+    }
     /** @param array<string, mixed> $params */
-    public function getWorkerDailyChartCsv(array $params = []): string { return $this->chartCsv('mis/workerDailyChartCsv', $params); }
+    public function getWorkerDailyChartCsv(array $params = []): string
+    {
+        return $this->chartCsv('mis/workerDailyChartCsv', $params);
+    }
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    public function getWorkerDailyChartSum(array $params = []): array { return $this->chart('mis/workerDailyChartSum', $params); }
+    public function getWorkerDailyChartSum(array $params = []): array
+    {
+        return $this->chart('mis/workerDailyChartSum', $params);
+    }
 
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      * @deprecated
      */
-    public function getRequestServiceTypeChartData(array $params = []): array { return $this->chart('mis/requestServiceTypeChartData', $params); }
+    public function getRequestServiceTypeChartData(array $params = []): array
+    {
+        return $this->chart('mis/requestServiceTypeChartData', $params);
+    }
 
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      * @deprecated
      */
-    public function getRequestWorkerChartData(array $params = []): array { return $this->chart('mis/requestWorkerChartData', $params); }
+    public function getRequestWorkerChartData(array $params = []): array
+    {
+        return $this->chart('mis/requestWorkerChartData', $params);
+    }
 }

@@ -46,7 +46,8 @@ final class CustomerUserDTO extends AbstractDTO
         private ?bool $use2FA,
         /** username */
         private ?string $username
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -96,25 +97,70 @@ final class CustomerUserDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getCustomerProfiles(): ?array { return $this->customerProfiles; }
-    public function getEmail(): ?string { return $this->email; }
-    public function getEnabled(): ?bool { return $this->enabled; }
-    public function getMobile(): ?string { return $this->mobile; }
-    public function getName(): ?string { return $this->name; }
-    public function getPassword(): ?string { return $this->password; }
-    public function getPermissionGroup(): ?int { return $this->permissionGroup; }
-    public function getShorthandName(): ?string { return $this->shorthandName; }
-    public function getTelephone(): ?string { return $this->telephone; }
+    public function getCustomerProfiles(): ?array
+    {
+        return $this->customerProfiles;
+    }
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+    public function getEnabled(): ?bool
+    {
+        return $this->enabled;
+    }
+    public function getMobile(): ?string
+    {
+        return $this->mobile;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getPassword(): ?string
+    {
+        return $this->password;
+    }
+    public function getPermissionGroup(): ?int
+    {
+        return $this->permissionGroup;
+    }
+    public function getShorthandName(): ?string
+    {
+        return $this->shorthandName;
+    }
+    public function getTelephone(): ?string
+    {
+        return $this->telephone;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getTicketCategories(): ?array { return $this->ticketCategories; }
-    public function getUse2FA(): ?bool { return $this->use2FA; }
-    public function getUsername(): ?string { return $this->username; }
+    public function getTicketCategories(): ?array
+    {
+        return $this->ticketCategories;
+    }
+    public function getUse2FA(): ?bool
+    {
+        return $this->use2FA;
+    }
+    public function getUsername(): ?string
+    {
+        return $this->username;
+    }
 }

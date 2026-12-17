@@ -32,7 +32,8 @@ final class CostEstimationSubTaskDTO extends AbstractDTO
         private ?string $name,
         /** serviceType identifier. If not provided the defaultServiceType of costEstimation is used */
         private ?int $serviceType
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -65,15 +66,48 @@ final class CostEstimationSubTaskDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDocBeeDocumentTask(): ?int { return $this->docBeeDocumentTask; }
-    public function getEstimateBuffer(): ?float { return $this->estimateBuffer; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getDueDate(): ?string { return $this->dueDate; }
-    public function getEstimate(): ?float { return $this->estimate; }
-    public function getInternalDescription(): ?string { return $this->internalDescription; }
-    public function getName(): ?string { return $this->name; }
-    public function getServiceType(): ?int { return $this->serviceType; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDocBeeDocumentTask(): ?int
+    {
+        return $this->docBeeDocumentTask;
+    }
+    public function getEstimateBuffer(): ?float
+    {
+        return $this->estimateBuffer;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getDueDate(): ?string
+    {
+        return $this->dueDate;
+    }
+    public function getEstimate(): ?float
+    {
+        return $this->estimate;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getServiceType(): ?int
+    {
+        return $this->serviceType;
+    }
 }

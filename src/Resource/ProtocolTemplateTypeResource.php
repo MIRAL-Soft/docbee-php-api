@@ -15,10 +15,14 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 final class ProtocolTemplateTypeResource extends AbstractResource
 {
     use NotSearchable;
+
     protected string $endpoint = 'protocolTemplateType';
     protected string $dtoClass = ProtocolTemplateTypeDTO::class;
     protected string $listKey  = 'protocolTemplateType';
 
     /** @return array<string, mixed> */
-    public function getNavigationItems(): array { return $this->http->get("{$this->endpoint}/navigationItems"); }
+    public function getNavigationItems(): array
+    {
+        return $this->http->get("{$this->endpoint}/navigationItems");
+    }
 }

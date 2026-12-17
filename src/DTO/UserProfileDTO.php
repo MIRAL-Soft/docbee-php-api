@@ -18,7 +18,8 @@ final class UserProfileDTO extends AbstractDTO
         private ?string $name,
         /** @var list<int>|null user identifiers */
         private ?array $users
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,9 +41,21 @@ final class UserProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /** @return list<int>|null */
-    public function getUsers(): ?array { return $this->users; }
+    public function getUsers(): ?array
+    {
+        return $this->users;
+    }
 }

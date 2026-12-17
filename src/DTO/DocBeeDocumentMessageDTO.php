@@ -39,7 +39,8 @@ final class DocBeeDocumentMessageDTO extends AbstractDTO
         private ?bool $internal,
         /** subject */
         private ?string $subject
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -79,20 +80,59 @@ final class DocBeeDocumentMessageDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getLink(): ?string { return $this->link; }
-    public function getContact(): ?int { return $this->contact; }
-    public function getReceivedDate(): ?string { return $this->receivedDate; }
-    public function getSender(): ?string { return $this->sender; }
-    public function getSenderType(): ?string { return $this->senderType; }
-    public function getUser(): ?int { return $this->user; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getContact(): ?int
+    {
+        return $this->contact;
+    }
+    public function getReceivedDate(): ?string
+    {
+        return $this->receivedDate;
+    }
+    public function getSender(): ?string
+    {
+        return $this->sender;
+    }
+    public function getSenderType(): ?string
+    {
+        return $this->senderType;
+    }
+    public function getUser(): ?int
+    {
+        return $this->user;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getAttachments(): ?array { return $this->attachments; }
-    public function getContent(): ?string { return $this->content; }
-    public function getHidden(): ?bool { return $this->hidden; }
-    public function getInternal(): ?bool { return $this->internal; }
-    public function getSubject(): ?string { return $this->subject; }
+    public function getAttachments(): ?array
+    {
+        return $this->attachments;
+    }
+    public function getContent(): ?string
+    {
+        return $this->content;
+    }
+    public function getHidden(): ?bool
+    {
+        return $this->hidden;
+    }
+    public function getInternal(): ?bool
+    {
+        return $this->internal;
+    }
+    public function getSubject(): ?string
+    {
+        return $this->subject;
+    }
 }

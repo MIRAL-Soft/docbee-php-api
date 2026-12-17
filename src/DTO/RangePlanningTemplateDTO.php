@@ -26,7 +26,8 @@ final class RangePlanningTemplateDTO extends AbstractDTO
          * @var array<int|string, mixed>|null list of items
          */
         private ?array $items
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -54,14 +55,35 @@ final class RangePlanningTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getRangePlanningName(): ?string { return $this->rangePlanningName; }
-    public function getPersonInCharge(): ?int { return $this->personInCharge; }
-    public function getMode(): ?string { return $this->mode; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getRangePlanningName(): ?string
+    {
+        return $this->rangePlanningName;
+    }
+    public function getPersonInCharge(): ?int
+    {
+        return $this->personInCharge;
+    }
+    public function getMode(): ?string
+    {
+        return $this->mode;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getItems(): ?array { return $this->items; }
+    public function getItems(): ?array
+    {
+        return $this->items;
+    }
 }

@@ -16,6 +16,7 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 final class TimeRecordResource extends AbstractResource
 {
     use NotSearchable;
+
     protected string $endpoint = 'timeRecord';
     protected string $dtoClass = TimeRecordDTO::class;
     protected string $listKey  = 'timeRecord';

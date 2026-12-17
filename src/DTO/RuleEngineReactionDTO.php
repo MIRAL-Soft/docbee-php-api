@@ -20,7 +20,8 @@ final class RuleEngineReactionDTO extends AbstractDTO
         private ?array $data,
         /** type */
         private ?string $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -42,11 +43,23 @@ final class RuleEngineReactionDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getData(): ?array { return $this->data; }
-    public function getType(): ?string { return $this->type; }
+    public function getData(): ?array
+    {
+        return $this->data;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

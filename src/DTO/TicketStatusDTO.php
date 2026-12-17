@@ -30,7 +30,8 @@ final class TicketStatusDTO extends AbstractDTO
         private ?bool $sendOwnerMail,
         /** syncToApp */
         private ?bool $syncToApp
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -63,14 +64,44 @@ final class TicketStatusDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getBehaviour(): ?string { return $this->behaviour; }
-    public function getColor(): ?string { return $this->color; }
-    public function getEscalate(): ?bool { return $this->escalate; }
-    public function getName(): ?string { return $this->name; }
-    public function getSendCustomerMail(): ?bool { return $this->sendCustomerMail; }
-    public function getSendOwnerMail(): ?bool { return $this->sendOwnerMail; }
-    public function isSyncToApp(): ?bool { return $this->syncToApp; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getBehaviour(): ?string
+    {
+        return $this->behaviour;
+    }
+    public function getColor(): ?string
+    {
+        return $this->color;
+    }
+    public function getEscalate(): ?bool
+    {
+        return $this->escalate;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSendCustomerMail(): ?bool
+    {
+        return $this->sendCustomerMail;
+    }
+    public function getSendOwnerMail(): ?bool
+    {
+        return $this->sendOwnerMail;
+    }
+    public function isSyncToApp(): ?bool
+    {
+        return $this->syncToApp;
+    }
 }

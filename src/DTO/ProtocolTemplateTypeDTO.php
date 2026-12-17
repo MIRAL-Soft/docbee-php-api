@@ -34,7 +34,8 @@ final class ProtocolTemplateTypeDTO extends AbstractDTO
         private ?int $icon,
         /** navigationIcon */
         private ?int $navigationIcon
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -71,16 +72,52 @@ final class ProtocolTemplateTypeDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getCreateLabel(): ?string { return $this->createLabel; }
-    public function getSpecialDocumentNumberPattern(): ?string { return $this->specialDocumentNumberPattern; }
-    public function getWithSpecialDocumentNumber(): ?bool { return $this->withSpecialDocumentNumber; }
-    public function getShowInNavigation(): ?bool { return $this->showInNavigation; }
-    public function getShowInNavigationForCustomer(): ?bool { return $this->showInNavigationForCustomer; }
-    public function getDisplayAsTileInApp(): ?bool { return $this->displayAsTileInApp; }
-    public function getIcon(): ?int { return $this->icon; }
-    public function getNavigationIcon(): ?int { return $this->navigationIcon; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getCreateLabel(): ?string
+    {
+        return $this->createLabel;
+    }
+    public function getSpecialDocumentNumberPattern(): ?string
+    {
+        return $this->specialDocumentNumberPattern;
+    }
+    public function getWithSpecialDocumentNumber(): ?bool
+    {
+        return $this->withSpecialDocumentNumber;
+    }
+    public function getShowInNavigation(): ?bool
+    {
+        return $this->showInNavigation;
+    }
+    public function getShowInNavigationForCustomer(): ?bool
+    {
+        return $this->showInNavigationForCustomer;
+    }
+    public function getDisplayAsTileInApp(): ?bool
+    {
+        return $this->displayAsTileInApp;
+    }
+    public function getIcon(): ?int
+    {
+        return $this->icon;
+    }
+    public function getNavigationIcon(): ?int
+    {
+        return $this->navigationIcon;
+    }
 }

@@ -24,7 +24,8 @@ final class MaterialItemDTO extends AbstractDTO
         private ?string $name,
         /** number */
         private ?string $number
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -51,11 +52,32 @@ final class MaterialItemDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function isDeactivated(): ?bool { return $this->deactivated; }
-    public function hasSerialNumber(): ?bool { return $this->hasSerialNumber; }
-    public function getName(): ?string { return $this->name; }
-    public function getNumber(): ?string { return $this->number; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function isDeactivated(): ?bool
+    {
+        return $this->deactivated;
+    }
+    public function hasSerialNumber(): ?bool
+    {
+        return $this->hasSerialNumber;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getNumber(): ?string
+    {
+        return $this->number;
+    }
 }

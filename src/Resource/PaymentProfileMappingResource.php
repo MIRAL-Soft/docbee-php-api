@@ -18,6 +18,7 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 final class PaymentProfileMappingResource extends AbstractResource
 {
     use NotSearchable;
+
     protected string $dtoClass = PaymentProfileMappingDTO::class;
     protected string $listKey  = 'paymentProfileMapping';
 

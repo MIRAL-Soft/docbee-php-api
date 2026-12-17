@@ -11,7 +11,9 @@ use miralsoft\docbee\api\DTO\ModuleDTO;
 /** Provides access to Docbee module settings. */
 final class ModuleResource
 {
-    public function __construct(private readonly HttpClientInterface $http) {}
+    public function __construct(private readonly HttpClientInterface $http)
+    {
+    }
 
     /**
      * Returns a list of all modules.

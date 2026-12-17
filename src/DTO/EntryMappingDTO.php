@@ -22,7 +22,8 @@ final class EntryMappingDTO extends AbstractDTO
         private ?int $protocolTemplateEntry,
         /** isMultiGroupLabel */
         private ?bool $isMultiGroupLabel
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -46,10 +47,28 @@ final class EntryMappingDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getEntryStyle(): ?int { return $this->entryStyle; }
-    public function getProtocolTemplateEntry(): ?int { return $this->protocolTemplateEntry; }
-    public function getIsMultiGroupLabel(): ?bool { return $this->isMultiGroupLabel; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getEntryStyle(): ?int
+    {
+        return $this->entryStyle;
+    }
+    public function getProtocolTemplateEntry(): ?int
+    {
+        return $this->protocolTemplateEntry;
+    }
+    public function getIsMultiGroupLabel(): ?bool
+    {
+        return $this->isMultiGroupLabel;
+    }
 }

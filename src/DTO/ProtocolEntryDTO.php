@@ -51,7 +51,8 @@ final class ProtocolEntryDTO extends AbstractDTO
         private ?array $selectionValues,
         /** text */
         private ?string $text
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -92,29 +93,77 @@ final class ProtocolEntryDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getEntryMapping(): ?int { return $this->entryMapping; }
-    public function getGroupIdx(): ?int { return $this->groupIdx; }
-    public function getProtocolDocumentIdValue(): ?int { return $this->protocolDocumentIdValue; }
-    public function getBooleanValue(): ?bool { return $this->booleanValue; }
-    public function getDate(): ?string { return $this->date; }
-    public function getDoubleValue(): ?float { return $this->doubleValue; }
-    public function getElement(): ?int { return $this->element; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getEntryMapping(): ?int
+    {
+        return $this->entryMapping;
+    }
+    public function getGroupIdx(): ?int
+    {
+        return $this->groupIdx;
+    }
+    public function getProtocolDocumentIdValue(): ?int
+    {
+        return $this->protocolDocumentIdValue;
+    }
+    public function getBooleanValue(): ?bool
+    {
+        return $this->booleanValue;
+    }
+    public function getDate(): ?string
+    {
+        return $this->date;
+    }
+    public function getDoubleValue(): ?float
+    {
+        return $this->doubleValue;
+    }
+    public function getElement(): ?int
+    {
+        return $this->element;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getFiles(): ?array { return $this->files; }
-    public function getLongValue(): ?int { return $this->longValue; }
+    public function getFiles(): ?array
+    {
+        return $this->files;
+    }
+    public function getLongValue(): ?int
+    {
+        return $this->longValue;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getObservers(): ?array { return $this->observers; }
+    public function getObservers(): ?array
+    {
+        return $this->observers;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getSelectionValues(): ?array { return $this->selectionValues; }
-    public function getText(): ?string { return $this->text; }
+    public function getSelectionValues(): ?array
+    {
+        return $this->selectionValues;
+    }
+    public function getText(): ?string
+    {
+        return $this->text;
+    }
 }

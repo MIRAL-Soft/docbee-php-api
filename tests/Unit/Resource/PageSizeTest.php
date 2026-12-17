@@ -32,7 +32,7 @@ final class PageSizeTest extends TestCase
         HttpClientInterface $http,
         int $defaultPageSize = 100,
     ): AbstractResource {
-        return new class($http, $defaultPageSize) extends AbstractResource {
+        return new class ($http, $defaultPageSize) extends AbstractResource {
             protected string $endpoint = 'ticket';
             protected string $dtoClass = TicketDTO::class;
             protected string $listKey  = 'ticket';

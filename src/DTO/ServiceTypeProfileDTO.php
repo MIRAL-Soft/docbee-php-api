@@ -18,7 +18,8 @@ final class ServiceTypeProfileDTO extends AbstractDTO
         private ?array $links,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -40,9 +41,21 @@ final class ServiceTypeProfileDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
     /** @return list<int>|null */
-    public function getLinks(): ?array { return $this->links; }
-    public function getName(): ?string { return $this->name; }
+    public function getLinks(): ?array
+    {
+        return $this->links;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

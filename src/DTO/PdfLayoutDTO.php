@@ -29,7 +29,8 @@ final class PdfLayoutDTO extends AbstractDTO
         private ?int $tableConfigStorage,
         /** type */
         private ?string $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -61,16 +62,43 @@ final class PdfLayoutDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getFirstPageLayout(): mixed { return $this->firstPageLayout; }
-    public function getIsDefault(): ?bool { return $this->isDefault; }
-    public function getName(): ?string { return $this->name; }
-    public function getOtherPageLayout(): mixed { return $this->otherPageLayout; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getFirstPageLayout(): mixed
+    {
+        return $this->firstPageLayout;
+    }
+    public function getIsDefault(): ?bool
+    {
+        return $this->isDefault;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getOtherPageLayout(): mixed
+    {
+        return $this->otherPageLayout;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getSettings(): ?array { return $this->settings; }
-    public function getTableConfigStorage(): ?int { return $this->tableConfigStorage; }
-    public function getType(): ?string { return $this->type; }
+    public function getSettings(): ?array
+    {
+        return $this->settings;
+    }
+    public function getTableConfigStorage(): ?int
+    {
+        return $this->tableConfigStorage;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

@@ -110,7 +110,10 @@ final class FindByNameFilterBugTest extends TestCase
         });
         $resource = new ServiceTypeResource($http);
 
-        try { $resource->findByNumber('9999'); } catch (NotFoundException) {}
+        try {
+            $resource->findByNumber('9999');
+        } catch (NotFoundException) {
+        }
 
         $this->assertNotEmpty($captured);
         $this->assertStringContainsString('number', $captured[0]);

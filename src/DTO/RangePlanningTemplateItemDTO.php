@@ -28,7 +28,8 @@ final class RangePlanningTemplateItemDTO extends AbstractDTO
          * @var array<int|string, mixed>|null list of elements
          */
         private ?array $elements
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -58,15 +59,39 @@ final class RangePlanningTemplateItemDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getPersonInCharge(): ?int { return $this->personInCharge; }
-    public function getRequestedTime(): ?int { return $this->requestedTime; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getPersonInCharge(): ?int
+    {
+        return $this->personInCharge;
+    }
+    public function getRequestedTime(): ?int
+    {
+        return $this->requestedTime;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getElements(): ?array { return $this->elements; }
+    public function getElements(): ?array
+    {
+        return $this->elements;
+    }
 }

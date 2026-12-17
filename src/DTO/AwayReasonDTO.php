@@ -24,7 +24,8 @@ final class AwayReasonDTO extends AbstractDTO
         private ?bool $userInCc,
         /** withSubstitution */
         private ?bool $withSubstitution
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -52,11 +53,32 @@ final class AwayReasonDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getForwardNotifications(): ?bool { return $this->forwardNotifications; }
-    public function getName(): ?string { return $this->name; }
-    public function getRequiredSubstitution(): ?bool { return $this->requiredSubstitution; }
-    public function getUserInCc(): ?bool { return $this->userInCc; }
-    public function getWithSubstitution(): ?bool { return $this->withSubstitution; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getForwardNotifications(): ?bool
+    {
+        return $this->forwardNotifications;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getRequiredSubstitution(): ?bool
+    {
+        return $this->requiredSubstitution;
+    }
+    public function getUserInCc(): ?bool
+    {
+        return $this->userInCc;
+    }
+    public function getWithSubstitution(): ?bool
+    {
+        return $this->withSubstitution;
+    }
 }

@@ -16,6 +16,7 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 final class UserActivityResource extends AbstractResource
 {
     use NotSearchable;
+
     protected string $endpoint = 'userActivity';
     protected string $dtoClass = UserActivityDTO::class;
     protected string $listKey  = 'userActivity';

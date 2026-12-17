@@ -30,7 +30,8 @@ final class DashboardWidgetDTO extends AbstractDTO
         /** validForUser */
         private ?bool $validForUser,
         private mixed $viewConfiguration
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -68,16 +69,43 @@ final class DashboardWidgetDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getForcedSubscribed(): ?bool { return $this->forcedSubscribed; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getForcedSubscribed(): ?bool
+    {
+        return $this->forcedSubscribed;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getSettings(): ?array { return $this->settings; }
-    public function getType(): ?string { return $this->type; }
-    public function getUser(): ?int { return $this->user; }
-    public function getValidForUser(): ?bool { return $this->validForUser; }
-    public function getViewConfiguration(): mixed { return $this->viewConfiguration; }
+    public function getSettings(): ?array
+    {
+        return $this->settings;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getUser(): ?int
+    {
+        return $this->user;
+    }
+    public function getValidForUser(): ?bool
+    {
+        return $this->validForUser;
+    }
+    public function getViewConfiguration(): mixed
+    {
+        return $this->viewConfiguration;
+    }
 }

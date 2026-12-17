@@ -22,7 +22,8 @@ final class DocBeeScriptDTO extends AbstractDTO
         private ?array $params,
         /** script */
         private ?string $script
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -54,14 +55,35 @@ final class DocBeeScriptDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int      { return null; }
-    public function getLink(): ?string { return $this->link; }
-    public function getLogFile(): ?int { return $this->logFile; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getName(): ?string { return $this->name; }
+    public function getId(): ?int
+    {
+        return null;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getLogFile(): ?int
+    {
+        return $this->logFile;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
     /**
      * @return list<DocBeeScriptParameterDTO>|null
      */
-    public function getParams(): ?array { return $this->params; }
-    public function getScript(): ?string { return $this->script; }
+    public function getParams(): ?array
+    {
+        return $this->params;
+    }
+    public function getScript(): ?string
+    {
+        return $this->script;
+    }
 }

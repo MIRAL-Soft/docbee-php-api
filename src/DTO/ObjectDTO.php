@@ -26,7 +26,8 @@ final class ObjectDTO extends AbstractDTO
         private ?string $objectNumber,
         /** deactivated */
         private ?bool $deactivated
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -54,12 +55,36 @@ final class ObjectDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getName(): ?string { return $this->name; }
-    public function getObjectCategory(): ?int { return $this->objectCategory; }
-    public function getObjectNumber(): ?string { return $this->objectNumber; }
-    public function isDeactivated(): ?bool { return $this->deactivated; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getObjectCategory(): ?int
+    {
+        return $this->objectCategory;
+    }
+    public function getObjectNumber(): ?string
+    {
+        return $this->objectNumber;
+    }
+    public function isDeactivated(): ?bool
+    {
+        return $this->deactivated;
+    }
 }

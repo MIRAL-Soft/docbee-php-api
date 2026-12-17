@@ -32,7 +32,8 @@ final class DocBeeScriptParameterDTO extends AbstractDTO
         private ?string $textValue,
         /** type */
         private ?string $type
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -67,15 +68,48 @@ final class DocBeeScriptParameterDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getBooleanValue(): ?bool { return $this->booleanValue; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getDoubleValue(): ?float { return $this->doubleValue; }
-    public function getFileValue(): ?int { return $this->fileValue; }
-    public function getKey(): ?string { return $this->key; }
-    public function getLongValue(): ?int { return $this->longValue; }
-    public function getTextValue(): ?string { return $this->textValue; }
-    public function getType(): ?string { return $this->type; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getBooleanValue(): ?bool
+    {
+        return $this->booleanValue;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getDoubleValue(): ?float
+    {
+        return $this->doubleValue;
+    }
+    public function getFileValue(): ?int
+    {
+        return $this->fileValue;
+    }
+    public function getKey(): ?string
+    {
+        return $this->key;
+    }
+    public function getLongValue(): ?int
+    {
+        return $this->longValue;
+    }
+    public function getTextValue(): ?string
+    {
+        return $this->textValue;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 }

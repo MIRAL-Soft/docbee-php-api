@@ -46,7 +46,8 @@ final class TicketTemplateDTO extends AbstractDTO
         private ?int $ticketCategory,
         /** ticketStatus identifier */
         private ?int $ticketStatus
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -95,24 +96,78 @@ final class TicketTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
     /** @return list<int>|null */
-    public function getCustomerObjects(): ?array { return $this->customerObjects; }
-    public function getCustomerSelectable(): ?bool { return $this->customerSelectable; }
-    public function getDeadline(): ?int { return $this->deadline; }
-    public function getDescription(): ?string { return $this->description; }
-    public function getDueDate(): ?int { return $this->dueDate; }
-    public function getInternalDescription(): ?string { return $this->internalDescription; }
-    public function getName(): ?string { return $this->name; }
-    public function getOwner(): ?int { return $this->owner; }
-    public function getPriority(): ?int { return $this->priority; }
+    public function getCustomerObjects(): ?array
+    {
+        return $this->customerObjects;
+    }
+    public function getCustomerSelectable(): ?bool
+    {
+        return $this->customerSelectable;
+    }
+    public function getDeadline(): ?int
+    {
+        return $this->deadline;
+    }
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+    public function getDueDate(): ?int
+    {
+        return $this->dueDate;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getOwner(): ?int
+    {
+        return $this->owner;
+    }
+    public function getPriority(): ?int
+    {
+        return $this->priority;
+    }
     /** @return list<int>|null */
-    public function getTags(): ?array { return $this->tags; }
-    public function getTicketCategory(): ?int { return $this->ticketCategory; }
-    public function getTicketStatus(): ?int { return $this->ticketStatus; }
+    public function getTags(): ?array
+    {
+        return $this->tags;
+    }
+    public function getTicketCategory(): ?int
+    {
+        return $this->ticketCategory;
+    }
+    public function getTicketStatus(): ?int
+    {
+        return $this->ticketStatus;
+    }
 }

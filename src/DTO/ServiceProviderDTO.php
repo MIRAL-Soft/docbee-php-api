@@ -26,7 +26,8 @@ final class ServiceProviderDTO extends AbstractDTO
         private ?array $customFields,
         /** name */
         private ?string $name
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -52,13 +53,37 @@ final class ServiceProviderDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function isDeactivated(): ?bool { return $this->deactivated; }
-    public function getEmail(): ?string { return $this->email; }
-    public function getNumber(): ?string { return $this->number; }
-    public function getShortName(): ?string { return $this->shortName; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function isDeactivated(): ?bool
+    {
+        return $this->deactivated;
+    }
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+    public function getNumber(): ?string
+    {
+        return $this->number;
+    }
+    public function getShortName(): ?string
+    {
+        return $this->shortName;
+    }
     /** @return list<CustomFieldValueDTO>|null */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getName(): ?string { return $this->name; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
 }

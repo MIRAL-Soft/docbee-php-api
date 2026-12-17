@@ -11,22 +11,23 @@ final class AgreementComponentDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific component */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** modified date */
         private readonly ?string $modified,
         /** REST API Link */
         private readonly ?string $link,
         /** contingent identifier */
-        private ?int             $contingent,
+        private ?int $contingent,
         /** inclusive */
-        private ?bool            $inclusive,
+        private ?bool $inclusive,
         /** serviceType identifier */
-        private ?int             $serviceType,
+        private ?int $serviceType,
         /** sla */
-        private ?int             $sla,
+        private ?int $sla,
         /** withinWorkingSla */
-        private ?bool            $withinWorkingSla,
-    ) {}
+        private ?bool $withinWorkingSla,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -55,12 +56,36 @@ final class AgreementComponentDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int              { return $this->id; }
-    public function getModified(): ?string     { return $this->modified; }
-    public function getLink(): ?string         { return $this->link; }
-    public function getContingent(): ?int      { return $this->contingent; }
-    public function isInclusive(): ?bool       { return $this->inclusive; }
-    public function getServiceType(): ?int     { return $this->serviceType; }
-    public function getSla(): ?int             { return $this->sla; }
-    public function isWithinWorkingSla(): ?bool { return $this->withinWorkingSla; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getContingent(): ?int
+    {
+        return $this->contingent;
+    }
+    public function isInclusive(): ?bool
+    {
+        return $this->inclusive;
+    }
+    public function getServiceType(): ?int
+    {
+        return $this->serviceType;
+    }
+    public function getSla(): ?int
+    {
+        return $this->sla;
+    }
+    public function isWithinWorkingSla(): ?bool
+    {
+        return $this->withinWorkingSla;
+    }
 }

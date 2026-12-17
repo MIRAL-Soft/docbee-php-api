@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Template for ad-hoc live probes against a Docbee tenant.
  *
@@ -16,6 +14,8 @@ declare(strict_types=1);
  *   3. Run it:          php scripts/probe_mytopic.php
  *   4. Delete it when the finding is documented (CHANGELOG/README/docblock).
  */
+
+declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 

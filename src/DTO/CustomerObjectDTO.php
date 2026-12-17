@@ -62,7 +62,8 @@ final class CustomerObjectDTO extends AbstractDTO
         private ?int $parentCustomerObject,
         /** scanCode */
         private ?string $scanCode
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -129,33 +130,111 @@ final class CustomerObjectDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
-    public function getAcquisitionDate(): ?string { return $this->acquisitionDate; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
+    public function getAcquisitionDate(): ?string
+    {
+        return $this->acquisitionDate;
+    }
     /**
      * @return list<CustomFieldValueDTO>|null
      */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getDetails(): ?string { return $this->details; }
-    public function getExtendedName(): ?string { return $this->extendedName; }
-    public function getItChassisType(): ?string { return $this->itChassisType; }
-    public function getItExternalAddress(): ?string { return $this->itExternalAddress; }
-    public function getItIpAddress(): ?string { return $this->itIpAddress; }
-    public function getItMac1Address(): ?string { return $this->itMac1Address; }
-    public function getItMac2Address(): ?string { return $this->itMac2Address; }
-    public function getItMac3Address(): ?string { return $this->itMac3Address; }
-    public function getItOs(): ?string { return $this->itOs; }
-    public function getItProcessorCount(): ?int { return $this->itProcessorCount; }
-    public function getItRole(): ?string { return $this->itRole; }
-    public function getItServicePack(): ?string { return $this->itServicePack; }
-    public function getItTotalMemory(): ?string { return $this->itTotalMemory; }
-    public function getNumber(): ?string { return $this->number; }
-    public function getObject(): ?int { return $this->object; }
-    public function getParentCustomerObject(): ?int { return $this->parentCustomerObject; }
-    public function getScanCode(): ?string { return $this->scanCode; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getDetails(): ?string
+    {
+        return $this->details;
+    }
+    public function getExtendedName(): ?string
+    {
+        return $this->extendedName;
+    }
+    public function getItChassisType(): ?string
+    {
+        return $this->itChassisType;
+    }
+    public function getItExternalAddress(): ?string
+    {
+        return $this->itExternalAddress;
+    }
+    public function getItIpAddress(): ?string
+    {
+        return $this->itIpAddress;
+    }
+    public function getItMac1Address(): ?string
+    {
+        return $this->itMac1Address;
+    }
+    public function getItMac2Address(): ?string
+    {
+        return $this->itMac2Address;
+    }
+    public function getItMac3Address(): ?string
+    {
+        return $this->itMac3Address;
+    }
+    public function getItOs(): ?string
+    {
+        return $this->itOs;
+    }
+    public function getItProcessorCount(): ?int
+    {
+        return $this->itProcessorCount;
+    }
+    public function getItRole(): ?string
+    {
+        return $this->itRole;
+    }
+    public function getItServicePack(): ?string
+    {
+        return $this->itServicePack;
+    }
+    public function getItTotalMemory(): ?string
+    {
+        return $this->itTotalMemory;
+    }
+    public function getNumber(): ?string
+    {
+        return $this->number;
+    }
+    public function getObject(): ?int
+    {
+        return $this->object;
+    }
+    public function getParentCustomerObject(): ?int
+    {
+        return $this->parentCustomerObject;
+    }
+    public function getScanCode(): ?string
+    {
+        return $this->scanCode;
+    }
 }

@@ -31,7 +31,8 @@ final class ErrorLogDTO extends AbstractDTO
         private ?int $occurrenceCount,
         /** processed status */
         private ?bool $processed
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -69,16 +70,43 @@ final class ErrorLogDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getCode(): ?string { return $this->code; }
-    public function getContent(): ?string { return $this->content; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getCode(): ?string
+    {
+        return $this->code;
+    }
+    public function getContent(): ?string
+    {
+        return $this->content;
+    }
     /**
      * @return array<string, mixed>|null
      */
-    public function getDataMap(): ?array { return $this->dataMap; }
-    public function getDate(): ?string { return $this->date; }
-    public function getLevel(): ?string { return $this->level; }
-    public function getOccurrenceCount(): ?int { return $this->occurrenceCount; }
-    public function getProcessed(): ?bool { return $this->processed; }
+    public function getDataMap(): ?array
+    {
+        return $this->dataMap;
+    }
+    public function getDate(): ?string
+    {
+        return $this->date;
+    }
+    public function getLevel(): ?string
+    {
+        return $this->level;
+    }
+    public function getOccurrenceCount(): ?int
+    {
+        return $this->occurrenceCount;
+    }
+    public function getProcessed(): ?bool
+    {
+        return $this->processed;
+    }
 }

@@ -91,7 +91,8 @@ final class ProtocolTemplateDTO extends AbstractDTO
         private ?bool $withFinishTiles,
         /** withPlanningTimes */
         private ?bool $withPlanningTimes
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -166,52 +167,151 @@ final class ProtocolTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getComponent(): ?int { return $this->component; }
-    public function getReleased(): ?bool { return $this->released; }
-    public function getReleasedDate(): ?string { return $this->releasedDate; }
-    public function getRevision(): ?int { return $this->revision; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getComponent(): ?int
+    {
+        return $this->component;
+    }
+    public function getReleased(): ?bool
+    {
+        return $this->released;
+    }
+    public function getReleasedDate(): ?string
+    {
+        return $this->releasedDate;
+    }
+    public function getRevision(): ?int
+    {
+        return $this->revision;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getActions(): ?array { return $this->actions; }
-    public function getAdditionalEmails(): ?string { return $this->additionalEmails; }
-    public function getAdditionalFaxes(): ?string { return $this->additionalFaxes; }
-    public function getAllowInheritData(): ?bool { return $this->allowInheritData; }
-    public function getColor(): ?string { return $this->color; }
+    public function getActions(): ?array
+    {
+        return $this->actions;
+    }
+    public function getAdditionalEmails(): ?string
+    {
+        return $this->additionalEmails;
+    }
+    public function getAdditionalFaxes(): ?string
+    {
+        return $this->additionalFaxes;
+    }
+    public function getAllowInheritData(): ?bool
+    {
+        return $this->allowInheritData;
+    }
+    public function getColor(): ?string
+    {
+        return $this->color;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getEntryStyles(): ?array { return $this->entryStyles; }
-    public function getFinishText(): ?string { return $this->finishText; }
+    public function getEntryStyles(): ?array
+    {
+        return $this->entryStyles;
+    }
+    public function getFinishText(): ?string
+    {
+        return $this->finishText;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getGroupContainers(): ?array { return $this->groupContainers; }
+    public function getGroupContainers(): ?array
+    {
+        return $this->groupContainers;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getGroupStyles(): ?array { return $this->groupStyles; }
+    public function getGroupStyles(): ?array
+    {
+        return $this->groupStyles;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getGroups(): ?array { return $this->groups; }
-    public function getHideDocumentViewInList(): ?bool { return $this->hideDocumentViewInList; }
-    public function getInheritCriterion(): ?string { return $this->inheritCriterion; }
-    public function getInstantFinish(): ?bool { return $this->instantFinish; }
-    public function getMaxLifeTime(): ?int { return $this->maxLifeTime; }
-    public function getMessageTemplate(): ?int { return $this->messageTemplate; }
-    public function getMode(): ?string { return $this->mode; }
-    public function getName(): ?string { return $this->name; }
-    public function getPdfLayout(): ?int { return $this->pdfLayout; }
-    public function getPdfTitle(): ?string { return $this->pdfTitle; }
-    public function getSendMessageToCustomer(): ?bool { return $this->sendMessageToCustomer; }
-    public function getSendOnDocBeeDocumentFinished(): ?bool { return $this->sendOnDocBeeDocumentFinished; }
-    public function getSortingNumber(): ?int { return $this->sortingNumber; }
-    public function getType(): ?int { return $this->type; }
-    public function getValidateFinishTiles(): ?bool { return $this->validateFinishTiles; }
-    public function getWithFinishTiles(): ?bool { return $this->withFinishTiles; }
-    public function getWithPlanningTimes(): ?bool { return $this->withPlanningTimes; }
+    public function getGroups(): ?array
+    {
+        return $this->groups;
+    }
+    public function getHideDocumentViewInList(): ?bool
+    {
+        return $this->hideDocumentViewInList;
+    }
+    public function getInheritCriterion(): ?string
+    {
+        return $this->inheritCriterion;
+    }
+    public function getInstantFinish(): ?bool
+    {
+        return $this->instantFinish;
+    }
+    public function getMaxLifeTime(): ?int
+    {
+        return $this->maxLifeTime;
+    }
+    public function getMessageTemplate(): ?int
+    {
+        return $this->messageTemplate;
+    }
+    public function getMode(): ?string
+    {
+        return $this->mode;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getPdfLayout(): ?int
+    {
+        return $this->pdfLayout;
+    }
+    public function getPdfTitle(): ?string
+    {
+        return $this->pdfTitle;
+    }
+    public function getSendMessageToCustomer(): ?bool
+    {
+        return $this->sendMessageToCustomer;
+    }
+    public function getSendOnDocBeeDocumentFinished(): ?bool
+    {
+        return $this->sendOnDocBeeDocumentFinished;
+    }
+    public function getSortingNumber(): ?int
+    {
+        return $this->sortingNumber;
+    }
+    public function getType(): ?int
+    {
+        return $this->type;
+    }
+    public function getValidateFinishTiles(): ?bool
+    {
+        return $this->validateFinishTiles;
+    }
+    public function getWithFinishTiles(): ?bool
+    {
+        return $this->withFinishTiles;
+    }
+    public function getWithPlanningTimes(): ?bool
+    {
+        return $this->withPlanningTimes;
+    }
 }

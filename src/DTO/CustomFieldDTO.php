@@ -56,7 +56,8 @@ final class CustomFieldDTO extends AbstractDTO
         private ?array $showPermissionUserProfiles,
         /** visible for customer */
         private ?bool $visibleForCustomer
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -110,31 +111,94 @@ final class CustomFieldDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getDataEncrypted(): ?bool { return $this->dataEncrypted; }
-    public function getErpCustomFieldName(): ?string { return $this->erpCustomFieldName; }
-    public function getObserverCategory(): ?int { return $this->observerCategory; }
-    public function getParentType(): ?string { return $this->parentType; }
-    public function getPlaceholderName(): ?string { return $this->placeholderName; }
-    public function getSelectionCategory(): ?int { return $this->selectionCategory; }
-    public function getShowAtTicketData(): ?bool { return $this->showAtTicketData; }
-    public function getType(): ?string { return $this->type; }
-    public function getAdvancedPermission(): ?bool { return $this->advancedPermission; }
-    public function isDeactivated(): ?bool { return $this->deactivated; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getDataEncrypted(): ?bool
+    {
+        return $this->dataEncrypted;
+    }
+    public function getErpCustomFieldName(): ?string
+    {
+        return $this->erpCustomFieldName;
+    }
+    public function getObserverCategory(): ?int
+    {
+        return $this->observerCategory;
+    }
+    public function getParentType(): ?string
+    {
+        return $this->parentType;
+    }
+    public function getPlaceholderName(): ?string
+    {
+        return $this->placeholderName;
+    }
+    public function getSelectionCategory(): ?int
+    {
+        return $this->selectionCategory;
+    }
+    public function getShowAtTicketData(): ?bool
+    {
+        return $this->showAtTicketData;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function getAdvancedPermission(): ?bool
+    {
+        return $this->advancedPermission;
+    }
+    public function isDeactivated(): ?bool
+    {
+        return $this->deactivated;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getEditPermissionUserProfiles(): ?array { return $this->editPermissionUserProfiles; }
-    public function getImportant(): ?bool { return $this->important; }
-    public function getIsCustomerInfoData(): ?bool { return $this->isCustomerInfoData; }
-    public function getName(): ?string { return $this->name; }
-    public function getSearchable(): ?bool { return $this->searchable; }
+    public function getEditPermissionUserProfiles(): ?array
+    {
+        return $this->editPermissionUserProfiles;
+    }
+    public function getImportant(): ?bool
+    {
+        return $this->important;
+    }
+    public function getIsCustomerInfoData(): ?bool
+    {
+        return $this->isCustomerInfoData;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getSearchable(): ?bool
+    {
+        return $this->searchable;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getShowPermissionUserProfiles(): ?array { return $this->showPermissionUserProfiles; }
-    public function getVisibleForCustomer(): ?bool { return $this->visibleForCustomer; }
+    public function getShowPermissionUserProfiles(): ?array
+    {
+        return $this->showPermissionUserProfiles;
+    }
+    public function getVisibleForCustomer(): ?bool
+    {
+        return $this->visibleForCustomer;
+    }
 }

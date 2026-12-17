@@ -40,7 +40,8 @@ final class GroupStyleDTO extends AbstractDTO
         private ?bool $startOnNewPage,
         /** isDefault */
         private ?bool $isDefault
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -85,19 +86,64 @@ final class GroupStyleDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getShowHeader(): ?bool { return $this->showHeader; }
-    public function getShowBorder(): ?bool { return $this->showBorder; }
-    public function getWeight(): ?float { return $this->weight; }
-    public function getValueColumnCount(): ?int { return $this->valueColumnCount; }
-    public function getHeaderSize(): ?int { return $this->headerSize; }
-    public function getHeaderColor(): ?string { return $this->headerColor; }
-    public function getHeaderFontStyle(): ?string { return $this->headerFontStyle; }
-    public function getHeaderAlignment(): ?string { return $this->headerAlignment; }
-    public function getBorderThickness(): ?float { return $this->borderThickness; }
-    public function getBorderColor(): ?string { return $this->borderColor; }
-    public function getStartOnNewPage(): ?bool { return $this->startOnNewPage; }
-    public function getIsDefault(): ?bool { return $this->isDefault; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getShowHeader(): ?bool
+    {
+        return $this->showHeader;
+    }
+    public function getShowBorder(): ?bool
+    {
+        return $this->showBorder;
+    }
+    public function getWeight(): ?float
+    {
+        return $this->weight;
+    }
+    public function getValueColumnCount(): ?int
+    {
+        return $this->valueColumnCount;
+    }
+    public function getHeaderSize(): ?int
+    {
+        return $this->headerSize;
+    }
+    public function getHeaderColor(): ?string
+    {
+        return $this->headerColor;
+    }
+    public function getHeaderFontStyle(): ?string
+    {
+        return $this->headerFontStyle;
+    }
+    public function getHeaderAlignment(): ?string
+    {
+        return $this->headerAlignment;
+    }
+    public function getBorderThickness(): ?float
+    {
+        return $this->borderThickness;
+    }
+    public function getBorderColor(): ?string
+    {
+        return $this->borderColor;
+    }
+    public function getStartOnNewPage(): ?bool
+    {
+        return $this->startOnNewPage;
+    }
+    public function getIsDefault(): ?bool
+    {
+        return $this->isDefault;
+    }
 }

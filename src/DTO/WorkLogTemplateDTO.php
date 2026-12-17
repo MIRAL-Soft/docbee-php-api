@@ -14,7 +14,7 @@ final class WorkLogTemplateDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific workLogTemplate */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** created date */
         private readonly ?string $created,
         /** modified date */
@@ -22,14 +22,15 @@ final class WorkLogTemplateDTO extends AbstractDTO
         /** REST API Link */
         private readonly ?string $link,
         /** user identifier */
-        private ?int             $worker,
+        private ?int $worker,
         /** time in minutes */
-        private ?int             $time,
+        private ?int $time,
         /** start now flag */
-        private ?bool            $startNow,
+        private ?bool $startNow,
         /** start time */
-        private ?string          $startTime,
-    ) {}
+        private ?string $startTime,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -57,12 +58,36 @@ final class WorkLogTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int           { return $this->id; }
-    public function getCreated(): ?string   { return $this->created; }
-    public function getModified(): ?string  { return $this->modified; }
-    public function getLink(): ?string      { return $this->link; }
-    public function getWorker(): ?int       { return $this->worker; }
-    public function getTime(): ?int         { return $this->time; }
-    public function isStartNow(): ?bool     { return $this->startNow; }
-    public function getStartTime(): ?string { return $this->startTime; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getWorker(): ?int
+    {
+        return $this->worker;
+    }
+    public function getTime(): ?int
+    {
+        return $this->time;
+    }
+    public function isStartNow(): ?bool
+    {
+        return $this->startNow;
+    }
+    public function getStartTime(): ?string
+    {
+        return $this->startTime;
+    }
 }

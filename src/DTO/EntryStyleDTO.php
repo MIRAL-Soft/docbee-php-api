@@ -38,7 +38,8 @@ final class EntryStyleDTO extends AbstractDTO
         private ?string $contentAlignment,
         /** isDefault */
         private ?bool $isDefault
-    ) {}
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -80,18 +81,60 @@ final class EntryStyleDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getLink(): ?string { return $this->link; }
-    public function getName(): ?string { return $this->name; }
-    public function getUnderline(): ?bool { return $this->underline; }
-    public function getWeight(): ?float { return $this->weight; }
-    public function getDescriptionSize(): ?int { return $this->descriptionSize; }
-    public function getDescriptionColor(): ?string { return $this->descriptionColor; }
-    public function getDescriptionFontStyle(): ?string { return $this->descriptionFontStyle; }
-    public function getDescriptionAlignment(): ?string { return $this->descriptionAlignment; }
-    public function getContentSize(): ?int { return $this->contentSize; }
-    public function getContentColor(): ?string { return $this->contentColor; }
-    public function getContentFontStyle(): ?string { return $this->contentFontStyle; }
-    public function getContentAlignment(): ?string { return $this->contentAlignment; }
-    public function getIsDefault(): ?bool { return $this->isDefault; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+    public function getUnderline(): ?bool
+    {
+        return $this->underline;
+    }
+    public function getWeight(): ?float
+    {
+        return $this->weight;
+    }
+    public function getDescriptionSize(): ?int
+    {
+        return $this->descriptionSize;
+    }
+    public function getDescriptionColor(): ?string
+    {
+        return $this->descriptionColor;
+    }
+    public function getDescriptionFontStyle(): ?string
+    {
+        return $this->descriptionFontStyle;
+    }
+    public function getDescriptionAlignment(): ?string
+    {
+        return $this->descriptionAlignment;
+    }
+    public function getContentSize(): ?int
+    {
+        return $this->contentSize;
+    }
+    public function getContentColor(): ?string
+    {
+        return $this->contentColor;
+    }
+    public function getContentFontStyle(): ?string
+    {
+        return $this->contentFontStyle;
+    }
+    public function getContentAlignment(): ?string
+    {
+        return $this->contentAlignment;
+    }
+    public function getIsDefault(): ?bool
+    {
+        return $this->isDefault;
+    }
 }

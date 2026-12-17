@@ -22,11 +22,20 @@ class UnknownTicketBehaviourException extends DocbeeApiException
         parent::__construct(message: $message);
     }
 
-    public function getTicketId(): int { return $this->ticketId; }
+    public function getTicketId(): int
+    {
+        return $this->ticketId;
+    }
 
     /** The ticket's status ID, or null when the ticket has no status at all. */
-    public function getTicketStatusId(): ?int { return $this->ticketStatusId; }
+    public function getTicketStatusId(): ?int
+    {
+        return $this->ticketStatusId;
+    }
 
     /** The behaviour value the status carried, or null when it was empty. */
-    public function getBehaviour(): ?string { return $this->behaviour; }
+    public function getBehaviour(): ?string
+    {
+        return $this->behaviour;
+    }
 }

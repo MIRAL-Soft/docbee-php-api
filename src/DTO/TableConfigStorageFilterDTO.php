@@ -11,24 +11,25 @@ final class TableConfigStorageFilterDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific filter */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** modified date */
         private readonly ?string $modified,
         /** REST API Link */
         private readonly ?string $link,
         /** type */
-        private ?string          $type,
+        private ?string $type,
         /** visible */
-        private ?bool            $visible,
+        private ?bool $visible,
         /** withData */
-        private ?bool            $withData,
+        private ?bool $withData,
         /** filterData */
-        private ?string          $filterData,
+        private ?string $filterData,
         /** selectionCategory identifier */
-        private ?int             $selectionCategory,
+        private ?int $selectionCategory,
         /** selectionCategoryName */
-        private ?string          $selectionCategoryName,
-    ) {}
+        private ?string $selectionCategoryName,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -59,13 +60,40 @@ final class TableConfigStorageFilterDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int                      { return $this->id; }
-    public function getModified(): ?string             { return $this->modified; }
-    public function getLink(): ?string                 { return $this->link; }
-    public function getType(): ?string                 { return $this->type; }
-    public function isVisible(): ?bool                 { return $this->visible; }
-    public function isWithData(): ?bool                { return $this->withData; }
-    public function getFilterData(): ?string           { return $this->filterData; }
-    public function getSelectionCategory(): ?int       { return $this->selectionCategory; }
-    public function getSelectionCategoryName(): ?string { return $this->selectionCategoryName; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+    public function isVisible(): ?bool
+    {
+        return $this->visible;
+    }
+    public function isWithData(): ?bool
+    {
+        return $this->withData;
+    }
+    public function getFilterData(): ?string
+    {
+        return $this->filterData;
+    }
+    public function getSelectionCategory(): ?int
+    {
+        return $this->selectionCategory;
+    }
+    public function getSelectionCategoryName(): ?string
+    {
+        return $this->selectionCategoryName;
+    }
 }

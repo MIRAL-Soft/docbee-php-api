@@ -150,7 +150,8 @@ final class DocBeeDocumentDTO extends AbstractDTO
         private ?bool $type,
         /** @var list<int>|null tag identifiers */
         private ?array $tags = null
-    ) {}
+    ) {
+    }
 
     /**
      * @param array<string, mixed> $data
@@ -273,92 +274,284 @@ final class DocBeeDocumentDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getCreated(): ?string { return $this->created; }
-    public function getModified(): ?string { return $this->modified; }
-    public function getLink(): ?string { return $this->link; }
-    public function getApproved(): ?bool { return $this->approved; }
-    public function getApprovedComment(): ?string { return $this->approvedComment; }
-    public function getApprovedDate(): ?string { return $this->approvedDate; }
-    public function getCanChangeDocument(): ?bool { return $this->canChangeDocument; }
-    public function getCanceled(): ?bool { return $this->canceled; }
-    public function getCanceledDate(): ?string { return $this->canceledDate; }
-    public function getDocumentNumber(): ?string { return $this->documentNumber; }
-    public function getDrafted(): ?bool { return $this->drafted; }
-    public function getFile(): ?int { return $this->file; }
-    public function getFinishPin(): ?string { return $this->finishPin; }
-    public function getFinished(): ?bool { return $this->finished; }
-    public function getFinishedDate(): ?string { return $this->finishedDate; }
-    public function getInvoiceNumber(): ?string { return $this->invoiceNumber; }
-    public function getPreFinished(): ?bool { return $this->preFinished; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getCreated(): ?string
+    {
+        return $this->created;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getApproved(): ?bool
+    {
+        return $this->approved;
+    }
+    public function getApprovedComment(): ?string
+    {
+        return $this->approvedComment;
+    }
+    public function getApprovedDate(): ?string
+    {
+        return $this->approvedDate;
+    }
+    public function getCanChangeDocument(): ?bool
+    {
+        return $this->canChangeDocument;
+    }
+    public function getCanceled(): ?bool
+    {
+        return $this->canceled;
+    }
+    public function getCanceledDate(): ?string
+    {
+        return $this->canceledDate;
+    }
+    public function getDocumentNumber(): ?string
+    {
+        return $this->documentNumber;
+    }
+    public function getDrafted(): ?bool
+    {
+        return $this->drafted;
+    }
+    public function getFile(): ?int
+    {
+        return $this->file;
+    }
+    public function getFinishPin(): ?string
+    {
+        return $this->finishPin;
+    }
+    public function getFinished(): ?bool
+    {
+        return $this->finished;
+    }
+    public function getFinishedDate(): ?string
+    {
+        return $this->finishedDate;
+    }
+    public function getInvoiceNumber(): ?string
+    {
+        return $this->invoiceNumber;
+    }
+    public function getPreFinished(): ?bool
+    {
+        return $this->preFinished;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getProtocols(): ?array { return $this->protocols; }
-    public function getReleasedDate(): ?string { return $this->releasedDate; }
-    public function getServerModified(): ?string { return $this->serverModified; }
+    public function getProtocols(): ?array
+    {
+        return $this->protocols;
+    }
+    public function getReleasedDate(): ?string
+    {
+        return $this->releasedDate;
+    }
+    public function getServerModified(): ?string
+    {
+        return $this->serverModified;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getTasks(): ?array { return $this->tasks; }
-    public function getTotalInternalPrice(): ?float { return $this->totalInternalPrice; }
-    public function getTotalInvoicePrice(): ?float { return $this->totalInvoicePrice; }
-    public function getTotalInvoicePriceWithAgreement(): ?float { return $this->totalInvoicePriceWithAgreement; }
-    public function getTotalPrice(): ?float { return $this->totalPrice; }
-    public function getTotalTasksInternalPrice(): ?float { return $this->totalTasksInternalPrice; }
-    public function getTotalTasksInvoicePrice(): ?float { return $this->totalTasksInvoicePrice; }
-    public function getTotalTasksInvoicePriceWithAgreement(): ?float { return $this->totalTasksInvoicePriceWithAgreement; }
-    public function getTotalTasksInvoiceTime(): ?int { return $this->totalTasksInvoiceTime; }
-    public function getTotalTasksInvoiceTimeWithAgreement(): ?int { return $this->totalTasksInvoiceTimeWithAgreement; }
-    public function getTotalTasksPrice(): ?float { return $this->totalTasksPrice; }
-    public function getTotalTasksWorkingTime(): ?int { return $this->totalTasksWorkingTime; }
-    public function getTotalTravelLogsDistance(): ?float { return $this->totalTravelLogsDistance; }
-    public function getTotalTravelLogsInternalPrice(): ?float { return $this->totalTravelLogsInternalPrice; }
-    public function getTotalTravelLogsInvoicePrice(): ?float { return $this->totalTravelLogsInvoicePrice; }
-    public function getTotalTravelLogsInvoiceTime(): ?int { return $this->totalTravelLogsInvoiceTime; }
-    public function getTotalTravelLogsPrice(): ?float { return $this->totalTravelLogsPrice; }
-    public function getTotalTravelLogsTime(): ?int { return $this->totalTravelLogsTime; }
+    public function getTasks(): ?array
+    {
+        return $this->tasks;
+    }
+    public function getTotalInternalPrice(): ?float
+    {
+        return $this->totalInternalPrice;
+    }
+    public function getTotalInvoicePrice(): ?float
+    {
+        return $this->totalInvoicePrice;
+    }
+    public function getTotalInvoicePriceWithAgreement(): ?float
+    {
+        return $this->totalInvoicePriceWithAgreement;
+    }
+    public function getTotalPrice(): ?float
+    {
+        return $this->totalPrice;
+    }
+    public function getTotalTasksInternalPrice(): ?float
+    {
+        return $this->totalTasksInternalPrice;
+    }
+    public function getTotalTasksInvoicePrice(): ?float
+    {
+        return $this->totalTasksInvoicePrice;
+    }
+    public function getTotalTasksInvoicePriceWithAgreement(): ?float
+    {
+        return $this->totalTasksInvoicePriceWithAgreement;
+    }
+    public function getTotalTasksInvoiceTime(): ?int
+    {
+        return $this->totalTasksInvoiceTime;
+    }
+    public function getTotalTasksInvoiceTimeWithAgreement(): ?int
+    {
+        return $this->totalTasksInvoiceTimeWithAgreement;
+    }
+    public function getTotalTasksPrice(): ?float
+    {
+        return $this->totalTasksPrice;
+    }
+    public function getTotalTasksWorkingTime(): ?int
+    {
+        return $this->totalTasksWorkingTime;
+    }
+    public function getTotalTravelLogsDistance(): ?float
+    {
+        return $this->totalTravelLogsDistance;
+    }
+    public function getTotalTravelLogsInternalPrice(): ?float
+    {
+        return $this->totalTravelLogsInternalPrice;
+    }
+    public function getTotalTravelLogsInvoicePrice(): ?float
+    {
+        return $this->totalTravelLogsInvoicePrice;
+    }
+    public function getTotalTravelLogsInvoiceTime(): ?int
+    {
+        return $this->totalTravelLogsInvoiceTime;
+    }
+    public function getTotalTravelLogsPrice(): ?float
+    {
+        return $this->totalTravelLogsPrice;
+    }
+    public function getTotalTravelLogsTime(): ?int
+    {
+        return $this->totalTravelLogsTime;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getTravelLogs(): ?array { return $this->travelLogs; }
-    public function getWebLink(): ?string { return $this->webLink; }
-    public function getBillable(): ?bool { return $this->billable; }
-    public function getCompletedSuccessfully(): ?bool { return $this->completedSuccessfully; }
-    public function getConfidentialTag(): ?int { return $this->confidentialTag; }
+    public function getTravelLogs(): ?array
+    {
+        return $this->travelLogs;
+    }
+    public function getWebLink(): ?string
+    {
+        return $this->webLink;
+    }
+    public function getBillable(): ?bool
+    {
+        return $this->billable;
+    }
+    public function getCompletedSuccessfully(): ?bool
+    {
+        return $this->completedSuccessfully;
+    }
+    public function getConfidentialTag(): ?int
+    {
+        return $this->confidentialTag;
+    }
     /**
      * @return array<int, CustomFieldValueDTO>|null
      */
-    public function getCustomFields(): ?array { return $this->customFields; }
-    public function getCustomer(): ?int { return $this->customer; }
-    public function getCustomerContact(): ?int { return $this->customerContact; }
-    public function getCustomerLocation(): ?int { return $this->customerLocation; }
-    public function getErpReferenceNumber(): ?string { return $this->erpReferenceNumber; }
-    public function getExternalReferenceNumber(): ?string { return $this->externalReferenceNumber; }
+    public function getCustomFields(): ?array
+    {
+        return $this->customFields;
+    }
+    public function getCustomer(): ?int
+    {
+        return $this->customer;
+    }
+    public function getCustomerContact(): ?int
+    {
+        return $this->customerContact;
+    }
+    public function getCustomerLocation(): ?int
+    {
+        return $this->customerLocation;
+    }
+    public function getErpReferenceNumber(): ?string
+    {
+        return $this->erpReferenceNumber;
+    }
+    public function getExternalReferenceNumber(): ?string
+    {
+        return $this->externalReferenceNumber;
+    }
     /**
      * @return array<int|string, mixed>|null
      */
-    public function getInfoFiles(): ?array { return $this->infoFiles; }
-    public function getNeedFinishPin(): ?bool { return $this->needFinishPin; }
-    public function getNeedSignature(): ?bool { return $this->needSignature; }
-    public function getPersonInCharge(): ?int { return $this->personInCharge; }
-    public function getPostedDate(): ?string { return $this->postedDate; }
-    public function getPriority(): ?int { return $this->priority; }
-    public function getProject(): ?int { return $this->project; }
-    public function getRecordTravelTimeAfterPreFinished(): ?bool { return $this->recordTravelTimeAfterPreFinished; }
-    public function getReferenceNumber(): ?string { return $this->referenceNumber; }
-    public function getSendMessage(): ?bool { return $this->sendMessage; }
-    public function getTicket(): ?int { return $this->ticket; }
+    public function getInfoFiles(): ?array
+    {
+        return $this->infoFiles;
+    }
+    public function getNeedFinishPin(): ?bool
+    {
+        return $this->needFinishPin;
+    }
+    public function getNeedSignature(): ?bool
+    {
+        return $this->needSignature;
+    }
+    public function getPersonInCharge(): ?int
+    {
+        return $this->personInCharge;
+    }
+    public function getPostedDate(): ?string
+    {
+        return $this->postedDate;
+    }
+    public function getPriority(): ?int
+    {
+        return $this->priority;
+    }
+    public function getProject(): ?int
+    {
+        return $this->project;
+    }
+    public function getRecordTravelTimeAfterPreFinished(): ?bool
+    {
+        return $this->recordTravelTimeAfterPreFinished;
+    }
+    public function getReferenceNumber(): ?string
+    {
+        return $this->referenceNumber;
+    }
+    public function getSendMessage(): ?bool
+    {
+        return $this->sendMessage;
+    }
+    public function getTicket(): ?int
+    {
+        return $this->ticket;
+    }
     /**
      * @return list<TravelLogDTO>|null
      */
-    public function getTravelLog(): ?array { return $this->travelLog; }
-    public function getType(): ?bool { return $this->type; }
+    public function getTravelLog(): ?array
+    {
+        return $this->travelLog;
+    }
+    public function getType(): ?bool
+    {
+        return $this->type;
+    }
 
     /**
      * Returns the document's tag identifiers, or null when none are set.
      *
      * @return list<int>|null
      */
-    public function getTags(): ?array { return $this->tags; }
+    public function getTags(): ?array
+    {
+        return $this->tags;
+    }
 }

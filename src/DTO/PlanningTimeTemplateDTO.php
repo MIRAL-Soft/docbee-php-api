@@ -13,20 +13,21 @@ final class PlanningTimeTemplateDTO extends AbstractDTO
 {
     public function __construct(
         /** Unique identifier representing a specific planningTimeTemplate */
-        private readonly ?int    $id,
+        private readonly ?int $id,
         /** modified date */
         private readonly ?string $modified,
         /** REST API Link */
         private readonly ?string $link,
         /** start time of day */
-        private ?string          $startTime,
+        private ?string $startTime,
         /** start offset in days */
-        private ?int             $startOffset,
+        private ?int $startOffset,
         /** estimated time per worker */
-        private ?int             $estimate,
+        private ?int $estimate,
         /** estimate type */
-        private ?string          $estimateType,
-    ) {}
+        private ?string $estimateType,
+    ) {
+    }
 
     #[\Override]
     public static function fromArray(array $data): static
@@ -53,11 +54,32 @@ final class PlanningTimeTemplateDTO extends AbstractDTO
         ], fn($v) => $v !== null);
     }
 
-    public function getId(): ?int              { return $this->id; }
-    public function getModified(): ?string     { return $this->modified; }
-    public function getLink(): ?string         { return $this->link; }
-    public function getStartTime(): ?string    { return $this->startTime; }
-    public function getStartOffset(): ?int     { return $this->startOffset; }
-    public function getEstimate(): ?int        { return $this->estimate; }
-    public function getEstimateType(): ?string { return $this->estimateType; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+    public function getModified(): ?string
+    {
+        return $this->modified;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
+    }
+    public function getStartTime(): ?string
+    {
+        return $this->startTime;
+    }
+    public function getStartOffset(): ?int
+    {
+        return $this->startOffset;
+    }
+    public function getEstimate(): ?int
+    {
+        return $this->estimate;
+    }
+    public function getEstimateType(): ?string
+    {
+        return $this->estimateType;
+    }
 }
