@@ -21,7 +21,9 @@ final class RuleEngineConditionDTO extends AbstractDTO
          */
         private ?array $data,
         /** type */
-        private ?string $type
+        private ?string $type,
+        /** Whether the condition depends on the time it is checked at */
+        private readonly ?bool $timeBound = null
     ) {
     }
 
@@ -33,7 +35,8 @@ final class RuleEngineConditionDTO extends AbstractDTO
             link: self::toString($data['link'] ?? null),
             comparator: self::toString($data['comparator'] ?? null),
             data: isset($data['data']) && is_array($data['data']) ? $data['data'] : null,
-            type: self::toString($data['type'] ?? null)
+            type: self::toString($data['type'] ?? null),
+            timeBound: isset($data['timeBound']) ? self::toBool($data['timeBound']) : null
         );
     }
 
@@ -69,5 +72,9 @@ final class RuleEngineConditionDTO extends AbstractDTO
     public function getType(): ?string
     {
         return $this->type;
+    }
+    public function isTimeBound(): ?bool
+    {
+        return $this->timeBound;
     }
 }

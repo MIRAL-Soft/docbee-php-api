@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `RuleEngineActionDTO`: `getConditionCollection()`, `getConditionCollections()`,
+  `isTimeTriggered()`, `isTriggerAvailable()`, `getTriggerInactiveModules()`.
+- `RuleEngineConditionDTO::isTimeBound()`; `RuleEngineReactionDTO::isTypeAvailable()` and
+  `getTypeInactiveModules()`.
+
+### Deprecated
+
+- `RuleEngineActionDTO::getConditions()`: Docbee no longer sends the flat condition list, so it
+  returns null. Use the condition groups instead.
+
 ---
 
 ## [2.0.0] - 2026-12-17
