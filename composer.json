@@ -36,9 +36,31 @@
     "test": "phpunit --testsuite Unit",
     "test:integration": "phpunit --testsuite Integration --testdox",
     "test:integration-write": "phpunit --testsuite IntegrationWrite --testdox",
-    "analyse": "phpstan analyse"
+    "analyse": [
+      "Composer\\Config::disableProcessTimeout",
+      "phpstan analyse --no-progress --memory-limit=2G"
+    ],
+    "cs": "phpcs",
+    "cs:fix": "phpcbf",
+    "check": [
+      "Composer\\Config::disableProcessTimeout",
+      "@composer validate --strict",
+      "@cs",
+      "@analyse",
+      "@test",
+      "@composer audit"
+    ]
   },
   "config": {
     "sort-packages": true
+  },
+  "scripts-descriptions": {
+    "test": "Runs the offline unit suite.",
+    "test:integration": "Runs the read-only live tests (needs tests/.env.test).",
+    "test:integration-write": "Runs the gated live write tests (needs tests/.env.test and DOCBEE_ALLOW_WRITES=1).",
+    "analyse": "Runs PHPStan level 8.",
+    "cs": "Checks the PSR-12 coding standard.",
+    "cs:fix": "Repairs PSR-12 findings that can be fixed automatically.",
+    "check": "Runs every check: validate, coding standard, static analysis, unit tests, audit."
   }
 }
