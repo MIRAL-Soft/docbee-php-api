@@ -75,6 +75,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `delete()` throw `BadMethodCallException` without sending a request. `sendMail()` is unchanged.
 - `ticketMessageDrafts($ticketId)` and `documentMessageDrafts($documentId)`: message drafts with
   `TicketMessageDraftDTO`.
+- `files()->uploadBase64()` and `files()->writeFile()`: uploads through the JSON endpoints.
 
 ### Deprecated
 

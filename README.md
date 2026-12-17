@@ -1195,6 +1195,17 @@ is retried with the identical body; a 5xx is not retried.
 > it. The API has **no** endpoint to delete an upload, so a file whose message is deleted is
 > left to that clean-up.
 
+Data that already arrives base64-encoded, or text, can be uploaded as JSON instead:
+
+```php
+$file = $client->files()->uploadBase64($base64FromWebhook, 'photo.jpg', 'image/jpeg');
+$file = $client->files()->writeFile("Call log\n...", 'call-log.txt');   // text/plain by default
+```
+
+`uploadBase64()` checks that the data is valid base64 before sending. `writeFile()` accepts
+plain text or base64; the API does not say how it tells them apart, so text that happens to be
+valid base64 may be decoded. Use `uploadContents()` when the exact bytes matter.
+
 Ticket comments support full CRUD: `list()`, `find()`, `add()`, `update()`, `delete()`. Ticket and
 document comments are listed with every field of the record; without a field selection the
 server returns only `id`, `subject` and `link`.
