@@ -167,6 +167,7 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->queues()` | Ticket queues |
 | `$client->requestTypes()` | Request types |
 | `$client->ruleEngineActions()` | Rule engine actions |
+| `$client->ruleEngineTriggers()` | Rule engine triggers and their reaction types (read-only, string keys) |
 | `$client->selectionCategories()` | Selection / dropdown categories |
 | `$client->serviceProviders()` | Service providers |
 | `$client->serviceProviderUsers()` | Service provider users |
