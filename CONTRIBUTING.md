@@ -67,7 +67,8 @@ never go into code, tests, fixtures or logs.
 
 - One logical change per commit, with a message in the imperative mood and a type prefix:
   `feat:`, `fix:`, `docs:`, `test:`, `build:`, `ci:`, `chore:`, `style:`, `refactor:`.
-- A pull request targets `main`, passes all checks, and adds an entry under `## [Unreleased]` in
+- A pull request targets `main`, or the release branch `release/X.Y.Z` while one is open (see
+  `RELEASING.md`), passes all checks, and adds an entry under `## [Unreleased]` in
   `CHANGELOG.md` when users of the library can notice the change.
 - Pull requests are merged with "Rebase and merge".
 - A change that breaks the public API is released as a new major version; say so in the pull

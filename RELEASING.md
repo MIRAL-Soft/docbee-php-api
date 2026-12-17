@@ -22,12 +22,24 @@ carries no version field, and Packagist reads the version from the tag.
   press **Update** on the Packagist page.
 - **Install address**, as Packagist documents it: `composer require miralsoft/docbee-api`.
 
+## Release branches
+
+A release with several changes is collected on a branch `release/X.Y.Z`, cut from `main`. The
+pull requests for that release target the release branch, and CI runs on them and on every push
+to it. When the release is complete, its changelog step happens on the release branch, and one
+pull request brings `release/X.Y.Z` to `main`, where every required check has to pass again. A
+single fix that cannot wait can go to `main` directly, by pull request; the open release branch is
+then rebased onto `main`.
+
 ## Steps
 
-1. **Changelog.** In a pull request to `main`, rename `## [Unreleased]` in `CHANGELOG.md` to
-   `## [X.Y.Z] - YYYY-MM-DD` and add a new, empty `## [Unreleased]` above it. The pull request is a
-   normal one, not a draft, so the required checks run.
-2. **Merge** the pull request once every required check is green ("Rebase and merge").
+1. **Changelog.** In a pull request to the release branch, or to `main` when there is none,
+   rename `## [Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD` and add a new, empty
+   `## [Unreleased]` above it. The pull request is a normal one, not a draft, so the required
+   checks run.
+2. **Merge** the pull request once every required check is green ("Rebase and merge"). For a
+   release branch, then open the pull request from `release/X.Y.Z` to `main` and merge it the
+   same way.
 3. **Tag** the merged commit on `main`, after the merge and not before:
 
    ```bash
@@ -50,6 +62,7 @@ carries no version field, and Packagist reads the version from the tag.
      `LICENSE` and `SECURITY.md`, without `tests/`, `bin/` or CI files (`.gitattributes`).
 6. **Supported versions:** when a new major version is released, update the table in
    `SECURITY.md`.
+7. **Clean up:** delete the merged release branch.
 
 ## Withdrawing a release
 
