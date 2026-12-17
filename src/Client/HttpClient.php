@@ -82,7 +82,7 @@ final class HttpClient implements HttpClientInterface
         $url      = $this->buildUrl($path);
         $start    = hrtime(true);
         // POST is not idempotent: a 5xx may occur AFTER the server processed the
-        // request (e.g. record created, then timeout) — retrying risks duplicates.
+        // request (e.g. record created, then timeout): retrying risks duplicates.
         // 429 is still retried (a rate-limited request was rejected unprocessed).
         $response = $this->withRetry(
             fn() => $this->guzzle->post($url, $this->headers(['json' => $data])),
@@ -310,7 +310,7 @@ final class HttpClient implements HttpClientInterface
      * Wraps a Guzzle request with rate-limit / server-error retry logic.
      *
      * @param callable $callable
-     * @param bool     $retryServerErrors Whether 5xx may be retried — pass false
+     * @param bool     $retryServerErrors Whether 5xx may be retried, pass false
      *                                    for non-idempotent requests (POST).
      */
     private function withRetry(callable $callable, bool $retryServerErrors = true): \Psr\Http\Message\ResponseInterface
@@ -320,7 +320,7 @@ final class HttpClient implements HttpClientInterface
         try {
             return $limiter->execute($callable, $retryServerErrors);
             // PHPStan cannot see through the $callable closure that Guzzle throws these,
-            // so it reports the catches as dead — they are not. Guzzle raises
+            // so it reports the catches as dead, they are not. Guzzle raises
             // ConnectException on network failure and RequestException on transport
             // errors at runtime, even with http_errors disabled.
         } catch (ConnectException $e) { // @phpstan-ignore catch.neverThrown

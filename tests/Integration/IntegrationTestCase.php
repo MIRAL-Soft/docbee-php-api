@@ -42,11 +42,11 @@ abstract class IntegrationTestCase extends TestCase
             return $fn();
         } catch (AuthenticationException) {
             $this->markTestSkipped(
-                'API returned HTTP 403 — feature not available or insufficient permissions on this tenant.'
+                'API returned HTTP 403, feature not available or insufficient permissions on this tenant.'
             );
         } catch (NotFoundException) {
             $this->markTestSkipped(
-                'API returned HTTP 404 — endpoint not available on this tenant (optional module not licensed).'
+                'API returned HTTP 404, endpoint not available on this tenant (optional module not licensed).'
             );
         }
     }
@@ -95,16 +95,16 @@ abstract class IntegrationTestCase extends TestCase
      * If the API responds with 403 (feature not licensed / no permission on this tenant),
      * the test is skipped instead of failing.
      * If the API responds with 404 (endpoint does not exist on this tenant),
-     * the test is also skipped — some Docbee modules are optional.
+     * the test is also skipped, some Docbee modules are optional.
      */
     protected function apiCall(callable $callable): mixed
     {
         try {
             return $callable();
         } catch (AuthenticationException $e) {
-            $this->markTestSkipped('API returned 403 — feature not available or insufficient permissions on this tenant.');
+            $this->markTestSkipped('API returned 403, feature not available or insufficient permissions on this tenant.');
         } catch (NotFoundException $e) {
-            $this->markTestSkipped('API returned 404 — endpoint not available on this tenant (optional module).');
+            $this->markTestSkipped('API returned 404, endpoint not available on this tenant (optional module).');
         }
     }
 }

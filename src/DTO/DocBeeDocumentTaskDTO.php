@@ -187,7 +187,7 @@ final class DocBeeDocumentTaskDTO extends AbstractDTO
             'alternativeLocationAddress' => $this->alternativeLocationAddress,
             'alternativeLocationLatitude'  => $this->alternativeLocationLatitude,
             'alternativeLocationLongitude' => $this->alternativeLocationLongitude,
-            // UpdateTask accepts nested workLogs/planningTimes/materials — these were
+            // UpdateTask accepts nested workLogs/planningTimes/materials, these were
             // parsed by fromArray() but lost on the way back (round-trip data loss).
             'workLogs'                   => $this->workLogs,
             'planningTimes'              => $this->planningTimes,

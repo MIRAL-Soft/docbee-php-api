@@ -48,7 +48,7 @@ final class DocBeeDocumentTaskMaterialResource extends AbstractResource
      * increased by `$quantity`.  Otherwise a new entry is created with `$quantity`
      * as the initial amount.
      *
-     * This is an idempotent read-before-write operation — safe to call multiple
+     * This is an idempotent read-before-write operation, safe to call multiple
      * times with the same arguments without duplicating entries.
      *
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException

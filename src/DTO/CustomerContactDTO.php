@@ -8,7 +8,7 @@ namespace miralsoft\docbee\api\DTO;
  * Represents a Docbee CustomerContact record.
  *
  * **`name` vs. `firstName` / `lastName`:**
- * These three fields are fully independent — Docbee does NOT auto-derive `name` from
+ * These three fields are fully independent, Docbee does NOT auto-derive `name` from
  * `firstName` and `lastName`, nor does updating `firstName`/`lastName` change `name`.
  * Set all three explicitly as needed. For the "Nachname, Vorname" display format,
  * set `name` directly alongside the individual components.
@@ -44,7 +44,7 @@ final class CustomerContactDTO extends AbstractDTO
         private ?string $email,
         /**
          * First name of the contact.
-         * Independent of {@see $name} — Docbee does not auto-derive name from firstName/lastName.
+         * Independent of {@see $name}, Docbee does not auto-derive name from firstName/lastName.
          * Not included in default list/detail responses; request via fields=['firstName'].
          */
         private ?string $firstName,
@@ -56,7 +56,7 @@ final class CustomerContactDTO extends AbstractDTO
         private ?string $labeling,
         /**
          * Last name of the contact.
-         * Independent of {@see $name} — Docbee does not auto-derive name from firstName/lastName.
+         * Independent of {@see $name}, Docbee does not auto-derive name from firstName/lastName.
          * Not included in default list/detail responses; request via fields=['lastName'].
          */
         private ?string $lastName,
@@ -64,7 +64,7 @@ final class CustomerContactDTO extends AbstractDTO
         private ?string $mobile,
         /**
          * Display name (e.g. "Mustermann, Erika").
-         * Fully independent of firstName/lastName — set explicitly for custom formats.
+         * Fully independent of firstName/lastName, set explicitly for custom formats.
          */
         private ?string $name,
         /** if sendEmail is set documents or protocols are send to these contact via email */
@@ -129,7 +129,7 @@ final class CustomerContactDTO extends AbstractDTO
     {
         return array_filter([
             // `customer` is required by NewCustomerContact; customerLocation and
-            // temporary are writable — all three were missing from the payload.
+            // temporary are writable, all three were missing from the payload.
             'customer' => $this->customer,
             'customerLocation' => $this->customerLocation,
             'temporary' => $this->temporary,

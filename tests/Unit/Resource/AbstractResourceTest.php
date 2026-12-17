@@ -82,7 +82,7 @@ final class AbstractResourceTest extends TestCase
 
     public function testProperlyConfiguredResourceConstructsWithoutException(): void
     {
-        // Should not throw — TicketDTO is a valid AbstractDTO subclass
+        // Should not throw, TicketDTO is a valid AbstractDTO subclass
         $resource = new class($this->createMock(HttpClientInterface::class)) extends AbstractResource {
             protected string $endpoint = 'ticket';
             protected string $dtoClass = TicketDTO::class;

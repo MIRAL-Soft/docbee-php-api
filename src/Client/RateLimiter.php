@@ -11,7 +11,7 @@ use Psr\Http\Message\ResponseInterface;
 /**
  * Wraps API callables with automatic retry logic.
  *
- * Retries on HTTP 429 (rate limit) and — for idempotent requests — on 5xx
+ * Retries on HTTP 429 (rate limit) and, for idempotent requests, on 5xx
  * (server error) responses using exponential backoff. Respects the
  * `Retry-After` header when present (both delta-seconds and HTTP-date forms).
  *
@@ -27,7 +27,7 @@ final class RateLimiter
 
     /**
      * @param (\Closure(int): void)|null $sleeper Optional sleep implementation, used to make
-     *        retries instant in tests.  Defaults to a real sleep — production behaviour is
+     *        retries instant in tests.  Defaults to a real sleep, production behaviour is
      *        unchanged whether or not this is supplied.
      */
     public function __construct(
@@ -39,12 +39,12 @@ final class RateLimiter
     /**
      * Executes a callable that returns a {@see ResponseInterface} with automatic retries.
      *
-     * 429 responses are always retried — a rate-limited request was rejected before
+     * 429 responses are always retried, a rate-limited request was rejected before
      * processing, so retrying is safe for any HTTP method.
      *
      * 5xx responses are only retried when `$retryServerErrors` is true.  Pass `false`
      * for non-idempotent requests (POST): a 5xx does not guarantee the server did NOT
-     * process the request — e.g. a timeout after the record was created — and an
+     * process the request (e.g. a timeout after the record was created) and an
      * automatic retry could create duplicates.
      *
      * @param callable(): ResponseInterface $callable
@@ -97,7 +97,7 @@ final class RateLimiter
      * Determines the delay in milliseconds before the next retry.
      *
      * When the server provides a `Retry-After` header, that value is used directly
-     * (capped at MAX_DELAY_MS) as per RFC 7231 — both the delta-seconds form
+     * (capped at MAX_DELAY_MS) as per RFC 7231, both the delta-seconds form
      * ("120") and the HTTP-date form ("Wed, 21 Oct 2026 07:28:00 GMT") are
      * supported. Without the header, pure exponential backoff is applied:
      * 1 s → 2 s → 4 s …
@@ -122,7 +122,7 @@ final class RateLimiter
         }
 
         // Pure exponential backoff: 1 s → 2 s → 4 s …
-        // (int) — 2 ** $attempt is typed as float by PHPStan; the delay is always whole ms.
+        // (int): 2 ** $attempt is typed as float by PHPStan; the delay is always whole ms.
         return (int) min($this->baseDelayMs * (2 ** $attempt), self::MAX_DELAY_MS);
     }
 

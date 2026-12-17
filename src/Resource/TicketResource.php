@@ -233,21 +233,21 @@ final class TicketResource extends AbstractResource
      * Returns tickets whose `erpReferenceNumber` matches the given value exactly.
      *
      * The Docbee API provides **no** server-side filter for `erpReferenceNumber` on the
-     * `/ticket` endpoint — `erpReferenceNumber`, `erpReferenceNumber-eq` and the plain form
+     * `/ticket` endpoint, `erpReferenceNumber`, `erpReferenceNumber-eq` and the plain form
      * are all silently ignored (they return the entire dataset).  There is also no ERP
      * `creatorSources` shortcut (ERP-referenced tickets are not necessarily ERP-sourced).
      *
      * **Implemented strategy (live-verified 2026-05-23, pcs tenant, 55 952 tickets):**
-     * 1. Call the global search endpoint `GET /search/{value}` — it returns a compact list
+     * 1. Call the global search endpoint `GET /search/{value}`: it returns a compact list
      *    of candidate **ticket IDs** (plus other entity types) in ~0.7 s warm, far faster
      *    than the `/ticket?search=` list endpoint (~2.5–3.3 s, does not warm up).
      * 2. Fetch those few candidates via `GET /ticket?ids=…&fields=id,erpReferenceNumber`
      *    (one bounded request, ~70 ms).
-     * 3. Filter client-side for an exact match — search is a broad full-text operation that
+     * 3. Filter client-side for an exact match, search is a broad full-text operation that
      *    also matches the term in title/description/etc.
      *
      * **Performance:** ~0.8 s end-to-end regardless of tenant size, versus ~2.5–4.8 s for
-     * the previous `/ticket?search=` approach — a ~3–4× speed-up, identical results
+     * the previous `/ticket?search=` approach, a ~3–4× speed-up, identical results
      * (the two search backends return the same candidate set, live-verified).
      *
      * ```php
@@ -272,7 +272,7 @@ final class TicketResource extends AbstractResource
     }
 
     /**
-     * Batch variant of {@see findByErpReferenceNumber()} — resolves many ERP reference
+     * Batch variant of {@see findByErpReferenceNumber()}, resolves many ERP reference
      * numbers to their tickets in one pass.
      *
      * Runs one global search per value (the search step is per-term and unavoidable), but
@@ -379,7 +379,7 @@ final class TicketResource extends AbstractResource
      * exist, prefer {@see findOpenByCustomer()} / {@see findOpenByCustomerContact()} or
      * the `notClosed=true` parameter.
      *
-     * Memory-efficient — auto-paginates and yields one ticket at a time without
+     * Memory-efficient, auto-paginates and yields one ticket at a time without
      * loading the entire dataset into memory.  Useful for iterating open/active
      * tickets in delta-sync scenarios.
      *
@@ -412,7 +412,7 @@ final class TicketResource extends AbstractResource
     /**
      * Creates a new ticket from a template.
      *
-     * **Required payload key is `templateId`** — the `template` key causes HTTP 400.
+     * **Required payload key is `templateId`**: the `template` key causes HTTP 400.
      * Alternatively pass `['templateName' => 'My Template']` in `$data`.
      *
      * @param int   $templateId Docbee ticket template ID.

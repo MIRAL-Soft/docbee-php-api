@@ -40,12 +40,12 @@ jobs:
       - name: Install dependencies
         run: composer update --prefer-dist --no-progress --no-interaction
 
-      # Unit suite only — fully offline/mocked. Integration tests are env-gated
+      # Unit suite only, fully offline/mocked. Integration tests are env-gated
       # (DOCBEE_TENANT / DOCBEE_TOKEN) and skip themselves; they are deliberately
       # NOT run here to avoid putting live credentials into CI.
       - name: Unit tests
         run: vendor/bin/phpunit --testsuite Unit
 
-      # Level 8, no baseline — see phpstan.neon. New type errors fail the build.
+      # Level 8, no baseline, see phpstan.neon. New type errors fail the build.
       - name: Static analysis (PHPStan level 8)
         run: vendor/bin/phpstan analyse --no-progress

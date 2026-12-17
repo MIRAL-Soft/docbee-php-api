@@ -20,7 +20,7 @@ namespace miralsoft\docbee\api\Resource\Concerns;
 trait NotSearchable
 {
     /**
-     * Not supported — this endpoint has no `search` parameter.
+     * Not supported, this endpoint has no `search` parameter.
      *
      * The Docbee API silently ignores unknown query parameters, so calling
      * this method without the trait would return **all** records instead of
@@ -30,7 +30,7 @@ trait NotSearchable
      * an appropriate {@see \miralsoft\docbee\api\Query\QueryBuilder} filter,
      * or use {@see listAll()} and filter the result client-side.
      *
-     * @throws \BadMethodCallException always — search is not supported here.
+     * @throws \BadMethodCallException always, search is not supported here.
      *
      * @param string $query Unused.
      * @return never

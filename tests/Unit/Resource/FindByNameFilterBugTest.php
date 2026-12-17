@@ -18,14 +18,14 @@ use PHPUnit\Framework\TestCase;
  * Regression tests for the universal Docbee API filter-ignore bug.
  *
  * The Docbee API silently ignores ALL filter operators (`name-eq=`, `number-eq=`,
- * `isClosed-eq=`, etc.) on most entity-list endpoints — the server always returns
+ * `isClosed-eq=`, etc.) on most entity-list endpoints, the server always returns
  * the unfiltered list regardless of what filter parameters are sent.
  *
  * All `findByName()` / `findByNumber()` helpers that previously relied on
  * `filterEq('name', …)` + `limit(1)` have been rewritten to use a cursor scan
  * with a client-side exact match.  These tests verify that:
  *   1. An exact match in the list is returned correctly.
- *   2. A non-matching first item is skipped (the root cause of the original bug —
+ *   2. A non-matching first item is skipped (the root cause of the original bug,
  *      the server returned the first-in-list regardless, and `$results[0]` was
  *      returned without any match verification).
  *   3. {@see NotFoundException} is thrown when no item matches.
@@ -100,7 +100,7 @@ final class FindByNameFilterBugTest extends TestCase
 
     public function testServiceTypeFindByNumberRequestsNumberField(): void
     {
-        // The `number` field is excluded from the Docbee default list response —
+        // The `number` field is excluded from the Docbee default list response,
         // it must be requested explicitly via fields=id,name,number,...
         $captured = [];
         $http = $this->createMock(HttpClientInterface::class);
@@ -188,7 +188,7 @@ final class FindByNameFilterBugTest extends TestCase
 
     public function testTicketStatusFindClosedFiltersByBehaviour(): void
     {
-        // isClosed is NOT a real API field — `filterEq('isClosed', true)` was always
+        // isClosed is NOT a real API field, `filterEq('isClosed', true)` was always
         // ignored.  findClosed() now filters by behaviour === BEHAVIOUR_CLOSED.
         $http = $this->mockHttp(TicketStatusResource::class, [
             ['id' => 813, 'name' => 'Offen',        'behaviour' => 'NORMAL'],

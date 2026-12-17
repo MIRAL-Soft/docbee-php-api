@@ -12,16 +12,16 @@ use miralsoft\docbee\api\DTO\ProtocolGroupDataDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for Protocol sub-resources — read-only.
+ * Integration tests for Protocol sub-resources, read-only.
  *
  * Required env vars per group:
- *   DOCBEE_TEST_PROTOCOL_SUB_PARENT_ID           — Protocol ID for entry/group/planningTime sub-tests
- *   DOCBEE_TEST_PROTOCOL_GROUP_PARENT_ID         — Protocol ID for protocolGroupEntries
+ *   DOCBEE_TEST_PROTOCOL_SUB_PARENT_ID          : Protocol ID for entry/group/planningTime sub-tests
+ *   DOCBEE_TEST_PROTOCOL_GROUP_PARENT_ID        : Protocol ID for protocolGroupEntries
  *                                                   (reuses PROTOCOL_SUB_PARENT_ID if not set separately)
- *   DOCBEE_TEST_PROTOCOL_TEMPLATE_DOC_PARENT_ID  — ProtocolTemplate ID for protocolDocumentTemplates
- *   DOCBEE_TEST_PROTOCOL_TEMPLATE_ENTRY_ELEMENTS_PARENT_ID — ProtocolTemplateEntry ID for elements
- *   DOCBEE_TEST_PROTOCOL_GROUP_PROTOCOL_ID     — Protocol ID for protocolGroup tests
- *   DOCBEE_TEST_PROTOCOL_GROUP_TEMPLATE_ID     — TemplateGroup ID within that protocol
+ *   DOCBEE_TEST_PROTOCOL_TEMPLATE_DOC_PARENT_ID : ProtocolTemplate ID for protocolDocumentTemplates
+ *   DOCBEE_TEST_PROTOCOL_TEMPLATE_ENTRY_ELEMENTS_PARENT_ID: ProtocolTemplateEntry ID for elements
+ *   DOCBEE_TEST_PROTOCOL_GROUP_PROTOCOL_ID    : Protocol ID for protocolGroup tests
+ *   DOCBEE_TEST_PROTOCOL_GROUP_TEMPLATE_ID    : TemplateGroup ID within that protocol
  */
 final class ProtocolSubResourceIntegrationTest extends IntegrationTestCase
 {

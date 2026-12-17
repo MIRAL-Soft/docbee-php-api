@@ -13,11 +13,11 @@ use miralsoft\docbee\api\DTO\SiteConfigDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for document-related resources — read-only.
+ * Integration tests for document-related resources, read-only.
  *
  * Optional env vars:
- *   DOCBEE_TEST_DOCUMENT_ID      — enables find($id) test for Document
- *   DOCBEE_TEST_DOCUMENT_TASK_ID — enables find($id) test for DocumentTask (top-level)
+ *   DOCBEE_TEST_DOCUMENT_ID     : enables find($id) test for Document
+ *   DOCBEE_TEST_DOCUMENT_TASK_ID: enables find($id) test for DocumentTask (top-level)
  */
 final class DocumentResourceIntegrationTest extends IntegrationTestCase
 {

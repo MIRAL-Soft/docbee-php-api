@@ -97,7 +97,7 @@ final class SecurityReviewFixesTest extends TestCase
             }, retryServerErrors: false);
             $this->fail('Expected ServerException');
         } catch (ServerException) {
-            // exactly ONE attempt — no retry that could duplicate a created record
+            // exactly ONE attempt, no retry that could duplicate a created record
             $this->assertSame(1, $calls);
         }
     }
@@ -123,7 +123,7 @@ final class SecurityReviewFixesTest extends TestCase
         $limiter = new RateLimiter(maxRetries: 2, baseDelayMs: 1, sleeper: static fn(int $ms) => null);
         $result  = $limiter->execute(function () use (&$calls) {
             $calls++;
-            // 429 then success — a rate-limited request was never processed, retry is safe.
+            // 429 then success, a rate-limited request was never processed, retry is safe.
             return new \GuzzleHttp\Psr7\Response($calls === 1 ? 429 : 200);
         }, retryServerErrors: false);
 
@@ -157,7 +157,7 @@ final class SecurityReviewFixesTest extends TestCase
 
     public function testCustomFieldsIdOnlyListDoesNotCrash(): void
     {
-        // ?fields=customFields returns plain IDs — previously a TypeError in 8 DTOs.
+        // ?fields=customFields returns plain IDs, previously a TypeError in 8 DTOs.
         $dto = TicketDTO::fromArray(['id' => 1, 'customFields' => [102, 104]]);
 
         $this->assertSame([], $dto->getCustomFields());

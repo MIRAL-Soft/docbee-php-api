@@ -143,7 +143,7 @@ final class InvoiceLookupTest extends TestCase
         $invoice = (new InvoiceResource($http))->findByDocument(164483, 1591446);
 
         $this->assertSame(156117, $invoice?->getId());
-        // No document fetch — straight to the ticket-filtered invoice query.
+        // No document fetch, straight to the ticket-filtered invoice query.
         $this->assertCount(1, $calls);
         $this->assertStringContainsString('ticketIds=1591446', $calls[0]);
         $this->assertStringNotContainsString('docBeeDocument/', $calls[0]);

@@ -24,7 +24,7 @@ use miralsoft\docbee\api\DTO\TravelTypeDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for organisation and configuration resources — read-only.
+ * Integration tests for organisation and configuration resources, read-only.
  */
 final class OrganizationResourceIntegrationTest extends IntegrationTestCase
 {

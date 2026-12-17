@@ -21,13 +21,13 @@ use miralsoft\docbee\api\DTO\TicketTemplateDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for ticket resources — read-only.
+ * Integration tests for ticket resources, read-only.
  *
  * Optional env vars:
- *   DOCBEE_TEST_TICKET_ID            — enables find($id) for Ticket
- *   DOCBEE_TEST_TICKET_BOARD_ID      — enables find($id) for TicketBoard
- *   DOCBEE_TEST_TICKET_SUB_PARENT_ID     — enables ticketLinks / ticketMessages sub-resource tests
- *   DOCBEE_TEST_TICKET_BOARD_SUB_PARENT_ID — enables ticketBoardColumns/Fields/Filters sub-tests
+ *   DOCBEE_TEST_TICKET_ID           : enables find($id) for Ticket
+ *   DOCBEE_TEST_TICKET_BOARD_ID     : enables find($id) for TicketBoard
+ *   DOCBEE_TEST_TICKET_SUB_PARENT_ID    : enables ticketLinks / ticketMessages sub-resource tests
+ *   DOCBEE_TEST_TICKET_BOARD_SUB_PARENT_ID: enables ticketBoardColumns/Fields/Filters sub-tests
  */
 final class TicketResourceIntegrationTest extends IntegrationTestCase
 {

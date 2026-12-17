@@ -68,7 +68,7 @@ final class MaterialItemResource extends AbstractResource
     /**
      * Returns all active (non-deactivated) material items.
      *
-     * Convenience wrapper that adds `deactivated=0` — the only server-side content
+     * Convenience wrapper that adds `deactivated=0`: the only server-side content
      * filter the endpoint supports.
      *
      * @return list<MaterialItemDTO>

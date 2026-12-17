@@ -15,7 +15,7 @@ use miralsoft\docbee\api\DTO\UserProfileDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for user and time-tracking resources — read-only.
+ * Integration tests for user and time-tracking resources, read-only.
  */
 final class UserResourceIntegrationTest extends IntegrationTestCase
 {

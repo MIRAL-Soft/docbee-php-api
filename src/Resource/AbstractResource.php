@@ -47,7 +47,7 @@ abstract class AbstractResource
      * count vs. the previous default with no other change in behaviour.
      *
      * Subclasses may override this to a higher value when the endpoint supports it.
-     * **Do NOT set above 100 on resources backed by `/invoice`** — that endpoint
+     * **Do NOT set above 100 on resources backed by `/invoice`**: that endpoint
      * silently returns 0 items for `limit > 100` (live-verified bug).
      *
      * | Endpoint            | Max safe page size | Notes                  |
@@ -80,7 +80,7 @@ abstract class AbstractResource
      * **Why this exists:** The Docbee API list endpoints return a smaller default
      * field set than the single-record endpoint (`GET /<resource>/{id}`).  Without
      * this property, `find($id)` and `findModifiedSince()` return the same entity
-     * with a different set of populated DTO fields — a subtle, hard-to-debug
+     * with a different set of populated DTO fields, a subtle, hard-to-debug
      * inconsistency that causes null-pointer errors in consumer code.
      *
      * Subclasses should set this to the same value as `$findFields` (or a superset)
@@ -88,7 +88,7 @@ abstract class AbstractResource
      * Leave empty to preserve the API's narrow default field selection.
      *
      * When the caller explicitly sets fields via `QueryBuilder::fields([...])`,
-     * that explicit selection takes precedence and this default is ignored — so
+     * that explicit selection takes precedence and this default is ignored, so
      * callers can still request a slim projection for performance-sensitive scans.
      *
      * @var array<string>
@@ -174,21 +174,21 @@ abstract class AbstractResource
      *
      * **Default field selection:** When `$defaultListFields` is configured on the
      * concrete resource (e.g. `DocumentResource`), those fields are requested
-     * automatically — even without an explicit `QueryBuilder::fields()` call.
+     * automatically, even without an explicit `QueryBuilder::fields()` call.
      * This ensures list DTOs are as fully populated as single-record DTOs from
      * {@see find()}.  Callers that need a slim projection can always override by
      * passing an explicit `QueryBuilder::new()->fields([...])`.
      *
      * **Docbee API field behaviour on resources without `$defaultListFields`:**
      * The default list response omits many DTO fields.
-     * Getter methods for omitted fields return `null` silently — no error is raised.
+     * Getter methods for omitted fields return `null` silently, no error is raised.
      * Use `QueryBuilder::new()->fields([...])` to request specific fields explicitly:
      *
      * ```php
-     * // Without fields() — number will be null on every ServiceTypeDTO
+     * // Without fields(): number will be null on every ServiceTypeDTO
      * $types = $client->serviceTypes()->list();
      *
-     * // With fields() — number is present
+     * // With fields(): number is present
      * $types = $client->serviceTypes()->list(
      *     QueryBuilder::new()->fields(['id', 'name', 'number', 'deactivated'])
      * );
@@ -225,7 +225,7 @@ abstract class AbstractResource
      *
      * Use sparingly on large datasets – prefer {@see cursor()} for memory efficiency.
      *
-     * Default field selection is identical to {@see cursor()} — `$defaultListFields`
+     * Default field selection is identical to {@see cursor()}, `$defaultListFields`
      * are injected automatically when no explicit `QueryBuilder::fields()` is given.
      *
      * @return list<T>
@@ -265,7 +265,7 @@ abstract class AbstractResource
         $baseQuery = $this->applyDefaultListFields($query ?? QueryBuilder::new());
         // Determine page size: caller's explicit pageSize() > resource $defaultPageSize.
         // buildForPage() is used instead of ->limit()->build() to bypass the MAX_LIMIT=100
-        // cap in limit() — some endpoints (e.g. /docBeeDocument) support larger pages.
+        // cap in limit(): some endpoints (e.g. /docBeeDocument) support larger pages.
         $pageSize  = $baseQuery->getPageSize() ?? $this->defaultPageSize;
 
         do {
@@ -281,7 +281,7 @@ abstract class AbstractResource
                 yield ($this->dtoClass)::fromArray($item);
             }
 
-            // Stop early if the API returns an empty page — prevents wasted
+            // Stop early if the API returns an empty page, prevents wasted
             // additional requests when totalCount is stale or inaccurate.
             if (empty($items)) {
                 break;
@@ -290,7 +290,7 @@ abstract class AbstractResource
             $offset += $pageSize;
             $total   = (int) ($response['totalCount'] ?? 0);
             // Keep paginating while the page was FULL, even when totalCount is
-            // missing or zero — previously a missing totalCount silently stopped
+            // missing or zero, previously a missing totalCount silently stopped
             // after the first page (silent data loss). At worst this costs one
             // extra request that returns an empty page and breaks above.
         } while ($offset < $total || count($items) === $pageSize);
@@ -321,7 +321,7 @@ abstract class AbstractResource
      */
     public function findModifiedSince(DateTimeInterface $since, ?QueryBuilder $query = null): array
     {
-        // Clone before adding the filter — QueryBuilder methods mutate the instance,
+        // Clone before adding the filter, QueryBuilder methods mutate the instance,
         // and the caller's builder must not permanently accumulate a changedSince filter.
         $q = ($query !== null ? clone $query : QueryBuilder::new())->modifiedSince($since);
         return $this->listAll($q);
@@ -330,7 +330,7 @@ abstract class AbstractResource
     /**
      * Returns records created after the given date/time.
      *
-     * Default field selection: identical to {@see findModifiedSince()} — `$defaultListFields`
+     * Default field selection: identical to {@see findModifiedSince()}, `$defaultListFields`
      * are injected automatically when the caller passes no explicit field selector.
      *
      * @return list<T>
@@ -338,7 +338,7 @@ abstract class AbstractResource
      */
     public function findCreatedSince(DateTimeInterface $since, ?QueryBuilder $query = null): array
     {
-        // Clone before adding the filter — see findModifiedSince().
+        // Clone before adding the filter, see findModifiedSince().
         $q = ($query !== null ? clone $query : QueryBuilder::new())->createdSince($since);
         return $this->listAll($q);
     }
@@ -347,7 +347,7 @@ abstract class AbstractResource
      * Full-text search using the Docbee `search` parameter.
      *
      * The Docbee API applies the search string across multiple fields at once.
-     * What is searched depends on the endpoint — typically name, number fields,
+     * What is searched depends on the endpoint, typically name, number fields,
      * and other human-visible identifiers.  For example:
      *
      *   - `/customer`         → matches customer name and customer number (UI display number)

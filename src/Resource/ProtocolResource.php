@@ -87,8 +87,8 @@ final class ProtocolResource extends AbstractResource
      * Renders a protocol as a PDF and returns the raw bytes.
      *
      * Maps to `GET /protocol/{id}/preview`, which returns a binary PDF (`application/pdf`),
-     * not JSON.  The response is fetched via `getRaw()` — the same pattern as
-     * {@see export()} / {@see exportByIds()} — so the binary content is returned intact.
+     * not JSON.  The response is fetched via `getRaw()`: the same pattern as
+     * {@see export()} / {@see exportByIds()}, so the binary content is returned intact.
      *
      * ```php
      * $pdf = $client->protocols()->preview($protocolId);

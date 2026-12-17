@@ -14,13 +14,13 @@ use miralsoft\docbee\api\DTO\AgreementTemplateDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for agreement resources — read-only.
+ * Integration tests for agreement resources, read-only.
  *
  * Optional env vars:
- *   DOCBEE_TEST_AGREEMENT_ID                      — enables find($id) for Agreement
- *   DOCBEE_TEST_AGREEMENT_TEMPLATE_ID             — enables find($id) for AgreementTemplate
- *   DOCBEE_TEST_AGREEMENT_COMPONENTS_PARENT_ID    — enables sub-resource list tests
- *   DOCBEE_TEST_AGREEMENT_COMPONENT_TEMPLATES_PARENT_ID — enables component template sub-resource
+ *   DOCBEE_TEST_AGREEMENT_ID                     : enables find($id) for Agreement
+ *   DOCBEE_TEST_AGREEMENT_TEMPLATE_ID            : enables find($id) for AgreementTemplate
+ *   DOCBEE_TEST_AGREEMENT_COMPONENTS_PARENT_ID   : enables sub-resource list tests
+ *   DOCBEE_TEST_AGREEMENT_COMPONENT_TEMPLATES_PARENT_ID: enables component template sub-resource
  */
 final class AgreementResourceIntegrationTest extends IntegrationTestCase
 {

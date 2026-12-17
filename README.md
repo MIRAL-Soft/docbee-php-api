@@ -2,7 +2,7 @@
 
 A professional PHP client library for the [Docbee](https://www.docbee.com) REST API.
 
-Provides typed access to all Docbee resources — tickets, customers, documents, webhooks and more — without having to deal with raw HTTP requests or JSON parsing.
+Provides typed access to all Docbee resources (tickets, customers, documents, webhooks and more) without having to deal with raw HTTP requests or JSON parsing.
 
 ---
 
@@ -281,7 +281,7 @@ $total = $client->tickets()->count(
 
 ```php
 foreach ($client->tickets()->cursor() as $ticket) {
-    // processes one ticket at a time — no full list loaded into memory
+    // processes one ticket at a time, no full list loaded into memory
     process($ticket);
 }
 ```
@@ -313,11 +313,11 @@ This is the recommended approach for keeping an external system (e.g. ERP, CRM) 
 ### Fully-populated DTOs in list results (DocumentResource & InvoiceResource)
 
 **`DocumentResource`** and **`InvoiceResource`** automatically request a comprehensive field
-set in every list/cursor/findModifiedSince call — so the returned DTOs are as fully populated
+set in every list/cursor/findModifiedSince call, so the returned DTOs are as fully populated
 as those from `find($id)`, without any extra work on the caller side:
 
 ```php
-// All fields — including modified, ticket, approved, billable, invoiceNumber, etc. —
+// All fields (including modified, ticket, approved, billable, invoiceNumber, etc.)
 // are populated automatically. No QueryBuilder::fields() required.
 foreach ($client->documents()->findModifiedSince($since) as $doc) {
     if ($doc->getModified() > $lastSync) {        // ✓ never null
@@ -336,13 +336,13 @@ foreach ($client->documents()->findModifiedSince($since) as $doc) {
 > `approved`, `billable`, `invoiceNumber` etc. are absent from list responses and silently
 > return `null`.  `DocumentResource` and `InvoiceResource` work around this automatically
 > via an internal `$defaultListFields` property.  Other resources still use the API's
-> narrow default — pass `QueryBuilder::new()->fields([...])` to request additional fields.
+> narrow default, pass `QueryBuilder::new()->fields([...])` to request additional fields.
 
 To request a **slim projection** instead (e.g. for performance-sensitive scans over many
-records), pass an explicit field selector — this always overrides the default:
+records), pass an explicit field selector, this always overrides the default:
 
 ```php
-// Only fetch id and modified — skips all other fields for speed
+// Only fetch id and modified, skips all other fields for speed
 $docs = $client->documents()->findModifiedSince(
     $since,
     QueryBuilder::new()->fields(['id', 'modified']),
@@ -398,17 +398,17 @@ $docs = $client->documents()->list(
 );
 ```
 
-#### Default field sets — list vs. find
+#### Default field sets, list vs. find
 
 The Docbee API returns **different default field sets** for list endpoints (`GET /resource`)
-and single-record endpoints (`GET /resource/{id}`).  Many fields — such as `modified`,
-`ticket`, `approved`, `billable`, `invoiceNumber` — are absent from list responses unless
+and single-record endpoints (`GET /resource/{id}`).  Many fields, such as `modified`,
+`ticket`, `approved`, `billable`, `invoiceNumber`: are absent from list responses unless
 explicitly requested.  Without them, getter methods silently return `null`.
 
 **`DocumentResource`** and **`InvoiceResource`** address this automatically: they define a
 `$defaultListFields` set that mirrors their `find()` field set.  Every call to `list()`,
 `cursor()`, `listAll()`, `findModifiedSince()`, `findCreatedSince()`, or `search()` includes
-these fields automatically — no extra configuration needed.
+these fields automatically, no extra configuration needed.
 
 Other resources (tickets, customers, etc.) still use the API's narrow default.  For those,
 request the fields you need explicitly:
@@ -427,10 +427,10 @@ $changed = $client->tickets()->findModifiedSince(
 ```
 
 > **Rule of thumb:** if a getter returns `null` unexpectedly on a list result, add that
-> field name to a `QueryBuilder::fields([...])` call — or check whether the resource
+> field name to a `QueryBuilder::fields([...])` call, or check whether the resource
 > already defines `$defaultListFields` (see class docblock).
 
-### Performance — Page Size (`pageSize()`)
+### Performance, Page Size (`pageSize()`)
 
 `cursor()` fetches records in pages.  The **default page size is 100** (raised from 50).
 For large datasets, request fewer round trips with `QueryBuilder::pageSize(N)`:
@@ -440,18 +440,18 @@ For large datasets, request fewer round trips with `QueryBuilder::pageSize(N)`:
 // (live-measured: 4.4 s vs 8.4 s, pcs tenant 2026-05-23)
 foreach ($client->documents()->cursor(QueryBuilder::new()->pageSize(500)) as $doc) { … }
 
-// Invoice batch lookup: ticket-filtered, server-side — no full scan
+// Invoice batch lookup: ticket-filtered, server-side, no full scan
 // (live-measured: 0.16 s vs 13.5 s old scan for 3 documents, pcs tenant 2026-05-23)
 $map = $client->invoices()->findByDocuments([$docId1, $docId2, $docId3]);
 ```
 
 `pageSize()` is separate from `limit()`:
-- `limit(N)` — max records returned by a single `list()` call; capped at 100 by `MAX_LIMIT`.
-- `pageSize(N)` — chunk size used by `cursor()` for pagination; **not** capped (endpoint-specific).
+- `limit(N)`: max records returned by a single `list()` call; capped at 100 by `MAX_LIMIT`.
+- `pageSize(N)`: chunk size used by `cursor()` for pagination; **not** capped (endpoint-specific).
 
 > **⚠ Endpoint-specific server limits (live-verified 2026-05-23):**
-> - `/invoice` — silently returns **0 items** for `limit > 100`. Keep `pageSize ≤ 100` for invoice scans.
-> - `/docBeeDocument` — accepts at least 500 per page. `DocumentResource` uses 500 by default.
+> - `/invoice`: silently returns **0 items** for `limit > 100`. Keep `pageSize ≤ 100` for invoice scans.
+> - `/docBeeDocument`: accepts at least 500 per page. `DocumentResource` uses 500 by default.
 >
 > `DocumentResource` automatically sets `$defaultPageSize = 500`.
 > `InvoiceResource` keeps the safe default of 100.
@@ -464,16 +464,16 @@ All figures below were measured live against the `pcs` tenant (≈ 3 829 invoice
 | Operation | Before | After | Speed-up |
 |---|---|---|---|
 | `findByDocument($docId)` | ~13.5 s (full scan) | **0.15 s** (ticket filter) | **~90×** |
-| `findByDocument($docId, $ticketId)` | — | **0.05 s** | n/a |
+| `findByDocument($docId, $ticketId)` | - | **0.05 s** | n/a |
 | `findByDocuments([3 ids])` | 13.5 s (1 scan) | **0.16 s** (ticket filter) | **~85×** |
-| `findByTicket($ticketId)` | — | **0.07 s** | n/a |
+| `findByTicket($ticketId)` | - | **0.07 s** | n/a |
 | Invoice cursor (full, 3 829 records) | 22.5 s | **9.6 s** (page size 50→100) | 2.3× |
 | Document cursor (full, 4 000 records) | 8.4 s | **4.4 s** (page size 50→500) | 1.9× |
 
 **The document → invoice mapping no longer requires a full scan.** The `/invoice` endpoint
 has no server-side filter for `docBeeDocument`, but it *does* honour the documented
 `ticketIds` filter. Since every Invoice inherits its document's ticket, the library resolves
-a document's invoice via its ticket — server-side — instead of scanning all invoices:
+a document's invoice via its ticket, server-side, instead of scanning all invoices:
 
 ```php
 // docId → InvoiceDTO map, all server-side filtered (≈ 150 ms regardless of tenant size)
@@ -485,14 +485,14 @@ foreach ($docsToBill as $doc) {
     }
 }
 
-// Single document — pass the ticket you already have to skip the document fetch (~50 ms)
+// Single document, pass the ticket you already have to skip the document fetch (~50 ms)
 $invoice = $client->invoices()->findByDocument($docId, $doc->getTicket());
 
 // All invoices on a ticket (e.g. every billable Leistung of a Vorgang)
 $invoices = $client->invoices()->findByTicket($ticketId);
 ```
 
-> **Server-side filters — what works and what doesn't (live-verified):**
+> **Server-side filters, what works and what doesn't (live-verified):**
 > - ✅ `/invoice?ticketIds=<id>` (and comma-separated `t1,t2,…`) → **honoured.** This is the
 >   fast path used by `findByDocument()` / `findByDocuments()` / `findByTicket()`.
 > - ✅ `/docBeeDocument?ids=<id1,id2,…>` → honoured (used to batch-resolve document tickets).
@@ -504,7 +504,7 @@ $invoices = $client->invoices()->findByTicket($ticketId);
 >
 > **Edge case:** a document with no ticket (a rare standalone Leistung) has no ticket to filter
 > by, so `findByDocument()` / `findByDocuments()` fall back to the legacy full scan for those
-> documents only — correctness is never sacrificed for speed.
+> documents only, correctness is never sacrificed for speed.
 
 ---
 
@@ -512,7 +512,7 @@ $invoices = $client->invoices()->findByTicket($ticketId);
 
 ### Customers
 
-> **Important — customer number vs. internal ID:** The number displayed next to the customer
+> **Important, customer number vs. internal ID:** The number displayed next to the customer
 > name in the Docbee UI (e.g. *"Testfirma 12355"*) is the **customer number**, a sequential
 > display counter.  It is **not** the internal database ID used by the REST API.  Use
 > `search()` to resolve a customer number to the internal ID.
@@ -529,10 +529,10 @@ $internalId = $customers[0]->getId();
 $contacts   = $client->customerContacts()->findByCustomer($internalId);
 $locations  = $client->customerLocations()->findByCustomer($internalId);
 
-// Find by ERP customer ID — throws NotFoundException if absent
+// Find by ERP customer ID, throws NotFoundException if absent
 $customer = $client->customers()->findByCustomerId('K-1001');
 
-// Existence check during ERP import — returns null instead of throwing
+// Existence check during ERP import, returns null instead of throwing
 $customer = $client->customers()->findOneByCustomerId('K-1001');
 if ($customer !== null) {
     $internalId = $customer->getId(); // already exists in Docbee
@@ -563,7 +563,7 @@ $tickets = $client->tickets()->findByTicketStatus(1);
 $tickets = $client->tickets()->findByReferenceNumber('REF-2024-001');
 $tickets = $client->tickets()->findByOwner(5);
 
-// Find tickets by ERP reference number — global search + exact-match filter (~0.8 s).
+// Find tickets by ERP reference number, global search + exact-match filter (~0.8 s).
 $tickets = $client->tickets()->findByErpReferenceNumber('WO-12345');
 
 // Batch: resolve many order numbers at once → value => matching tickets
@@ -613,7 +613,7 @@ if ($client->tickets()->isOpen($ticketId)) {
 > **without** `behaviour`. When the ticket has no status, or the status has an empty or
 > unknown behaviour, `isOpen()` throws `UnknownTicketBehaviourException` instead of guessing.
 
-> **Docbee API note — no server-side `erpReferenceNumber` filter exists.** `erpReferenceNumber`,
+> **Docbee API note, no server-side `erpReferenceNumber` filter exists.** `erpReferenceNumber`,
 > `erpReferenceNumber-eq` and the plain form are all silently ignored on `/ticket`, and there is
 > no usable `creatorSources=ERP` shortcut (ERP-referenced tickets are not necessarily
 > ERP-*sourced*). `findByErpReferenceNumber()` therefore uses the global `GET /search/{value}`
@@ -692,7 +692,7 @@ Available parent-type and field-type constants:
 > presence checks).
 
 > **Document Templates:** `documents()` and `documentTemplates()` share the same CF
-> definitions and the same assignment list.  `ensureAssignedToDocument()` covers both —
+> definitions and the same assignment list.  `ensureAssignedToDocument()` covers both,
 > see the [Document Templates](#document-templates) section for the full CF workflow.
 
 ### Document Tags
@@ -716,7 +716,7 @@ $client->documents()->removeTag($docId, 37);
 > **Note:** Tags cannot be **deleted** through the API (`DELETE /tag/{id}` → HTTP 403);
 > `removeTag()` only detaches a tag from a document, it does not delete the tag itself.
 
-### Documents — Performance-Optimised Lookups
+### Documents, Performance-Optimised Lookups
 
 ```php
 // Find all documents linked to a specific ticket (uses the correct `ticketIds` param).
@@ -728,9 +728,9 @@ $docs = $client->documents()->findByTicket($ticketId);
 // No server-side filter exists; this performs a paginated scan with minimal payload.
 $docs = $client->documents()->findByErpReferenceNumber($customerId, 'WO-12345');
 
-// Find a document by a custom field value — N+1 eliminated.
+// Find a document by a custom field value, N+1 eliminated.
 // Fetches all docs for the customer with custom fields inline (one HTTP call per page).
-// No server-side custom-field filter exists (confirmed — silently ignored).
+// No server-side custom-field filter exists (confirmed, silently ignored).
 $docs = $client->documents()->findByCustomFieldValue(
     customerId: 205023,
     fieldId:    104,         // e.g. weclappOrderItemId custom field
@@ -749,10 +749,10 @@ foreach ($client->documents()->cursorWithCustomFields($customerId) as $doc) {
 
 > **Docbee API filter limitations (live-verified):**
 > - `ticketIds=<id>` works server-side; `ticket-eq=<id>` is silently ignored (returns all docs).
-> - `erpReferenceNumber-eq=` is ignored; document full-text search does not cover it — client-side scan only.
-> - `customFields.<id>-eq=<value>` is silently ignored — client-side scan only.
+> - `erpReferenceNumber-eq=` is ignored; document full-text search does not cover it, client-side scan only.
+> - `customFields.<id>-eq=<value>` is silently ignored, client-side scan only.
 > - `/findByExternalId/{val}` does **not** match `externalReferenceNumber`, `erpReferenceNumber`, or
->   `referenceNumber` — it searches an internal integration field.  Use custom fields as a unique key instead.
+>   `referenceNumber`: it searches an internal integration field.  Use custom fields as a unique key instead.
 
 ### Billing / Invoices
 
@@ -778,11 +778,11 @@ $invoices = $client->invoices()->findByTicket($ticketId);
 $client->invoices()->update($invoice->getId(), ['invoiceNumber' => 'RE-2024-001']);
 
 // ── Exporting billing PDFs ────────────────────────────────────────────────────
-// Combined report (overview cover sheet + one detail page per Leistung) — for ≥1 documents:
+// Combined report (overview cover sheet + one detail page per Leistung): for ≥1 documents:
 $pdf = $client->invoices()->exportPdfByIds($pdfLayoutId, $invoiceRecordIds);   // Sammelreport
 $pdf = $client->invoices()->exportOverviewPdfByIds($pdfLayoutId, [$invoice->getId()]);
 
-// Single Leistung as its "Leistungsnachweis" PDF — detail page only, NO overview cover sheet:
+// Single Leistung as its "Leistungsnachweis" PDF, detail page only, NO overview cover sheet:
 $pdf = $client->documents()->exportPdfById($docId);   // alias of documents()->preview($docId)
 file_put_contents('leistungsnachweis.pdf', $pdf);     // %PDF, single page, no layout id needed
 
@@ -796,7 +796,7 @@ $csv  = $client->documents()->exportByIds($exportProfileId, $ids);
 > - `documents()->exportPdfById($docId)` (= `documents()->preview($docId)`) → **one** document
 >   rendered as its "Leistungsnachweis" detail page, **without** the overview cover. Maps to
 >   `GET /docBeeDocument/{id}/preview`; no PDF layout id is needed (the endpoint uses the
->   document's own layout — a `pdfLayoutId` has no effect).
+>   document's own layout, a `pdfLayoutId` has no effect).
 > - `invoices()->exportPdfByIds($pdfLayoutId, $invoiceIds)` → **combined** report with the
 >   overview cover sheet + one detail page per Leistung. Use this for multi-document reports.
 > - There is **no** `docBeeDocument/exportPdfByIds` endpoint (HTTP 404), and document export
@@ -804,7 +804,7 @@ $csv  = $client->documents()->exportByIds($exportProfileId, $ids);
 
 > **Performance notes for invoice lookups:**
 > - `findByDocument()` / `findByDocuments()` / `findByTicket()` use the server-side `ticketIds`
->   filter — no full scan. Resolving 3 documents dropped from ~13.5 s to ~0.16 s (90×, live-verified).
+>   filter, no full scan. Resolving 3 documents dropped from ~13.5 s to ~0.16 s (90×, live-verified).
 > - There is **no** server-side filter for `docBeeDocument` (all variants silently ignored), so
 >   the library goes via the document's **ticket** instead. A document with no ticket falls back
 >   to a full scan for that document only.
@@ -814,7 +814,7 @@ $csv  = $client->documents()->exportByIds($exportProfileId, $ids);
 ### Material Items
 
 ```php
-// Find by number — O(n) full-catalogue scan (no server-side filter available).
+// Find by number, O(n) full-catalogue scan (no server-side filter available).
 // For production use with large catalogues, cache the result or build a number→id
 // map at startup from a single listAll() call.
 $item = $client->materialItems()->findByNumber('SW-1234');
@@ -824,7 +824,7 @@ $items = $client->materialItems()->findActive();
 ```
 
 > **Note:** `GET /materialItem` supports only `deactivated`, `limit`, `offset`, `fields`,
-> `changedSince`, `sortings`, and `tableSortings` — no `number`, `name`, or `search` filter
+> `changedSince`, `sortings`, and `tableSortings`: no `number`, `name`, or `search` filter
 > exists (confirmed against OpenAPI spec 2025.3.0).
 
 ### Customer Contacts
@@ -841,14 +841,14 @@ $contacts = $client->customerContacts()->findByPhone('0662 123456', defaultCount
 // Create with all name fields
 $client->customerContacts()->create([
     'customer'   => $customerId,
-    'name'       => 'Mustermann, Erika',  // display name — set explicitly
+    'name'       => 'Mustermann, Erika',  // display name, set explicitly
     'firstName'  => 'Erika',
     'lastName'   => 'Mustermann',
     'email'      => 'erika@example.com',
     'website'    => 'https://example.com',
 ]);
 
-// Read firstName/lastName/website — must request explicitly (absent from default response)
+// Read firstName/lastName/website, must request explicitly (absent from default response)
 $contact = $client->customerContacts()->find($id, fields: [
     'id', 'name', 'firstName', 'lastName', 'email', 'website',
 ]);
@@ -857,7 +857,7 @@ echo $contact->getLastName();   // 'Mustermann'
 echo $contact->getWebsite();    // 'https://example.com'
 ```
 
-> **`name` vs. `firstName` / `lastName`:** These three fields are fully independent —
+> **`name` vs. `firstName` / `lastName`:** These three fields are fully independent,
 > Docbee does **not** auto-derive `name` from `firstName`/`lastName`, and updating
 > the individual components does not change `name`.  Set all three explicitly.
 > Confirmed by live roundtrip test.
@@ -896,7 +896,7 @@ given number. Several matches are normal (a switchboard number shared by several
 ### Document Templates
 
 ```php
-// Find by exact name (cursor scan — name-eq= is silently ignored by the Docbee API)
+// Find by exact name (cursor scan, name-eq= is silently ignored by the Docbee API)
 $tpl = $client->documentTemplates()->findByName('Wartungsprotokoll');
 
 // Clone a template to create a new document
@@ -905,11 +905,11 @@ $client->documentTemplates()->clone($templateId);
 
 #### Custom Fields on Document Templates
 
-Document templates share CF definitions with regular documents — `parentType` is always
+Document templates share CF definitions with regular documents, `parentType` is always
 `PARENT_TYPE_DOCBEE_DOCUMENT` for both.  **`ensureAssignedToDocument()` is sufficient for
-templates as well** — calling `ensureAssignedToDocumentTemplate()` is equivalent (it is an
+templates as well**: calling `ensureAssignedToDocumentTemplate()` is equivalent (it is an
 alias).  Skipping the assignment call causes `setCustomFieldValue()` to return HTTP 200
-silently without persisting the value — no error is raised.
+silently without persisting the value, no error is raised.
 
 ```php
 // 1. Define (idempotent)
@@ -919,7 +919,7 @@ $cf = $client->customFields()->ensureDefinition(
     type:       CustomFieldResource::TYPE_SINGLELINE_TEXT,
 );
 
-// 2. Assign (do this once — covers both documents AND templates)
+// 2. Assign (do this once, covers both documents AND templates)
 $client->customFields()->ensureAssignedToDocument($cf->getId());
 
 // 3. Set / read on a specific template
@@ -955,21 +955,21 @@ foreach ($client->documentTemplates()->cursorWithCustomFields(205023) as $tpl) {
 > when the field has not been assigned via `ensureAssignedToDocument()` first.  Always
 > call `ensureAssignedToDocument()` during provisioning.
 
-> **Note:** `GET/PUT /docBeeDocumentTemplate/customFields` returns HTTP 400 — the
+> **Note:** `GET/PUT /docBeeDocumentTemplate/customFields` returns HTTP 400, the
 > template-specific assignment endpoint does not exist.  Confirmed by live probe.
 
 ### Service Types
 
 ```php
-// Find by exact name or article number (cursor scan — no server-side filter available)
+// Find by exact name or article number (cursor scan, no server-side filter available)
 $type = $client->serviceTypes()->findByName('Vor-Ort-Service');
 $type = $client->serviceTypes()->findByNumber('1105');
 
-// Deactivate a service type (use this instead of delete — see note below)
+// Deactivate a service type (use this instead of delete, see note below)
 $client->serviceTypes()->update($id, ['deactivated' => true]);
 ```
 
-> **Note:** `DELETE /serviceType/{id}` returns HTTP 403 — service types cannot be
+> **Note:** `DELETE /serviceType/{id}` returns HTTP 403, service types cannot be
 > deleted via the Docbee REST API regardless of token permissions.  Use
 > `update($id, ['deactivated' => true])` to remove a type from active use instead.
 > Custom field definitions (`customFields()->delete()`) are subject to the same
@@ -985,10 +985,10 @@ Two methods exist with different capabilities:
 | `createFromTemplate($tplId, $overrides)` | ✓ | ✓ | ✓ | ✓ |
 
 ```php
-// Simple case — customer only, no ticket link needed
+// Simple case, customer only, no ticket link needed
 $doc = $client->documents()->fromTemplate(4109, ['customer' => 205023]);
 
-// Full case — with ticket, ERP reference, billable flag
+// Full case, with ticket, ERP reference, billable flag
 $doc = $client->documents()->createFromTemplate(
     templateId: 4109,
     overrides: [
@@ -1033,7 +1033,7 @@ $materials = $client->docBeeDocumentTaskMaterials($docId, $taskId)->list();
 // Find a material entry by material item ID
 $mat = $client->docBeeDocumentTaskMaterials($docId, $taskId)->findByMaterialItemId(55);
 
-// Add or increment a material (idempotent — increments amount if already present)
+// Add or increment a material (idempotent, increments amount if already present)
 $mat = $client->docBeeDocumentTaskMaterials($docId, $taskId)
     ->addOrIncrementByMaterialItemId(materialItemId: 55, quantity: 3.0);
 ```
@@ -1048,7 +1048,7 @@ Both tickets and documents support a comment thread.
 ```php
 $msgs = $client->ticketMessages($ticketId);
 
-// Check for any activity (fast — fetches totalCount only)
+// Check for any activity (fast, fetches totalCount only)
 if ($msgs->hasMessages()) {
     echo "Ticket has " . $msgs->countMessages() . " comment(s).";
 }
@@ -1154,7 +1154,7 @@ $msg = $msgs->add('Bitte nicht verrechnen.', internal: true);
 
 > **API limitation:** `DocBeeDocumentMessage` supports only GET (list/single) and POST (add).
 > `update()` and `delete()` inherited from `AbstractResource` are **not available** on this
-> endpoint — calling them results in HTTP 404 or 405.  Use `TicketMessageResource` if full
+> endpoint, calling them results in HTTP 404 or 405.  Use `TicketMessageResource` if full
 > CRUD is required.
 
 > **Note:** There is no message/comment endpoint for document tasks
@@ -1224,11 +1224,11 @@ WebhookValidator::validateType($payload['type']);
 handleWebhook($payload['type'], $payload);
 ```
 
-> ⚠ **Structure only — NOT authenticity.** Docbee provides no webhook signature/HMAC
-> mechanism, so the validator cannot verify that a request actually came from Docbee —
+> ⚠ **Structure only, NOT authenticity.** Docbee provides no webhook signature/HMAC
+> mechanism, so the validator cannot verify that a request actually came from Docbee,
 > anyone who knows your receiver URL can submit a valid-looking payload. Mitigations:
 > keep the receiver URL secret and unguessable (random token in the path), restrict by
-> source IP where possible, and treat payload content as untrusted — re-fetch the
+> source IP where possible, and treat payload content as untrusted, re-fetch the
 > referenced record via the API instead of trusting embedded data.
 
 ---
@@ -1333,7 +1333,7 @@ $customer = $client->customers()->find(42);
 echo $customer->getName();
 echo $customer->getCustomerId();
 
-// Update — pass a data array to update()
+// Update, pass a data array to update()
 $updated = $client->customers()->update(42, [
     'info' => 'Updated via API',
 ]);
@@ -1379,7 +1379,7 @@ php bin/check-api-compat.php --save-snapshot \
 
 ### PHPUnit integration
 
-The compatibility check also runs as part of the test suite (`ApiCompatibilityTest`).  If the API is unreachable the test is **skipped**; if differences are found it is marked **incomplete** — never failed — so a spec drift does not break the build.
+The compatibility check also runs as part of the test suite (`ApiCompatibilityTest`).  If the API is unreachable the test is **skipped**; if differences are found it is marked **incomplete** (never failed) so a spec drift does not break the build.
 
 ### Configuration
 
@@ -1390,7 +1390,7 @@ The spec URL and all paths are configured in `config/api-compat.php`.  This file
 ## Development
 
 **PHP 8.3+ is required** (the library uses typed class constants and `#[\Override]`).
-Note that a default XAMPP/PHP 8.2 will refuse to install the dev dependencies — use a
+Note that a default XAMPP/PHP 8.2 will refuse to install the dev dependencies, use a
 PHP 8.3 or 8.4 binary.
 
 `composer.lock` is intentionally **not** committed (this is a library). Use
@@ -1407,7 +1407,7 @@ composer analyse    # PHPStan level 8 (config in phpstan.neon, no baseline)
 `.github/workflows/ci.yml` runs on every push and pull request to `main` / `DocbeeAPIv2`:
 the **unit suite** and **PHPStan level 8** on **PHP 8.3 and 8.4**. The build fails on any
 test failure or new static-analysis error. Integration tests are **not** run in CI (they
-require live credentials) — run them locally as described below.
+require live credentials): run them locally as described below.
 
 ## Testing
 
@@ -1439,10 +1439,10 @@ php vendor/bin/phpunit --testsuite Integration --testdox
 
 **Behaviour:**
 
-- If `tests/.env.test` is missing or `DOCBEE_TENANT` / `DOCBEE_TOKEN` are not set, every integration test is **automatically skipped** — the regular unit tests are never affected.
+- If `tests/.env.test` is missing or `DOCBEE_TENANT` / `DOCBEE_TOKEN` are not set, every integration test is **automatically skipped**, the regular unit tests are never affected.
 - HTTP 403 responses (feature not licensed or insufficient permissions) are converted to **skipped** tests.
 - HTTP 404 responses (optional module not installed on the tenant) are also **skipped**.
-- Only read-only (GET) calls are made — live data is never modified.
+- Only read-only (GET) calls are made, live data is never modified.
 - Optional env vars in `.env.test` unlock additional `find($id)` and sub-resource tests (see `tests/.env.test.example` for the full list).
 - `DOCBEE_TEST_PHONE`, `DOCBEE_TEST_PHONE_OTHER_FORMAT` and `DOCBEE_TEST_PHONE_BRACKET_FORMAT` enable the `findByPhone()` tests; set one number stored as `0...`, one stored as `+49...` and one stored as `+49 (0) ...` to cover all three stored formats.
 
@@ -1479,4 +1479,4 @@ composer analyse
 
 ## License
 
-Proprietary — © Miralsoft
+Proprietary, © Miralsoft

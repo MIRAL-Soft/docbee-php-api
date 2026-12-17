@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
  *
  * Verifies that the webhook type whitelist is enforced, that adversarial payloads
  * (injection attempts, malformed JSON, non-object JSON) are rejected with the
- * correct exception type (InvalidArgumentException — not TypeError or ParseError),
+ * correct exception type (InvalidArgumentException, not TypeError or ParseError),
  * and that all TYPE_* constants remain non-empty strings.
  */
 final class WebhookSecurityTest extends TestCase

@@ -82,7 +82,7 @@ final class CustomFieldResource extends AbstractResource
     // ── Internal helpers ──────────────────────────────────────────────────────
 
     /**
-     * Fields that must be requested explicitly — the default list response only
+     * Fields that must be requested explicitly, the default list response only
      * returns `id`, `name`, and `link`.
      */
     private const array DEFINITION_FIELDS = ['id', 'name', 'parentType', 'type'];
@@ -92,7 +92,7 @@ final class CustomFieldResource extends AbstractResource
     /**
      * Returns all custom-field definitions for a given parent type.
      *
-     * Uses the plain `parentType=<value>` parameter — the standard
+     * Uses the plain `parentType=<value>` parameter, the standard
      * `parentType-eq=<value>` operator form is silently ignored by the Docbee API
      * and returns all fields regardless of type.
      *
@@ -190,7 +190,7 @@ final class CustomFieldResource extends AbstractResource
      * Document templates share custom-field definitions AND the assignment list with
      * regular documents (`parentType = DOCBEE_DOCUMENT`).  The Docbee REST API does
      * not expose a `/docBeeDocumentTemplate/customFields` assignment endpoint (returns
-     * HTTP 400) — assigning the field to the `docBeeDocument` entity type is the
+     * HTTP 400): assigning the field to the `docBeeDocument` entity type is the
      * correct approach and is sufficient for CF values to be readable and writable on
      * templates.  This method is therefore an alias for {@see ensureAssignedToDocument()}.
      *
@@ -226,7 +226,7 @@ final class CustomFieldResource extends AbstractResource
         $ids     = array_map('intval', (array) ($current['customFields'] ?? []));
 
         if (in_array($fieldId, $ids, true)) {
-            return; // already assigned — nothing to write
+            return; // already assigned, nothing to write
         }
 
         $ids[] = $fieldId;

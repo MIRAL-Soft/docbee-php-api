@@ -31,7 +31,7 @@ final class CustomerObjectResource extends AbstractResource
     /**
      * Finds a customer object by its scan code (barcode/QR).
      *
-     * The scan code is URL-encoded — scan codes come from physical labels and
+     * The scan code is URL-encoded, scan codes come from physical labels and
      * must never be able to alter the request path or query.
      *
      * @return array<string, mixed>

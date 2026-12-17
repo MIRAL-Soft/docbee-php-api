@@ -70,7 +70,7 @@ final class ProtocolEntryResource extends AbstractResource
     /**
      * Find a protocol entry by its template placeholder name.
      *
-     * The name is URL-encoded — placeholder names are free text from templates
+     * The name is URL-encoded, placeholder names are free text from templates
      * and must not be able to alter the request path.
      *
      * @throws \InvalidArgumentException when $name is empty.
@@ -88,7 +88,7 @@ final class ProtocolEntryResource extends AbstractResource
     /**
      * Update a protocol entry by its template placeholder name.
      *
-     * The name is URL-encoded — this is a WRITE operation; an unencoded name
+     * The name is URL-encoded, this is a WRITE operation; an unencoded name
      * could redirect the PUT to a different endpoint entirely.
      *
      * @param array<string, mixed> $data

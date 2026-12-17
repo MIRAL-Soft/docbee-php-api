@@ -19,13 +19,13 @@ use miralsoft\docbee\api\DTO\WorkLogTemplateDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for DocBeeDocument sub-resources — read-only.
+ * Integration tests for DocBeeDocument sub-resources, read-only.
  *
  * All tests in this class require a parent document ID:
- *   DOCBEE_TEST_DOCUMENT_SUB_PARENT_ID — parent DocBeeDocument ID for most sub-resources
+ *   DOCBEE_TEST_DOCUMENT_SUB_PARENT_ID: parent DocBeeDocument ID for most sub-resources
  *
  * Task-level sub-sub-resources additionally require:
- *   DOCBEE_TEST_DOCUMENT_TASK_SUB_PARENT_ID — task ID within that document
+ *   DOCBEE_TEST_DOCUMENT_TASK_SUB_PARENT_ID: task ID within that document
  */
 final class DocBeeDocumentSubResourceIntegrationTest extends IntegrationTestCase
 {

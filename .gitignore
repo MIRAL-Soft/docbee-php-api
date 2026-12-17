@@ -1,7 +1,7 @@
 composer.phar
 /vendor/
 
-# Integration test credentials — never commit real tokens
+# Integration test credentials, never commit real tokens
 tests/.env.test
 
 # Commit your application's lock file https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control
@@ -541,7 +541,7 @@ local.properties
 !bin/
 !bin/**
 
-# Ad-hoc live-probe / diagnose scripts — they target real tenants and historically
+# Ad-hoc live-probe / diagnose scripts, they target real tenants and historically
 # contained credentials. Everything in scripts/ is ignored except the token-free
 # template (which loads tests/.env.test). The bin/diagnose-*.php rule comes AFTER
 # the !bin/** re-include above so it wins (last matching rule applies).

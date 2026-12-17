@@ -27,7 +27,7 @@ final class SelectionValueResource extends AbstractResource
     /**
      * Finds a selection value by its scan code (barcode/QR).
      *
-     * The scan code is URL-encoded — scan codes come from physical labels and
+     * The scan code is URL-encoded, scan codes come from physical labels and
      * must never be able to alter the request path or query.
      *
      * @throws \InvalidArgumentException when $scanCode is empty.

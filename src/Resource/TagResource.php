@@ -21,7 +21,7 @@ final class TagResource extends AbstractResource
     /**
      * Finds a tag by its exact name.
      *
-     * The Docbee API does not honour `name-eq=` on this endpoint — it is silently
+     * The Docbee API does not honour `name-eq=` on this endpoint, it is silently
      * ignored and returns the unfiltered list.  This method performs a cursor scan
      * (typically 1 page for tenants with ≤ 100 tags) and applies an exact
      * client-side match.

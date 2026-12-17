@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
  * Background: The Docbee API list endpoint returns a smaller default field set than the
  * single-record endpoint.  Without `$defaultListFields`, calling `findModifiedSince()`
  * on DocumentResource returns DTOs where `getModified()`, `getTicket()`, `getApproved()`
- * etc. are all null — causing delta-sync logic to silently skip every record.
+ * etc. are all null, causing delta-sync logic to silently skip every record.
  * (Live-verified bug, pcs tenant, 2026-05-27.)
  */
 final class DefaultListFieldsTest extends TestCase

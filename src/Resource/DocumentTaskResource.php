@@ -24,7 +24,7 @@ final class DocumentTaskResource extends AbstractResource
      * (POST /docBeeDocumentTask returns HTTP 500). Tasks must be created via the
      * sub-resource endpoint POST /docBeeDocument/{id}/task.
      *
-     * @throws \LogicException always — use $client->docBeeDocumentTasks(int $documentId)->create([...]) instead.
+     * @throws \LogicException always, use $client->docBeeDocumentTasks(int $documentId)->create([...]) instead.
      */
     public function create(array $data): AbstractDTO
     {

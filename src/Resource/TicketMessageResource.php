@@ -18,7 +18,7 @@ use miralsoft\docbee\api\DTO\TicketMessageDTO;
  * ```php
  * // Check whether a ticket has any comments (e.g. to protect it from cleanup)
  * if ($client->ticketMessages($ticketId)->hasMessages()) {
- *     // ticket has activity — do not clean up
+ *     // ticket has activity, do not clean up
  * }
  *
  * // List all comments

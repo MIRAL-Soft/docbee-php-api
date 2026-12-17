@@ -55,7 +55,7 @@ final class DocumentTagsTest extends TestCase
         $http = $this->createMock(HttpClientInterface::class);
         // read current tags
         $http->method('get')->willReturn(['id' => 5, 'tags' => [37]]);
-        // write merged list — existing tag preserved, new one appended
+        // write merged list, existing tag preserved, new one appended
         $http->expects($this->once())
              ->method('put')
              ->with('docBeeDocument/5', ['tags' => [37, 50]])

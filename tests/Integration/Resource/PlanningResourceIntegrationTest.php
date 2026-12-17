@@ -18,17 +18,17 @@ use miralsoft\docbee\api\DTO\TaskTemplateDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for planning resources — read-only.
+ * Integration tests for planning resources, read-only.
  *
  * Optional env vars:
- *   DOCBEE_TEST_CONTINGENT_ID                    — enables find($id) for Contingent
- *   DOCBEE_TEST_COST_ESTIMATION_ID               — enables find($id) for CostEstimation
- *   DOCBEE_TEST_COST_ESTIMATION_TEMPLATE_ID      — enables find($id) for CostEstimationTemplate
- *   DOCBEE_TEST_DASHBOARD_ID                     — enables find($id) for Dashboard
- *   DOCBEE_TEST_CONTINGENT_ELEMENTS_PARENT_ID    — enables contingentElements/Items/Recurrences sub-tests
- *   DOCBEE_TEST_COST_ESTIMATION_TASKS_PARENT_ID  — enables costEstimationTasks sub-tests
- *   DOCBEE_TEST_COST_ESTIMATION_TASK_TEMPLATES_PARENT_ID — enables costEstimationTaskTemplates sub-tests
- *   DOCBEE_TEST_DASHBOARD_WIDGETS_PARENT_ID      — enables dashboardWidgets sub-tests
+ *   DOCBEE_TEST_CONTINGENT_ID                   : enables find($id) for Contingent
+ *   DOCBEE_TEST_COST_ESTIMATION_ID              : enables find($id) for CostEstimation
+ *   DOCBEE_TEST_COST_ESTIMATION_TEMPLATE_ID     : enables find($id) for CostEstimationTemplate
+ *   DOCBEE_TEST_DASHBOARD_ID                    : enables find($id) for Dashboard
+ *   DOCBEE_TEST_CONTINGENT_ELEMENTS_PARENT_ID   : enables contingentElements/Items/Recurrences sub-tests
+ *   DOCBEE_TEST_COST_ESTIMATION_TASKS_PARENT_ID : enables costEstimationTasks sub-tests
+ *   DOCBEE_TEST_COST_ESTIMATION_TASK_TEMPLATES_PARENT_ID: enables costEstimationTaskTemplates sub-tests
+ *   DOCBEE_TEST_DASHBOARD_WIDGETS_PARENT_ID     : enables dashboardWidgets sub-tests
  */
 final class PlanningResourceIntegrationTest extends IntegrationTestCase
 {

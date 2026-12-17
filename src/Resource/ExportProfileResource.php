@@ -31,7 +31,7 @@ final class ExportProfileResource extends AbstractResource
     /** @return list<array<string, mixed>> */
     public function getFieldDomainPropertyDataFormatters(): array    { return $this->http->get("{$this->endpoint}/fieldDomainPropertyDataFormatter")['fieldDomainPropertyDataFormatter'] ?? []; }
 
-    // By-ID lookup methods (spec uses ${id} notation — treated as standard {id})
+    // By-ID lookup methods (spec uses ${id} notation, treated as standard {id})
     /** @return array<string, mixed> */
     public function getExportEncoding(int $id): array                        { return $this->http->get("{$this->endpoint}/exportEncoding/{$id}"); }
     /** @return array<string, mixed> */

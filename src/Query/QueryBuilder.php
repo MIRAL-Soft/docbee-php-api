@@ -35,7 +35,7 @@ final class QueryBuilder
      * - `/docBeeDocument`   – honours up to at least 500 per page.
      *
      * This constant governs {@see limit()} which is used by `list()`.  For cursor-based
-     * pagination use {@see pageSize()} instead — it bypasses this cap and lets each
+     * pagination use {@see pageSize()} instead, it bypasses this cap and lets each
      * resource set its own endpoint-appropriate page size.
      */
     private const MAX_LIMIT = 100;
@@ -52,7 +52,7 @@ final class QueryBuilder
     /**
      * Per-page size used by {@see AbstractResource::cursor()} when set.
      * Null means "use the resource's $defaultPageSize".
-     * NOT capped by MAX_LIMIT — endpoint-specific limits are the caller's responsibility.
+     * NOT capped by MAX_LIMIT: endpoint-specific limits are the caller's responsibility.
      */
     private ?int $pageSize = null;
 
@@ -159,7 +159,7 @@ final class QueryBuilder
     // -------------------------------------------------------------------------
 
     /**
-     * Adds a query parameter with a plain key — no operator suffix is appended.
+     * Adds a query parameter with a plain key, no operator suffix is appended.
      *
      * Most Docbee API filters follow the `field-eq=value` convention handled by
      * {@see filterEq()} and friends.  A small number of endpoints accept the field
@@ -183,7 +183,7 @@ final class QueryBuilder
      *
      * The Docbee API applies the search string across multiple fields at once.
      * For the `/customer` endpoint it matches against the customer's **name**
-     * and the **customer number** displayed in the Docbee UI — making this the
+     * and the **customer number** displayed in the Docbee UI, making this the
      * correct way to look up a customer when you only know the UI number.
      *
      * Example:
@@ -209,8 +209,8 @@ final class QueryBuilder
      * Maps to the `changedSince` query parameter.
      *
      * @note The Docbee API requires the exact format `YYYY-MM-DDTHH:mm:ss.mmmZ`
-     *       (ISO 8601 UTC with millisecond precision).  Any other format — plain
-     *       ISO without timezone, epoch milliseconds, date-only — yields HTTP 400
+     *       (ISO 8601 UTC with millisecond precision).  Any other format, plain
+     *       ISO without timezone, epoch milliseconds, date-only, yields HTTP 400
      *       with "changedSince has invalid date format".  The value is converted
      *       to UTC and the `.000Z` suffix appended automatically; the caller may
      *       pass a DateTime in any timezone.
@@ -225,7 +225,7 @@ final class QueryBuilder
      * Filters for records created after the given date/time.
      * Maps to the `createdSince` query parameter.
      *
-     * @note See {@see modifiedSince()} — the same date-format requirement applies.
+     * @note See {@see modifiedSince()}, the same date-format requirement applies.
      */
     public function createdSince(DateTimeInterface $since): self
     {
@@ -237,7 +237,7 @@ final class QueryBuilder
      * Formats a date as the UTC timestamp string the Docbee API expects.
      *
      * The previous implementation formatted the clock time of the DateTime's OWN
-     * timezone but declared it as UTC (`…Z`) — a `new DateTimeImmutable('-1 hour')`
+     * timezone but declared it as UTC (`…Z`): a `new DateTimeImmutable('-1 hour')`
      * on a Europe/Berlin server shifted the delta-sync window by 1–2 hours and
      * silently missed recently-changed records.  The value is now converted to UTC
      * before formatting.
@@ -357,7 +357,7 @@ final class QueryBuilder
      */
     public function pageSize(int $size): self
     {
-        // Intentionally NOT capped at MAX_LIMIT — endpoints like /docBeeDocument accept
+        // Intentionally NOT capped at MAX_LIMIT: endpoints like /docBeeDocument accept
         // 500+ records per page.  /invoice caps at 100 server-side (live-verified).
         // The resource is responsible for choosing an appropriate page size.
         $this->pageSize = max(1, $size);
@@ -414,7 +414,7 @@ final class QueryBuilder
      * can benefit from fewer round trips without the {@see MAX_LIMIT} cap of
      * {@see limit()} interfering.
      *
-     * Do **not** call this method directly — use {@see pageSize()} in your QueryBuilder
+     * Do **not** call this method directly, use {@see pageSize()} in your QueryBuilder
      * and let `cursor()` pick it up automatically.
      *
      * @internal

@@ -12,12 +12,12 @@ use miralsoft\docbee\api\DTO\PdfLayoutDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for finance and output resources — read-only.
+ * Integration tests for finance and output resources, read-only.
  *
  * Optional env vars:
- *   DOCBEE_TEST_EXPORT_PROFILE_ID            — enables find($id) for ExportProfile
- *   DOCBEE_TEST_PAYMENT_PROFILE_ID           — enables find($id) for PaymentProfile
- *   DOCBEE_TEST_PAYMENT_PROFILE_MAPPINGS_PARENT_ID — enables paymentProfileMappings sub-tests
+ *   DOCBEE_TEST_EXPORT_PROFILE_ID           : enables find($id) for ExportProfile
+ *   DOCBEE_TEST_PAYMENT_PROFILE_ID          : enables find($id) for PaymentProfile
+ *   DOCBEE_TEST_PAYMENT_PROFILE_MAPPINGS_PARENT_ID: enables paymentProfileMappings sub-tests
  */
 final class FinanceResourceIntegrationTest extends IntegrationTestCase
 {

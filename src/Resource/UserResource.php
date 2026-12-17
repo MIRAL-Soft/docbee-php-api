@@ -73,7 +73,7 @@ final class UserResource extends AbstractResource
     }
 
     /**
-     * @deprecated Misleading name — this method has always called `PUT user/{id}/reset2FA`
+     * @deprecated Misleading name, this method has always called `PUT user/{id}/reset2FA`
      *             and therefore resets **two-factor authentication**, NOT the password.
      *             Use {@see reset2FA()} for the identical behaviour, or
      *             {@see changePassword()} to actually change a user's password
@@ -93,7 +93,7 @@ final class UserResource extends AbstractResource
     /**
      * Find user by email address via API endpoint.
      *
-     * The email is URL-encoded — emails legitimately contain `+` and other
+     * The email is URL-encoded, emails legitimately contain `+` and other
      * URL-significant characters that must not alter the request path.
      *
      * @throws \InvalidArgumentException when $email is empty.

@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
  * Unit tests for {@see ProtocolResource::preview()}.
  *
  * The /protocol/{id}/preview endpoint returns a binary PDF (application/pdf), so the
- * method must use getRaw() — NOT the JSON-parsing get(), which would corrupt or crash
+ * method must use getRaw(): NOT the JSON-parsing get(), which would corrupt or crash
  * on binary content.
  */
 final class ProtocolPreviewTest extends TestCase

@@ -42,7 +42,7 @@ use miralsoft\docbee\api\Query\QueryBuilder;
  * they resolve each document's ticket, then query invoices by ticket server-side.
  *
  * Measured on the pcs tenant (≈ 3 829 invoices): resolving 3 documents dropped from
- * **13 504 ms** (full scan) to **150 ms** (ticket filter) — a 90× speed-up, identical result.
+ * **13 504 ms** (full scan) to **150 ms** (ticket filter): a 90× speed-up, identical result.
  *
  * @extends AbstractResource<InvoiceDTO>
  */
@@ -62,7 +62,7 @@ final class InvoiceResource extends AbstractResource
     protected array $findFields = ['id', 'docBeeDocument', 'agreementInvoice', 'status', 'invoiceNumber', 'billable'];
 
     /**
-     * Same as `$findFields` — ensures list/cursor/findModifiedSince/findCreatedSince
+     * Same as `$findFields`: ensures list/cursor/findModifiedSince/findCreatedSince
      * return DTOs that are as fully populated as a `find($id)` call.
      *
      * @var array<string>
@@ -72,7 +72,7 @@ final class InvoiceResource extends AbstractResource
     /**
      * Returns all Invoice records linked to a given ticket (fast server-side filter).
      *
-     * Uses the documented `ticketIds` query parameter — no full-collection scan.
+     * Uses the documented `ticketIds` query parameter, no full-collection scan.
      * Because each Invoice inherits its document's ticket, this returns one Invoice per
      * billable document on the ticket (typically a handful).  Live-measured at ~70 ms
      * regardless of tenant size.
@@ -124,7 +124,7 @@ final class InvoiceResource extends AbstractResource
      * Returns the Invoice record for a given document ID, or null when none exists.
      *
      * **Fast path (default):** resolves the document's ticket, then locates the invoice
-     * via the server-side `ticketIds` filter — no full scan.  Live-measured at ~150 ms
+     * via the server-side `ticketIds` filter, no full scan.  Live-measured at ~150 ms
      * even on a tenant with thousands of invoices.
      *
      * Pass `$ticketId` directly when you already know the document's ticket to skip the
@@ -283,7 +283,7 @@ final class InvoiceResource extends AbstractResource
 
         // /invoice silently returns 0 items for limit > 100 (live-verified 2026-05-23).
         $safePageSize = min($query?->getPageSize() ?? 100, 100);
-        // Clone before mutating — the caller's builder must not be modified.
+        // Clone before mutating, the caller's builder must not be modified.
         $q = ($query !== null ? clone $query : QueryBuilder::new())
             ->fields(['id', 'docBeeDocument', 'status', 'invoiceNumber', 'billable', 'agreementInvoice'])
             ->pageSize($safePageSize);

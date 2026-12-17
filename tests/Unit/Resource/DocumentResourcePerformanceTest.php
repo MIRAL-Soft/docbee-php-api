@@ -111,7 +111,7 @@ final class DocumentResourcePerformanceTest extends TestCase
     public function testCursorWithCustomFieldsRequestsDotNotationFields(): void
     {
         // Must use ?fields=id,customFields.id,customFields.value
-        // so that the list response already contains custom field values —
+        // so that the list response already contains custom field values,
         // avoiding one getCustomFieldValues() call per document.
         $captured = [];
         $this->http

@@ -72,7 +72,7 @@ final class EndpointCoverage
 {
     /** @var list<string> */
     public array $implemented = [];
-    /** @var list<string> kept for backward compatibility — union of all three missing categories */
+    /** @var list<string> kept for backward compatibility, union of all three missing categories */
     public array $notImplemented = [];
 
     /** @var list<array{path:string, methods:list<string>}> No Resource class for this top-level entity */
@@ -666,7 +666,7 @@ final class ApiCompatChecker
                 );
             }
         } catch (\Throwable) {
-            // Reflection failure — return empty; the caller will handle it
+            // Reflection failure, return empty; the caller will handle it
         }
 
         return $fields;
@@ -1033,7 +1033,7 @@ final class ApiCompatChecker
                 ];
             }
 
-            // Type mismatch (loose comparison — only flags obvious mismatches)
+            // Type mismatch (loose comparison, only flags obvious mismatches)
             $specPhpType = $this->specTypeToPHP($specField->specType, $specField->specRef);
             if ($specPhpType !== null && !$this->typesAreCompatible($specPhpType, $dtoField->phpType)) {
                 $report->typeMismatches[] = [
@@ -1066,13 +1066,13 @@ final class ApiCompatChecker
                 continue;
             }
 
-            // If this top-level field has a typed nested DTO, skip the INFO note —
+            // If this top-level field has a typed nested DTO, skip the INFO note,
             // recursive comparison is handled below.
             if (isset($typedNestedFields[$topLevel])) {
                 continue;
             }
 
-            // DTO has the field but as a flat type — this is informational
+            // DTO has the field but as a flat type, this is informational
             $report->nestedObjects[] = $specField;
         }
 
@@ -1214,9 +1214,9 @@ final class ApiCompatChecker
         $resources = $this->discoverResourceClasses();
 
         // Build a set of normalised endpoint patterns from resources.
-        // Resource endpoints may include a "v1/" prefix (e.g. "v1/agreement") — strip it
+        // Resource endpoints may include a "v1/" prefix (e.g. "v1/agreement"): strip it
         // to match the normalised spec paths.
-        // Sub-resources store endpoints like "agreement/42/component" — normalise to
+        // Sub-resources store endpoints like "agreement/42/component", normalise to
         // "agreement/*/component".
         // Additionally, each resource's method bodies are scanned for explicit
         // $this->http->*() calls so that action methods (export, getCustomFields, …)
@@ -1267,7 +1267,7 @@ final class ApiCompatChecker
 
         $specPaths = $spec['paths'] ?? [];
 
-        // Normalise spec paths — strip known API version prefixes so that
+        // Normalise spec paths, strip known API version prefixes so that
         // the path "v1/customer" matches a resource with endpoint "customer".
         // Known prefixes (tried in order, most specific first):
         $pathPrefixes = ['/restApi/v1/', '/api/v1/', '/v1/', '/'];
@@ -1339,7 +1339,7 @@ final class ApiCompatChecker
                 continue;
             }
 
-            // Not covered — categorise
+            // Not covered, categorise
             $coverage->notImplemented[] = $relative;
 
             $segments  = explode('/', $normalised);
@@ -1533,7 +1533,7 @@ function formatTextReport(CompatReport $report): string
         $out[] = "  {$shortName}  {$schemaLabel}";
 
         if ($r->missingFields !== []) {
-            $out[] = "    MISSING in DTO (" . count($r->missingFields) . " fields — present in spec):";
+            $out[] = "    MISSING in DTO (" . count($r->missingFields) . " fields, present in spec):";
             foreach ($r->missingFields as $f) {
                 $ro  = $f->specReadOnly  ? ' [readOnly]'  : '';
                 $dep = $f->specDeprecated ? ' [deprecated]' : '';
@@ -1542,7 +1542,7 @@ function formatTextReport(CompatReport $report): string
             }
         }
         if ($r->extraFields !== []) {
-            $out[] = "    EXTRA in DTO (" . count($r->extraFields) . " fields — not in spec, possibly deprecated):";
+            $out[] = "    EXTRA in DTO (" . count($r->extraFields) . " fields, not in spec, possibly deprecated):";
             foreach ($r->extraFields as $f) {
                 $out[] = "      + {$f->name} ({$f->phpType})";
             }
@@ -1569,7 +1569,7 @@ function formatTextReport(CompatReport $report): string
             }
         }
         if ($r->nestedObjects !== []) {
-            $out[] = "    INFO — Nested sub-fields in spec (stored flat in DTO, " . count($r->nestedObjects) . "):";
+            $out[] = "    INFO: Nested sub-fields in spec (stored flat in DTO, " . count($r->nestedObjects) . "):";
             foreach (array_slice($r->nestedObjects, 0, 10) as $f) {
                 $out[] = "      · {$f->name}";
             }
@@ -1586,10 +1586,10 @@ function formatTextReport(CompatReport $report): string
                     || !empty($nr->readonlyMismatches) || !empty($nr->typeMismatches);
                 $out[] = "    NESTED {$dtoClass} → {$schemaName} schema (field: {$fieldName}[]):";
                 if (!$hasNestedIssues && $nr->deprecatedFields === [] && $nr->nestedObjects === [] && $nr->nestedDtoResults === []) {
-                    $out[] = "      (OK — nested DTO matches spec schema)";
+                    $out[] = "      (OK, nested DTO matches spec schema)";
                 }
                 if ($nr->missingFields !== []) {
-                    $out[] = "      MISSING in {$dtoClass} (" . count($nr->missingFields) . " fields — present in spec):";
+                    $out[] = "      MISSING in {$dtoClass} (" . count($nr->missingFields) . " fields, present in spec):";
                     foreach ($nr->missingFields as $f) {
                         $ro   = $f->specReadOnly   ? ' [readOnly]'   : '';
                         $dep  = $f->specDeprecated ? ' [deprecated]' : '';
@@ -1598,7 +1598,7 @@ function formatTextReport(CompatReport $report): string
                     }
                 }
                 if ($nr->extraFields !== []) {
-                    $out[] = "      EXTRA in {$dtoClass} (" . count($nr->extraFields) . " fields — not in spec):";
+                    $out[] = "      EXTRA in {$dtoClass} (" . count($nr->extraFields) . " fields, not in spec):";
                     foreach ($nr->extraFields as $f) {
                         $out[] = "        + {$f->name} ({$f->phpType})";
                     }
@@ -1624,7 +1624,7 @@ function formatTextReport(CompatReport $report): string
                     }
                 }
                 if ($nr->nestedObjects !== []) {
-                    $out[] = "      INFO — Nested sub-fields in spec (stored flat in {$dtoClass}, " . count($nr->nestedObjects) . "):";
+                    $out[] = "      INFO: Nested sub-fields in spec (stored flat in {$dtoClass}, " . count($nr->nestedObjects) . "):";
                     foreach (array_slice($nr->nestedObjects, 0, 5) as $f) {
                         $out[] = "        · {$f->name}";
                     }
@@ -1751,8 +1751,8 @@ function formatTextReport(CompatReport $report): string
 
     $out[] = '';
     $out[] = $hasIssues
-        ? '  STATUS: Issues found — see sections above for details.'
-        : '  STATUS: OK — implementation matches the spec.';
+        ? '  STATUS: Issues found, see sections above for details.'
+        : '  STATUS: OK, implementation matches the spec.';
     $out[] = $sep;
 
     return implode(PHP_EOL, $out) . PHP_EOL;

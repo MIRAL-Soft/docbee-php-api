@@ -17,11 +17,11 @@ use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
  * **Docbee filter quirks (confirmed by live tests):**
  *
  * - No filter parameter works server-side on this endpoint: `name-eq=`, `name=`,
- *   `number-eq=`, and `number=` are all silently ignored — the API always returns
+ *   `number-eq=`, and `number=` are all silently ignored, the API always returns
  *   the unfiltered list.  `findByName()` and `findByNumber()` therefore perform a
  *   paginated cursor scan with an exact client-side match.
  *
- * - The `number` field is NOT included in the default list response — calling
+ * - The `number` field is NOT included in the default list response, calling
  *   `list()` / `listAll()` / `cursor()` without an explicit `fields()` yields
  *   DTOs where `getNumber()` returns `null`.  Request it explicitly:
  *   `QueryBuilder::new()->fields(['id', 'name', 'number', 'deactivated'])`.
@@ -42,7 +42,7 @@ final class ServiceTypeResource extends AbstractResource
      * Finds a service type by its exact name.
      *
      * The Docbee API does not honour any server-side filter on the `/serviceType`
-     * endpoint — `name-eq=` and `name=` are both silently ignored.  This method
+     * endpoint, `name-eq=` and `name=` are both silently ignored.  This method
      * therefore performs a paginated cursor scan and applies an exact client-side
      * match.  For a typical tenant with ≤ 200 service types this takes ~2 API calls.
      *
@@ -68,7 +68,7 @@ final class ServiceTypeResource extends AbstractResource
      * Finds a service type by its number (external ERP article number).
      *
      * The Docbee API does not honour any server-side filter on the `/serviceType`
-     * endpoint — `number-eq=` and `number=` are both silently ignored, and the
+     * endpoint, `number-eq=` and `number=` are both silently ignored, and the
      * `number` field is excluded from the default list response.  This method
      * requests `fields=id,name,number,deactivated` explicitly and performs a
      * paginated cursor scan with an exact client-side match.
@@ -94,7 +94,7 @@ final class ServiceTypeResource extends AbstractResource
     /**
      * @inheritDoc
      *
-     * **Docbee API limitation:** `DELETE /serviceType/{id}` always returns HTTP 403 —
+     * **Docbee API limitation:** `DELETE /serviceType/{id}` always returns HTTP 403,
      * service types cannot be deleted via the REST API regardless of token permissions.
      * This method will throw {@see \miralsoft\docbee\api\Exception\AuthenticationException}.
      * Use `update($id, ['deactivated' => true])` to deactivate a service type instead.

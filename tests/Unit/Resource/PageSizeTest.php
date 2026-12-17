@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
  *
  * Background: DEFAULT_PAGE_SIZE was raised from 50 → 100 (2026-05-23).
  * The /invoice endpoint silently returns 0 items for limit > 100, while
- * /docBeeDocument supports up to 500 per page — hence DocumentResource
+ * /docBeeDocument supports up to 500 per page, hence DocumentResource
  * overrides $defaultPageSize = 500 and InvoiceResource keeps 100.
  *
  * cursor() now uses QueryBuilder::buildForPage() instead of the clamped

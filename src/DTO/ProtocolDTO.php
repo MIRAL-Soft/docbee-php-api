@@ -114,7 +114,7 @@ final class ProtocolDTO extends AbstractDTO
     public function toArray(): array
     {
         return array_filter([
-            // `protocolTemplate` is required by NewProtocol — without it
+            // `protocolTemplate` is required by NewProtocol, without it
             // create($dto->toArray()) could never produce a valid payload.
             'protocolTemplate' => $this->protocolTemplate,
             'confidentialTag' => $this->confidentialTag,

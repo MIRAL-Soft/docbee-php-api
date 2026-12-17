@@ -24,7 +24,7 @@ use miralsoft\docbee\api\Query\QueryBuilder;
  * // Check whether a customer already exists in Docbee (returns null if absent)
  * $customer = $resource->findOneByCustomerId('K-10042');
  * if ($customer !== null) {
- *     // already imported — use $customer->getId() for API relations
+ *     // already imported, use $customer->getId() for API relations
  * }
  *
  * // Delta-sync: all customers changed in the last hour
@@ -47,7 +47,7 @@ final class CustomerResource extends AbstractResource
      * Finds a customer by their ERP customer ID (e.g. "K-10042" or "12355").
      *
      * The Docbee API does not honour any `customerId=` or `customerId-eq=` filter
-     * parameter — both forms are silently ignored and the unfiltered list is returned.
+     * parameter, both forms are silently ignored and the unfiltered list is returned.
      * This method performs a paginated cursor scan with `fields=id,customerId` and
      * applies an exact client-side match.
      *
@@ -78,7 +78,7 @@ final class CustomerResource extends AbstractResource
      * Finds a customer by their ERP customer ID, returning null if not found.
      *
      * Use this instead of {@see findByCustomerId()} when checking whether a
-     * customer already exists in Docbee — for example, during an import from an
+     * customer already exists in Docbee, for example, during an import from an
      * external ERP system where the customer may or may not have been created yet.
      *
      * See {@see findByCustomerId()} for performance notes.
@@ -99,7 +99,7 @@ final class CustomerResource extends AbstractResource
     /**
      * Finds customers whose name contains the given string (case-insensitive).
      *
-     * @deprecated Use {@see search()} instead — it matches both name and customer number
+     * @deprecated Use {@see search()} instead, it matches both name and customer number
      *             and uses the native Docbee `search` parameter.
      * @return list<CustomerDTO>
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException

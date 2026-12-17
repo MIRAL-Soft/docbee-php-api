@@ -22,14 +22,14 @@ use miralsoft\docbee\api\DTO\TableConfigStorageDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for configuration and profile resources — read-only.
+ * Integration tests for configuration and profile resources, read-only.
  *
  * Optional env vars:
- *   DOCBEE_TEST_PRESET_PROFILE_ID        — enables find($id) for PresetProfile
- *   DOCBEE_TEST_SLA_PROFILE_ID           — enables find($id) for SlaProfile
- *   DOCBEE_TEST_PRESET_VALUES_PARENT_ID      — enables presetValues sub-tests
- *   DOCBEE_TEST_SELECTION_VALUES_PARENT_ID   — enables selectionValues sub-tests
- *   DOCBEE_TEST_SLA_PROFILE_SUB_PARENT_ID    — enables slaProfileSpecializations/WorkingHours sub-tests
+ *   DOCBEE_TEST_PRESET_PROFILE_ID       : enables find($id) for PresetProfile
+ *   DOCBEE_TEST_SLA_PROFILE_ID          : enables find($id) for SlaProfile
+ *   DOCBEE_TEST_PRESET_VALUES_PARENT_ID     : enables presetValues sub-tests
+ *   DOCBEE_TEST_SELECTION_VALUES_PARENT_ID  : enables selectionValues sub-tests
+ *   DOCBEE_TEST_SLA_PROFILE_SUB_PARENT_ID   : enables slaProfileSpecializations/WorkingHours sub-tests
  */
 final class ConfigResourceIntegrationTest extends IntegrationTestCase
 {

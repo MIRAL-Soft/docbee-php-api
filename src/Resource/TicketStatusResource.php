@@ -18,7 +18,7 @@ use miralsoft\docbee\api\Query\QueryBuilder;
  * - `name-eq=` is silently ignored on this endpoint.  {@see findByName()} uses a
  *   cursor scan + client-side exact match.
  *
- * - `isClosed` is NOT a real API field — it does not appear in any response.
+ * - `isClosed` is NOT a real API field, it does not appear in any response.
  *   "Closed" statuses are identified by `behaviour === 'CLOSED'`.
  *   {@see findClosed()} requests `fields=id,name,behaviour` and filters client-side.
  */
@@ -40,7 +40,7 @@ final class TicketStatusResource extends AbstractResource
     /**
      * Finds a ticket status by its exact name.
      *
-     * The Docbee API does not honour `name-eq=` on this endpoint — it is silently
+     * The Docbee API does not honour `name-eq=` on this endpoint, it is silently
      * ignored and returns the unfiltered list.  This method performs a cursor scan
      * (typically 1 page for tenants with ≤ 100 statuses) and applies an exact
      * client-side match.
@@ -66,7 +66,7 @@ final class TicketStatusResource extends AbstractResource
     /**
      * Returns only statuses whose behaviour is {@see BEHAVIOUR_CLOSED}.
      *
-     * The field `isClosed` does not exist in the Docbee API — previously used
+     * The field `isClosed` does not exist in the Docbee API, previously used
      * `filterEq('isClosed', true)` was silently ignored (returned all statuses).
      * "Closed" is determined by `behaviour === 'CLOSED'`; this method requests
      * `fields=id,name,behaviour` and filters client-side.

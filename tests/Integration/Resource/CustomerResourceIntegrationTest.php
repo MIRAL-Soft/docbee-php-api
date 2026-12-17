@@ -14,16 +14,16 @@ use miralsoft\docbee\api\DTO\CustomerUserDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for customer-related resources — read-only.
+ * Integration tests for customer-related resources, read-only.
  *
  * Optional env vars (all accept the customer number displayed in the Docbee UI,
- * NOT the internal database ID — the tests resolve the display number to the
+ * NOT the internal database ID, the tests resolve the display number to the
  * internal ID automatically via CustomerResource::search()):
  *
- *   DOCBEE_TEST_CUSTOMER_ID              — customer number; enables find() test for Customer
- *   DOCBEE_TEST_CUSTOMER_FILTER_ID       — customer number; enables findByCustomer() filter
+ *   DOCBEE_TEST_CUSTOMER_ID             : customer number; enables find() test for Customer
+ *   DOCBEE_TEST_CUSTOMER_FILTER_ID      : customer number; enables findByCustomer() filter
  *                                          tests for CustomerContact and CustomerLocation
- *   DOCBEE_TEST_CUSTOMER_LOCATION_FILTER_ID — internal location ID; enables
+ *   DOCBEE_TEST_CUSTOMER_LOCATION_FILTER_ID: internal location ID; enables
  *                                          findByCustomerLocation() filter test
  */
 final class CustomerResourceIntegrationTest extends IntegrationTestCase
@@ -58,7 +58,7 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
     }
 
     /**
-     * Self-validating search test — no env var needed.
+     * Self-validating search test, no env var needed.
      *
      * Picks the first customer from the list, then searches by name to verify
      * that search() returns at least that customer (and only CustomerDTOs).
@@ -68,12 +68,12 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
         $page = $this->callApi(fn() => $this->client->customers()->list());
         $this->assertIsArray($page);
         if (empty($page)) {
-            $this->markTestSkipped('No customers in the system — cannot verify search.');
+            $this->markTestSkipped('No customers in the system, cannot verify search.');
         }
 
         $name = $page[0]->getName();
         if ($name === null) {
-            $this->markTestSkipped('First customer has no name — cannot verify search.');
+            $this->markTestSkipped('First customer has no name, cannot verify search.');
         }
 
         $results = $this->callApi(fn() => $this->client->customers()->search($name));
@@ -111,7 +111,7 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
     }
 
     /**
-     * Self-validating filter test — no env var needed.
+     * Self-validating filter test, no env var needed.
      *
      * Fetches the first page of all contacts, picks the customer ID of the
      * first entry (so we know at least one contact exists for that customer),
@@ -123,12 +123,12 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
         $page = $this->callApi(fn() => $this->client->customerContacts()->list());
         $this->assertIsArray($page);
         if (empty($page)) {
-            $this->markTestSkipped('No contacts in the system — cannot verify filter effectiveness.');
+            $this->markTestSkipped('No contacts in the system, cannot verify filter effectiveness.');
         }
 
         $customerId = $page[0]->getCustomer();
         if ($customerId === null) {
-            $this->markTestSkipped('First contact has no customer ID — cannot verify filter.');
+            $this->markTestSkipped('First contact has no customer ID, cannot verify filter.');
         }
 
         $filtered = $this->callApi(fn() => $this->client->customerContacts()->findByCustomer($customerId));
@@ -165,7 +165,7 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
         $result = $this->callApi(fn() => $this->client->customerContacts()->findByCustomer($internalId));
         $this->assertIsArray($result);
         if (empty($result)) {
-            $this->markTestSkipped("Customer number {$customerNumber} (ID {$internalId}) has no contacts — pick a different DOCBEE_TEST_CUSTOMER_FILTER_ID.");
+            $this->markTestSkipped("Customer number {$customerNumber} (ID {$internalId}) has no contacts, pick a different DOCBEE_TEST_CUSTOMER_FILTER_ID.");
         }
         foreach ($result as $contact) {
             $this->assertInstanceOf(CustomerContactDTO::class, $contact);
@@ -179,7 +179,7 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
 
     /**
      * Verifies that findByCustomerLocation() returns only contacts for the given
-     * customer location — i.e. the server-side filter is actually applied.
+     * customer location, i.e. the server-side filter is actually applied.
      */
     public function testCustomerContactFindByCustomerLocationReturnsOnlyMatchingContacts(): void
     {
@@ -190,7 +190,7 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
         $result = $this->callApi(fn() => $this->client->customerContacts()->findByCustomerLocation($locationId));
         $this->assertIsArray($result);
         if (empty($result)) {
-            $this->markTestSkipped("Location {$locationId} has no contacts — pick a different DOCBEE_TEST_CUSTOMER_LOCATION_FILTER_ID.");
+            $this->markTestSkipped("Location {$locationId} has no contacts, pick a different DOCBEE_TEST_CUSTOMER_LOCATION_FILTER_ID.");
         }
         foreach ($result as $contact) {
             $this->assertInstanceOf(CustomerContactDTO::class, $contact);
@@ -221,7 +221,7 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
 
     /**
      * Verifies that findByCustomer() returns only locations belonging to the given
-     * customer — i.e. the server-side filter is actually applied.
+     * customer, i.e. the server-side filter is actually applied.
      * Set DOCBEE_TEST_CUSTOMER_FILTER_ID to the customer number shown in the Docbee UI.
      */
     public function testCustomerLocationFindByCustomerReturnsOnlyMatchingLocations(): void
@@ -234,7 +234,7 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
         $result = $this->callApi(fn() => $this->client->customerLocations()->findByCustomer($internalId));
         $this->assertIsArray($result);
         if (empty($result)) {
-            $this->markTestSkipped("Customer number {$customerNumber} (ID {$internalId}) has no locations — pick a different DOCBEE_TEST_CUSTOMER_FILTER_ID.");
+            $this->markTestSkipped("Customer number {$customerNumber} (ID {$internalId}) has no locations, pick a different DOCBEE_TEST_CUSTOMER_FILTER_ID.");
         }
         foreach ($result as $location) {
             $this->assertInstanceOf(CustomerLocationDTO::class, $location);
@@ -328,7 +328,7 @@ final class CustomerResourceIntegrationTest extends IntegrationTestCase
 
         if (empty($matches)) {
             $this->markTestSkipped(
-                "Customer number \"{$customerNumber}\" not found — check DOCBEE_TEST_CUSTOMER_FILTER_ID in tests/.env.test."
+                "Customer number \"{$customerNumber}\" not found, check DOCBEE_TEST_CUSTOMER_FILTER_ID in tests/.env.test."
             );
         }
 

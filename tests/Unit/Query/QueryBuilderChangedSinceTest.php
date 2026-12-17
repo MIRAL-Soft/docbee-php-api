@@ -27,7 +27,7 @@ final class QueryBuilderChangedSinceTest extends TestCase
         $dt = new DateTimeImmutable('2026-05-18 10:30:00', new DateTimeZone('UTC'));
         $qs = QueryBuilder::new()->modifiedSince($dt)->build();
 
-        // Must contain .000Z suffix — plain ISO without milliseconds/Z yields HTTP 400
+        // Must contain .000Z suffix, plain ISO without milliseconds/Z yields HTTP 400
         $this->assertStringContainsString('changedSince=2026-05-18T10%3A30%3A00.000Z', $qs);
         $this->assertStringNotContainsString('changedSince=2026-05-18T10%3A30%3A00&', $qs);
     }
@@ -35,7 +35,7 @@ final class QueryBuilderChangedSinceTest extends TestCase
     public function testModifiedSinceConvertsLocalTimezoneToUtc(): void
     {
         // 15:45 Berlin summer time (UTC+2) == 13:45 UTC.
-        // The OLD behaviour emitted 15:45:30.000Z (local clock declared as UTC) —
+        // The OLD behaviour emitted 15:45:30.000Z (local clock declared as UTC),
         // shifting the delta window 2 h into the future and missing recent changes.
         $dt = new DateTimeImmutable('2026-05-18 15:45:30', new DateTimeZone('Europe/Berlin'));
         $qs = urldecode(QueryBuilder::new()->modifiedSince($dt)->build());

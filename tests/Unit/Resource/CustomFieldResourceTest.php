@@ -234,7 +234,7 @@ final class CustomFieldResourceTest extends TestCase
             ->with('docBeeDocument/customFields')
             ->willReturn(['customFields' => [10, 20, 30]]);
 
-        // Field 20 is already in the list — no PUT should happen.
+        // Field 20 is already in the list, no PUT should happen.
         $this->http->expects($this->never())->method('put');
 
         $this->resource->ensureAssignedToDocument(20);

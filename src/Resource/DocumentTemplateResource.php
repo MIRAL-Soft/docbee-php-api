@@ -44,7 +44,7 @@ final class DocumentTemplateResource extends AbstractResource
     /**
      * Finds a template by its exact name.
      *
-     * The Docbee API does not honour `name-eq=` on this endpoint — it is silently
+     * The Docbee API does not honour `name-eq=` on this endpoint, it is silently
      * ignored and returns the unfiltered list.  This method performs a paginated
      * cursor scan and applies an exact client-side match.
      *
@@ -93,7 +93,7 @@ final class DocumentTemplateResource extends AbstractResource
     /**
      * Returns all custom field values for a document template as a `fieldId => value` map.
      *
-     * Uses `?fields=customFields.id,customFields.value` dot-notation — required for
+     * Uses `?fields=customFields.id,customFields.value` dot-notation, required for
      * the Docbee API to return stored values rather than only field IDs.
      *
      * Returns an empty array when no custom fields have been set on the template.
@@ -195,7 +195,7 @@ final class DocumentTemplateResource extends AbstractResource
      *
      * Unlike a plain list, this requests `fields=id,customFields.id,customFields.value`
      * so that each template in the paginated response already carries its custom field
-     * data — avoiding N+1 individual fetches.
+     * data, avoiding N+1 individual fetches.
      *
      * ```php
      * foreach ($client->documentTemplates()->cursorWithCustomFields(205023) as $tmpl) {
@@ -219,7 +219,7 @@ final class DocumentTemplateResource extends AbstractResource
     /**
      * Finds document templates where the given custom field has the specified value.
      *
-     * The Docbee API does not support server-side custom field filters — this method
+     * The Docbee API does not support server-side custom field filters, this method
      * performs a paginated cursor scan scoped to the customer, fetching custom field
      * values inline per page (no N+1 overhead).
      *

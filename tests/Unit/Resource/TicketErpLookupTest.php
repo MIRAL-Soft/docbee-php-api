@@ -87,7 +87,7 @@ final class TicketErpLookupTest extends TestCase
     public function testFindByErpReferenceNumberReturnsEmptyWhenSearchHasNoTickets(): void
     {
         $calls = [];
-        // Global search with no match returns {} (no "tickets" key) — live-verified.
+        // Global search with no match returns {} (no "tickets" key): live-verified.
         $http  = $this->http(['search/' => []], $calls);
 
         $hits = (new TicketResource($http))->findByErpReferenceNumber('ZZZ-NONE');

@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * Template for ad-hoc live probes against a Docbee tenant.
  *
- * Credentials are loaded from tests/.env.test (DOCBEE_TENANT / DOCBEE_TOKEN) —
+ * Credentials are loaded from tests/.env.test (DOCBEE_TENANT / DOCBEE_TOKEN),
  * the same file the integration test suite uses. NEVER hard-code tokens in
  * probe scripts: everything in scripts/ except this template is gitignored,
  * but tokens on disk are still tokens.
@@ -25,7 +25,7 @@ use miralsoft\docbee\api\Config\DocbeeConfig;
 // ── Load tests/.env.test (same loader as tests/bootstrap.php) ────────────────
 $envFile = __DIR__ . '/../tests/.env.test';
 if (!is_file($envFile)) {
-    fwrite(STDERR, "tests/.env.test not found — create it with DOCBEE_TENANT and DOCBEE_TOKEN.\n");
+    fwrite(STDERR, "tests/.env.test not found, create it with DOCBEE_TENANT and DOCBEE_TOKEN.\n");
     exit(1);
 }
 foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {

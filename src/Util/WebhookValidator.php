@@ -10,7 +10,7 @@ use miralsoft\docbee\api\Resource\WebhookResource;
 /**
  * Validates incoming Docbee webhook payload data before processing.
  *
- * ⚠ **Structure only — NOT authenticity.** This validator checks that the payload
+ * ⚠ **Structure only, NOT authenticity.** This validator checks that the payload
  * is well-formed JSON with the expected fields. It does NOT verify that the request
  * actually came from Docbee: the Docbee API provides no signature/HMAC mechanism
  * for webhooks, so anyone who knows your receiver URL can submit a valid-looking
@@ -33,7 +33,7 @@ use miralsoft\docbee\api\Resource\WebhookResource;
  *     exit($e->getMessage());
  * }
  *
- * // Payload is structurally safe to process (authenticity NOT verified — see above)
+ * // Payload is structurally safe to process (authenticity NOT verified, see above)
  * processWebhook($payload);
  * ```
  */
@@ -56,7 +56,7 @@ final class WebhookValidator
         $required = ['type'];
         foreach ($required as $field) {
             // Use array_key_exists() to distinguish between a missing key and an
-            // explicit null value — isset() treats both identically.
+            // explicit null value, isset() treats both identically.
             if (!array_key_exists($field, $payload) || $payload[$field] === null || $payload[$field] === '') {
                 throw new InvalidArgumentException(
                     "Webhook payload is missing required field '{$field}'."
@@ -114,7 +114,7 @@ final class WebhookValidator
 
         $payload = json_decode($body, true);
 
-        // json_validate() only confirms the body is valid JSON — it does not
+        // json_validate() only confirms the body is valid JSON: it does not
         // guarantee a JSON object. Guard against scalars (e.g. "42", "null")
         // which would cause a TypeError in validate(?array).
         if (!is_array($payload)) {

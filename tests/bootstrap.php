@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * PHPUnit bootstrap file.
  *
- * Loads vendor autoload and — when present — reads tests/.env.test
+ * Loads vendor autoload and, when present, reads tests/.env.test
  * so that integration tests can access real API credentials without
  * committing sensitive data to version control.
  */

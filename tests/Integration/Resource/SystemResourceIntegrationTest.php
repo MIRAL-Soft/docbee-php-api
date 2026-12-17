@@ -19,13 +19,13 @@ use miralsoft\docbee\api\DTO\WorkPipeDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for system and automation resources — read-only.
+ * Integration tests for system and automation resources, read-only.
  *
  * Optional env vars:
- *   DOCBEE_TEST_DOC_BEE_SCRIPT_ID           — enables find($id) for DocBeeScript
- *   DOCBEE_TEST_RULE_ENGINE_ACTION_ID        — enables find($id) for RuleEngineAction
- *   DOCBEE_TEST_DOC_BEE_SCRIPT_PARAMS_PARENT_ID — enables docBeeScriptParameters sub-tests
- *   DOCBEE_TEST_RULE_ENGINE_SUB_PARENT_ID       — enables ruleEngineConditions/Reactions/Settings sub-tests
+ *   DOCBEE_TEST_DOC_BEE_SCRIPT_ID          : enables find($id) for DocBeeScript
+ *   DOCBEE_TEST_RULE_ENGINE_ACTION_ID       : enables find($id) for RuleEngineAction
+ *   DOCBEE_TEST_DOC_BEE_SCRIPT_PARAMS_PARENT_ID: enables docBeeScriptParameters sub-tests
+ *   DOCBEE_TEST_RULE_ENGINE_SUB_PARENT_ID      : enables ruleEngineConditions/Reactions/Settings sub-tests
  */
 final class SystemResourceIntegrationTest extends IntegrationTestCase
 {

@@ -49,7 +49,7 @@ final class CustomFieldValueDTO extends AbstractDTO
     #[\Override]
     public function toArray(): array
     {
-        // Write schema (UpdateCustomFieldValue / NewCustomFieldValue): {id, value} —
+        // Write schema (UpdateCustomFieldValue / NewCustomFieldValue): {id, value},
         // both required. `id` identifies WHICH custom field the value belongs to;
         // without it an update payload is invalid. `type` is read-only and not sent.
         // `value` is kept even when null (null clears the field).

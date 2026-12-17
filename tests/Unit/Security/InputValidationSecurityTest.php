@@ -74,7 +74,7 @@ final class InputValidationSecurityTest extends TestCase
 
     public function testTenantWithEncodedDotIsRejected(): void
     {
-        // URL-encoded dot — should be rejected because '%' is not alphanumeric
+        // URL-encoded dot, should be rejected because '%' is not alphanumeric
         $this->expectException(InvalidArgumentException::class);
         new DocbeeConfig(tenant: 'evil%2Ecom', token: 'tok');
     }

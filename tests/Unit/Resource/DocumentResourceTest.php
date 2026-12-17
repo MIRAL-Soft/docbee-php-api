@@ -228,7 +228,7 @@ final class DocumentResourceTest extends TestCase
             ->method('post')
             ->willReturnCallback(function (string $url, array $body): array {
                 $this->assertArrayNotHasKey('template', $body,
-                    "fromTemplate() must not send 'template' key — Docbee requires 'templateId'.");
+                    "fromTemplate() must not send 'template' key, Docbee requires 'templateId'.");
                 return ['id' => 1, 'name' => 'x'];
             });
 

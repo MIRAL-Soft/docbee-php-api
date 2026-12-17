@@ -111,7 +111,7 @@ new parameter is optional and named. Behaviour changes a consumer can notice:
 - The `find()` note in `AbstractResource` claimed `ticketStatus` is never returned by
   `GET /ticket/{id}`; it is, when requested explicitly (`fields=id,ticketStatus`).
 
-### Security & full-code review (2026-06) — consumer notes
+### Security & full-code review (2026-06): consumer notes
 
 A complete security/bug review of the library produced the fixes below.
 **There are no hard breaking changes for working consumer code**, but consumers
@@ -129,39 +129,39 @@ should be aware of these **behavioral changes**:
    empty strings** (`findByNumber('')`, `findByScanCode('')`, `ModuleResource::delete('')`, …)
    and URL-encode the value. Previously an empty string silently hit the collection endpoint.
 5. **`UserResource::resetPasswordForUser()` is deprecated** (it always reset 2FA, never
-   the password — the name was wrong). It still works identically but triggers
+   the password, the name was wrong). It still works identically but triggers
    `E_USER_DEPRECATED`; use `reset2FA()` or `changePassword()`.
 6. **Return types changed `array` → `string` on methods that previously always crashed**
    (they JSON-parsed binary responses): `FileResource::download()/show()`,
    `MisResource::get*ChartCsv()`. No working caller can be affected.
 7. **DTO getters for missing bool fields now return `null` instead of `false`** in 8 DTOs
    (Group, GroupStyle, EntryMapping, EntryStyle, Link, PriceCalculationBehavior,
-   ProtocolTemplateEntry, ProtocolTemplateType) — and the field is no longer written
+   ProtocolTemplateEntry, ProtocolTemplateType), and the field is no longer written
    as `false` on update when it was never present.
 8. **`CustomFieldValueDTO::toArray()` now emits `{id, value}`** (write schema) instead of
-   `{value, type}` — custom-field updates through parent DTOs now actually work.
+   `{value, type}`: custom-field updates through parent DTOs now actually work.
 9. **`toInt()`/`toFloat()` return `null` for non-numeric strings** instead of silently
    casting to 0.
 10. **Webhook payload validation is structure-only** (now documented prominently):
-    Docbee offers no signature/HMAC mechanism, so authenticity cannot be verified —
+    Docbee offers no signature/HMAC mechanism, so authenticity cannot be verified,
     keep receiver URLs secret and re-fetch referenced records instead of trusting
     payload content.
 
 ### Added
-- **Document tags — `DocBeeDocumentDTO::getTags()` + `DocumentResource::addTag()` / `removeTag()`.**
+- **Document tags, `DocBeeDocumentDTO::getTags()` + `DocumentResource::addTag()` / `removeTag()`.**
 
   Docbee documents carry a `tags` field (array of tag IDs, analogous to `TicketDTO.tags`).
   `DocBeeDocumentDTO` now parses it:
-  - `getTags(): ?list<int>` — the document's tag IDs (null when none).
+  - `getTags(): ?list<int>`: the document's tag IDs (null when none).
   - `fromArray()` reads `tags`; `toArray()` emits it (omitted when null).
   - `tags` added to `DocumentResource::$findFields` / `$defaultListFields`, so `find()`,
     `list()` and `findModifiedSince()` populate it by default.
 
   Convenience methods on `DocumentResource` (read-modify-write over the generic `update()`,
   so other tags are preserved; live-verified persistent + partial on the pcs tenant):
-  - `addTag(int $docId, int $tagId): void` — appends the tag if absent. **Idempotent** (no
+  - `addTag(int $docId, int $tagId): void`: appends the tag if absent. **Idempotent** (no
     request when already present).
-  - `removeTag(int $docId, int $tagId): void` — drops the tag if present. **Idempotent** (no
+  - `removeTag(int $docId, int $tagId): void`: drops the tag if present. **Idempotent** (no
     request when absent).
 
   ```php
@@ -173,14 +173,14 @@ should be aware of these **behavioral changes**:
   Non-breaking: the DTO constructor gains an optional trailing `?array $tags = null`
   parameter; existing positional callers are unaffected.
 
-  > Note: `DELETE /tag/{id}` is server-side 403 (tags cannot be deleted via the API) — out
+  > Note: `DELETE /tag/{id}` is server-side 403 (tags cannot be deleted via the API): out
   > of scope here, mentioned for awareness.
 
 ### Changed
-- **`TicketResource::findByErpReferenceNumber()` — ~3–4× faster via the global search endpoint.**
+- **`TicketResource::findByErpReferenceNumber()`: ~3–4× faster via the global search endpoint.**
 
   Previously issued a `/ticket?search=<value>` list request (~2.5–4.8 s on a 55 952-ticket
-  tenant — the `/ticket` full-text search is slow and does not warm up). It now uses the
+  tenant, the `/ticket` full-text search is slow and does not warm up). It now uses the
   global `GET /search/{value}` endpoint, which returns candidate **ticket IDs** in ~0.7 s,
   then fetches just those candidates via `GET /ticket?ids=…` and exact-matches client-side.
 
@@ -196,19 +196,19 @@ should be aware of these **behavioral changes**:
 
   **Why not a direct server-side filter?** There is none: `erpReferenceNumber`,
   `erpReferenceNumber-eq` and the plain form are all silently ignored on `/ticket`, and the
-  `creatorSources=ERP` filter is a dead end (ERP-referenced tickets are not ERP-*sourced* —
+  `creatorSources=ERP` filter is a dead end (ERP-referenced tickets are not ERP-*sourced*,
   `creatorSources=ERP` returns 0 tickets on this tenant). The global search is the fastest
   documented mechanism.
 
 ### Added
-- **`TicketResource::findByErpReferenceNumbers(array): array<string, list<TicketDTO>>`** —
+- **`TicketResource::findByErpReferenceNumbers(array): array<string, list<TicketDTO>>`**,
   batch variant. Runs one global search per value, then a single combined `/ticket?ids=`
   fetch, returning a `value → matching tickets` map. For delta runs that resolve many
   order numbers at once.
 
-- **`DocumentResource::exportPdfById()` — render a single Leistung as its "Leistungsnachweis" PDF.**
+- **`DocumentResource::exportPdfById()`: render a single Leistung as its "Leistungsnachweis" PDF.**
 
-  Returns the raw PDF bytes for **one** document — the single detail page only, **without** the
+  Returns the raw PDF bytes for **one** document, the single detail page only, **without** the
   "Leistungsnachweis-Übersicht" cover sheet that `invoices()->exportPdfByIds()` prepends.
 
   ```php
@@ -221,12 +221,12 @@ should be aware of these **behavioral changes**:
   titled "Leistungsnachweis" with the expected Kunde/Datum/Verantwortlicher/Dokumenten-ID fields.
 
   **No PDF layout needs to be configured.** The endpoint renders with the document's own layout;
-  a `pdfLayoutId` query parameter has no effect (live-verified — identical bytes for layouts
-  625/626/627/628). This is the documented way to obtain a single Leistung PDF — there is **no**
+  a `pdfLayoutId` query parameter has no effect (live-verified, identical bytes for layouts
+  625/626/627/628). This is the documented way to obtain a single Leistung PDF, there is **no**
   `docBeeDocument/exportPdfByIds` endpoint (returns HTTP 404). For a **combined** report over
   multiple Leistungen, keep using `invoices()->exportPdfByIds($pdfLayoutId, $invoiceIds)`.
 
-- **`InvoiceResource::findByTicket()` / `findByTickets()`** — new server-side invoice lookups.
+- **`InvoiceResource::findByTicket()` / `findByTickets()`**: new server-side invoice lookups.
 
   The `/invoice` endpoint has **no** server-side filter for `docBeeDocument`, but it **does**
   support the documented `ticketIds` filter (discovered in the OpenAPI spec, live-verified).
@@ -239,26 +239,26 @@ should be aware of these **behavioral changes**:
   ```
 
 ### Changed
-- **`InvoiceResource::findByDocument()` / `findByDocuments()` — 90× faster (live-verified).**
+- **`InvoiceResource::findByDocument()` / `findByDocuments()`: 90× faster (live-verified).**
 
   Both methods previously scanned the entire `/invoice` collection client-side (no server-side
   `docBeeDocument` filter exists). They now resolve each document's **ticket** first, then query
-  invoices via the server-side `ticketIds` filter — eliminating the full scan.
+  invoices via the server-side `ticketIds` filter, eliminating the full scan.
 
   **Live benchmark (pcs tenant, ≈ 3 829 invoices, 2026-05-23):**
 
   | Operation | Before (scan) | After (ticket filter) | Speed-up |
   |---|---|---|---|
   | `findByDocument($docId)` | ~13 500 ms | **145 ms** | ~90× |
-  | `findByDocument($docId, $ticketId)` | — | **53 ms** | — |
+  | `findByDocument($docId, $ticketId)` | - | **53 ms** | - |
   | `findByDocuments([3 ids])` | 13 504 ms | **157 ms** | 86× |
 
   Results are **identical** to the old scan (verified against the same tenant).
 
-  - `findByDocument(int $docId, ?int $ticketId = null)` — **backward-compatible** signature
+  - `findByDocument(int $docId, ?int $ticketId = null)`: **backward-compatible** signature
     extension. Pass the document's ticket (e.g. `$doc->getTicket()`) to skip the document
     fetch entirely (~53 ms total).
-  - `findByDocuments(array $docIds, ?QueryBuilder $query = null)` — same signature; the
+  - `findByDocuments(array $docIds, ?QueryBuilder $query = null)`: same signature; the
     `$query` parameter is now only used for the rare ticketless-document fallback scan.
   - **Fallback preserved:** documents that genuinely have no ticket (standalone Leistungen)
     fall back to the legacy full scan, so no result is ever silently dropped.
@@ -266,10 +266,10 @@ should be aware of these **behavioral changes**:
   Internally relies on the `/docBeeDocument` `ids` and `ticketIds` filters (both documented,
   both live-verified) to batch-resolve document tickets in a single request.
 
-- **`QueryBuilder::pageSize(int $n): self`** — new method, distinct from `limit()`.
+- **`QueryBuilder::pageSize(int $n): self`**: new method, distinct from `limit()`.
   Controls the per-page chunk size used by `AbstractResource::cursor()` during
   auto-pagination.  `pageSize()` is not capped by `MAX_LIMIT` (which applies only to
-  `limit()` / `list()`) — callers can request larger pages for endpoints that support it.
+  `limit()` / `list()`): callers can request larger pages for endpoints that support it.
 
   ```php
   // 4 000 documents in ~8 requests instead of ~80 (live-verified 4.4 s vs 8.4 s)
@@ -278,9 +278,9 @@ should be aware of these **behavioral changes**:
 
   See also: `QueryBuilder::getPageSize(): ?int`, `QueryBuilder::getLimit(): int`.
 
-- **`InvoiceResource::findByDocuments(array $docIds): array`** — batch `docId → InvoiceDTO`
+- **`InvoiceResource::findByDocuments(array $docIds): array`**: batch `docId → InvoiceDTO`
   lookup. Now ticket-based (see the *Changed* entry above): resolves the documents' tickets,
-  then a single server-side `ticketIds` invoice query — no full scan. Documents without a
+  then a single server-side `ticketIds` invoice query, no full scan. Documents without a
   ticket fall back to a legacy scan.
 
 ### Fixed
@@ -288,7 +288,7 @@ should be aware of these **behavioral changes**:
   on the binary PDF response.**
 
   Both `preview()` methods called the JSON-parsing `HttpClient::get()` on
-  `GET /docBeeDocument/{id}/preview` and `GET /protocol/{id}/preview` respectively — endpoints
+  `GET /docBeeDocument/{id}/preview` and `GET /protocol/{id}/preview` respectively, endpoints
   that return a binary PDF (`application/pdf`, live-verified `%PDF-1.4`), so `json_decode()`
   failed with a syntax error. They now return `string` (raw PDF bytes) via `getRaw()`, the same
   pattern used by the `export()` / `exportByIds()` methods.
@@ -296,7 +296,7 @@ should be aware of these **behavioral changes**:
   **Return type changed `array` → `string`** on both. The previous return type was unusable
   (the method always threw on the binary response), so no working caller can be affected.
 
-- **`cursor()` — page size raised from 50 → 100 (2×), endpoint-specific override for documents (up to 9×):**
+- **`cursor()`: page size raised from 50 → 100 (2×), endpoint-specific override for documents (up to 9×):**
 
   **Live measurements against pcs tenant (3 829 invoices, 4 000 documents):**
 
@@ -309,11 +309,11 @@ should be aware of these **behavioral changes**:
   **Root causes fixed:**
 
   1. `AbstractResource::cursor()` hardcoded `$pageSize = 50` and ignored any `limit()` set
-     on the caller's QueryBuilder — leading to 77–80 round trips for 3 800–4 000 records.
+     on the caller's QueryBuilder, leading to 77–80 round trips for 3 800–4 000 records.
      Changed to `$defaultPageSize = 100` (protected property, subclasses can override).
 
   2. The old `(clone $baseQuery)->limit($pageSize)->build()` pattern was clamped at 100 by
-     `QueryBuilder::limit()`'s `MAX_LIMIT` check — making it impossible for resources with
+     `QueryBuilder::limit()`'s `MAX_LIMIT` check, making it impossible for resources with
      higher-capacity endpoints to benefit from larger pages.  `cursor()` now calls
      `QueryBuilder::buildForPage(int $pageSize, int $offset)` which bypasses the cap.
 
@@ -325,12 +325,12 @@ should be aware of these **behavioral changes**:
      warning).  Any value above 100 here would silently truncate results to zero.
 
   **Server-side filter probes:**
-  - `GET /invoice?docBeeDocument-eq=<id>` — silently ignored; returns all 3 829 invoices.
+  - `GET /invoice?docBeeDocument-eq=<id>`: silently ignored; returns all 3 829 invoices.
     `docBeeDocument`, `docBeeDocument-in`, `docBeeDocumentId`, `docBeeDocumentId-eq` all
-    have the same behaviour.  **However**, the documented `ticketIds` filter *is* honoured —
+    have the same behaviour.  **However**, the documented `ticketIds` filter *is* honoured,
     so the invoice scan is **avoidable** via the document's ticket (see the *Changed* entry
     on `findByDocument()` / `findByDocuments()`, which made this 90× faster).
-  - `GET /docBeeDocument?customFields.<id>-eq=<value>` — silently ignored; returns all
+  - `GET /docBeeDocument?customFields.<id>-eq=<value>`: silently ignored; returns all
     4 000 documents.  No server-side custom-field filter available.
 
   **Recommended approach for consumers (e.g. docId → invoiceId mapping):**
@@ -342,12 +342,12 @@ should be aware of these **behavioral changes**:
   $invoice = $client->invoices()->findByDocument($docId, $doc->getTicket());
   ```
 
-- **`list()` / `cursor()` / `findModifiedSince()` / `findCreatedSince()` — inconsistent default field sets (live-verified bug):**
+- **`list()` / `cursor()` / `findModifiedSince()` / `findCreatedSince()`: inconsistent default field sets (live-verified bug):**
 
   The Docbee API list endpoint returns a narrower default field set than the single-record
   endpoint (`GET /<resource>/{id}`).  Previously, calling `findModifiedSince()` or `list()`
   on `DocumentResource` returned DTOs where `getModified()`, `getTicket()`, `getApproved()`,
-  `getBillable()`, `getInvoiceNumber()`, `getErpReferenceNumber()` etc. were all `null` —
+  `getBillable()`, `getInvoiceNumber()`, `getErpReferenceNumber()` etc. were all `null`,
   even though those fields were set on the records.  This caused delta-sync logic in consumer
   code to silently skip every document (`modified == null > lastSync` evaluated to `false`).
 
@@ -357,7 +357,7 @@ should be aware of these **behavioral changes**:
 
   **Fix:** Added a `$defaultListFields` property to `AbstractResource`, analogous to
   `$findFields`.  A new private `applyDefaultListFields()` helper injects these fields into
-  the `QueryBuilder` used by `list()` and `cursor()` — but only when the caller has not
+  the `QueryBuilder` used by `list()` and `cursor()`: but only when the caller has not
   already set an explicit `QueryBuilder::fields([...])` selector.  Callers that need a slim
   projection (for performance) can still override by passing explicit fields.
 
@@ -366,13 +366,13 @@ should be aware of these **behavioral changes**:
   selector.
 
   **Resources updated:**
-  - `DocumentResource::$defaultListFields` — set to same value as `$findFields` (all
+  - `DocumentResource::$defaultListFields`: set to same value as `$findFields` (all
     billing/status/lifecycle fields: `approved`, `finished`, `billable`, `invoiceNumber`,
     `erpReferenceNumber`, `ticket`, `modified`, etc.)
-  - `InvoiceResource::$defaultListFields` — set to same value as `$findFields`:
+  - `InvoiceResource::$defaultListFields`: set to same value as `$findFields`:
     `['id', 'docBeeDocument', 'agreementInvoice', 'status', 'invoiceNumber', 'billable']`
 
-  Resources without `$defaultListFields` (everything else) are unaffected — they retain
+  Resources without `$defaultListFields` (everything else) are unaffected, they retain
   the API's existing narrow default for backwards compatibility.
 
   **Acceptance criterion (live assertion):**
@@ -388,11 +388,11 @@ should be aware of these **behavioral changes**:
   }
   ```
 
-- **`InvoiceResource::findByDocument()` — new cursor-based lookup helper:**
+- **`InvoiceResource::findByDocument()`: new cursor-based lookup helper:**
   Finds the Invoice record for a given document ID by scanning with explicit `fields=`
   so that `getDocBeeDocument()` is populated.  Returns `null` when no Invoice exists.
 
-- **Billing workflow clarified — `erpReferenceNumber` ≠ "Abrechnungsnummer" (live-verified):**
+- **Billing workflow clarified, `erpReferenceNumber` ≠ "Abrechnungsnummer" (live-verified):**
 
   | Field | DTO | Setter | UI label |
   |---|---|---|---|
@@ -412,11 +412,11 @@ should be aware of these **behavioral changes**:
 
   **Additional live-verified finding (document `#20260507-00004`, correctly invoiced):**
   `DocBeeDocumentDTO::invoiceNumber` is a **read-only mirror** of the Invoice record's
-  `invoiceNumber` — it is populated automatically once the invoice reaches `INVOICED`
+  `invoiceNumber`: it is populated automatically once the invoice reaches `INVOICED`
   status and can be used for quick reads without a separate Invoice look-up.
   Writing it via `documents()->update($id, ['invoiceNumber' => …])` has no effect.
 
-- **`DocumentResource::find()` — silently null billing and status fields:**
+- **`DocumentResource::find()`: silently null billing and status fields:**
   `find($id)` returned `null` for `approved`, `finished`, `billable`, `invoiceNumber`,
   `erpReferenceNumber`, `ticket` etc. even when those values were set, because the
   Docbee API omits them from the default single-record response unless requested via
@@ -436,7 +436,7 @@ should be aware of these **behavioral changes**:
 
   Subclasses that don't set `$findFields` retain the existing behaviour (no change).
 
-- **`DocumentResource::findApprovedBillable(int $customerId)` — new helper:**
+- **`DocumentResource::findApprovedBillable(int $customerId)`: new helper:**
   Returns all approved and billable documents for a customer, scanned via cursor with
   explicit `fields=` so `approved` and `billable` are correctly populated.  Filters
   client-side (server-side filter not available).
@@ -447,7 +447,7 @@ should be aware of these **behavioral changes**:
   $csv  = $client->documents()->exportByIds($profileId, $ids);
   ```
 
-- **`exportByIds()` / `export()` on all resources — binary response handling:**
+- **`exportByIds()` / `export()` on all resources, binary response handling:**
   All export endpoints return raw file bytes (CSV, PDF, …), not JSON.  The previous
   implementation called `json_decode()` on the response body and threw
   `"Failed to decode Docbee API response: Syntax error"` whenever the server returned
@@ -455,7 +455,7 @@ should be aware of these **behavioral changes**:
 
   **Root cause:** `HttpClient::post()` / `get()` always parse the response as JSON via
   `ResponseParser::parse()`.  Export endpoints return `Content-Type: text/csv` or
-  `application/pdf` — not JSON.
+  `application/pdf`: not JSON.
 
   **Fix:** Added `getRaw(string $path): string` and `postRaw(string $path, array $data): string`
   to `HttpClientInterface` and `HttpClient`.  These methods skip `ResponseParser::parse()`
@@ -467,7 +467,7 @@ should be aware of these **behavioral changes**:
   `ProtocolResource`, `TicketRecurrenceResource`, `TicketResource`.
 
   **Live-tested findings (pcs tenant):**
-  - Export profiles are CSV exports — `exportByIds($profileId, $ids)` returns
+  - Export profiles are CSV exports, `exportByIds($profileId, $ids)` returns
     semicolon-delimited CSV, ISO-8859-1 encoded.  Example for `DOC_BEE_DOCUMENT`:
     columns include `Kundennummer`, `Leistungs-Nr.`, `Vorgangs-Nr.`, `Abrechnungsnummer`,
     `Rechnungspreis`, `Freigabekommentar`, etc.
@@ -485,17 +485,17 @@ should be aware of these **behavioral changes**:
   to `string` across all affected resources.
 
 ### Added
-- **`TicketMessageResource` and `DocBeeDocumentMessageResource` — comment/message helpers:**
+- **`TicketMessageResource` and `DocBeeDocumentMessageResource`: comment/message helpers:**
   Consumers can now read and write ticket and document comments ("Kommentare") through typed
   resource classes without constructing raw payloads.
 
   **New methods on both resources:**
-  - `add(string $content, ?string $subject = null, bool $internal = false)` — posts a new
+  - `add(string $content, ?string $subject = null, bool $internal = false)`: posts a new
     comment; returns a typed DTO.  The `subject` key is omitted from the payload entirely
     when `null` (not sent as `null`).
-  - `hasMessages(): bool` — returns `true` when at least one comment exists; uses
+  - `hasMessages(): bool`: returns `true` when at least one comment exists; uses
     `totalCount` from a single list request (no full page load).
-  - `countMessages(): int` — returns the total number of comments.
+  - `countMessages(): int`: returns the total number of comments.
 
   **API limitation documented in `DocBeeDocumentMessageResource`:**
   `DELETE /docBeeDocument/{id}/message/{msgId}` and `PUT …` are not supported by the
@@ -506,7 +506,7 @@ should be aware of these **behavioral changes**:
   13 unit tests added (`MessageResourceTest`).
 
 ### Fixed
-- **`CustomerContactDTO` — added `firstName`, `lastName`, `website` fields:**
+- **`CustomerContactDTO`: added `firstName`, `lastName`, `website` fields:**
   Docbee has extended CustomerContacts with these three fields (visible in the UI).
   All three are now supported: deserialized from API responses, available as typed
   getters (`getFirstName()`, `getLastName()`, `getWebsite()`), and included in
@@ -515,33 +515,33 @@ should be aware of these **behavioral changes**:
   **Live-tested findings (roundtrip against pcs tenant):**
   - `firstName`, `lastName`, `website` all persist and are readable via
     `?fields=firstName,lastName,website` ✓
-  - `name`, `firstName`, and `lastName` are **fully independent** — Docbee does NOT
+  - `name`, `firstName`, and `lastName` are **fully independent**: Docbee does NOT
     auto-derive `name` from the individual components.  Set all three explicitly.
     For the "Nachname, Vorname" display format, set `name` directly.
-  - All three fields are absent from the default list/detail response — they must be
+  - All three fields are absent from the default list/detail response, they must be
     requested explicitly via `fields=firstName,lastName,website`.
 
   **`CustomerContactDTO` class docblock updated** with the independent-field note
   and a code example for explicit field selection.
 
-- **`DocumentResource::createFromTemplate()` — new convenience method for template-based document creation with ticket linkage:**
+- **`DocumentResource::createFromTemplate()`: new convenience method for template-based document creation with ticket linkage:**
   `fromTemplate()` silently ignores `ticket`, `erpReferenceNumber`, and `billable`.
   The new `createFromTemplate(int $templateId, array $overrides = [])` method fetches the
   complete template payload via `GET /docBeeDocumentTemplate/{id}/createPayloadForDocBeeDocument`
   (including the embedded task structure), merges `$overrides` on top, and creates the
-  document via `POST /docBeeDocument`.  All fields — `customer`, `ticket`, `erpReferenceNumber`,
-  `billable` — are accepted and applied correctly.
+  document via `POST /docBeeDocument`.  All fields (`customer`, `ticket`, `erpReferenceNumber`,
+  `billable`) are accepted and applied correctly.
 
-- **`DocumentResource::fromTemplate()` and `TicketResource::fromTemplate()` — wrong payload key:**
+- **`DocumentResource::fromTemplate()` and `TicketResource::fromTemplate()`: wrong payload key:**
   Both methods sent `'template' => $templateId` in the POST body, causing HTTP 400
   `"You must specify a templateId or a templateName"` on every call.  The correct key
   is `templateId`.  Fixed in both resources; regression tests added.
 
   **Additional findings (live-tested on `DocumentResource::fromTemplate()`):**
-  - `customer` (int) — accepted and applied to the created document ✓
-  - `ticket` (int) — causes HTTP 400 `"Unknown error"`; cannot be set via this endpoint
-  - `erpReferenceNumber` (string) — silently ignored (HTTP 200, value stays null)
-  - `billable` (bool) — silently ignored (HTTP 200, value stays null)
+  - `customer` (int): accepted and applied to the created document ✓
+  - `ticket` (int): causes HTTP 400 `"Unknown error"`; cannot be set via this endpoint
+  - `erpReferenceNumber` (string): silently ignored (HTTP 200, value stays null)
+  - `billable` (bool): silently ignored (HTTP 200, value stays null)
 
   **Alternative for creating a document with a ticket link:**
   ```php
@@ -552,18 +552,18 @@ should be aware of these **behavioral changes**:
   ```
   This creates the document including embedded tasks and the ticket link in one call.
 
-- **`ServiceTypeResource::delete()` — documented HTTP 403 limitation:**
-  `DELETE /serviceType/{id}` always returns HTTP 403 regardless of token permissions —
+- **`ServiceTypeResource::delete()`: documented HTTP 403 limitation:**
+  `DELETE /serviceType/{id}` always returns HTTP 403 regardless of token permissions,
   service types cannot be deleted via the Docbee REST API.  Added a `@inheritDoc` override
   with an explicit note pointing callers to `update($id, ['deactivated' => true])` as the
   correct alternative.  (`customFields()->delete()` has the same restriction, already noted
   in the CHANGELOG.)
 
-- **Universal `filterEq` / `param` filter-ignore bug — silent false-positive `findByX` results**
+- **Universal `filterEq` / `param` filter-ignore bug, silent false-positive `findByX` results**
   (live-tested against a tenant with 125 service types, 2 261 customers, 13 ticket statuses,
   26 tags, 4 priorities, 120 document templates, 1 user; confirmed by non-existent-needle probe):
 
-  The Docbee API **silently ignores ALL filter parameters** on most entity-list endpoints —
+  The Docbee API **silently ignores ALL filter parameters** on most entity-list endpoints,
   `name-eq=`, `number-eq=`, `customerId=`, `email-eq=`, `isClosed-eq=` and plain variants all
   return the full unfiltered list.  Any `findByX()` helper that relied on `filterEq + limit(1)`
   would return the **first item in the list** regardless of the needle value, making `NotFoundException`
@@ -578,75 +578,75 @@ should be aware of these **behavioral changes**:
 
   | Resource | Method | Before | After |
   |---|---|---|---|
-  | `ServiceTypeResource` | `findByName()` | `filterEq('name', …)` — ignored | cursor + exact `getName()` match |
-  | `ServiceTypeResource` | `findByNumber()` | `filterEq('number', …)` — ignored | cursor + exact `getNumber()` match |
-  | `PriorityResource` | `findByName()` | `filterEq('name', …)` — ignored | cursor + exact `getName()` match |
-  | `TagResource` | `findByName()` | `filterEq('name', …)` — ignored | cursor + exact `getName()` match |
-  | `TicketStatusResource` | `findByName()` | `filterEq('name', …)` — ignored | cursor + exact `getName()` match |
-  | `TicketStatusResource` | `findClosed()` | `filterEq('isClosed', true)` — field doesn't exist | cursor with `fields=id,name,behaviour` + `behaviour === 'CLOSED'` |
-  | `DocumentTemplateResource` | `findByName()` | `filterEq('name', …)` — ignored | cursor + exact `getName()` match |
-  | `UserResource` | `findByEmail()` | `filterEq('email', …)` — ignored | delegates to existing `findFirstByEmail()` (server-side endpoint) |
-  | `CustomerResource` | `findByCustomerId()` | `param('customerId', …)` — ignored | cursor with `fields=id,customerId` + exact `getCustomerId()` match |
-  | `CustomerResource` | `findOneByCustomerId()` | `param('customerId', …)` — ignored | same cursor approach, returns `null` instead of throwing |
+  | `ServiceTypeResource` | `findByName()` | `filterEq('name', …)`: ignored | cursor + exact `getName()` match |
+  | `ServiceTypeResource` | `findByNumber()` | `filterEq('number', …)`: ignored | cursor + exact `getNumber()` match |
+  | `PriorityResource` | `findByName()` | `filterEq('name', …)`: ignored | cursor + exact `getName()` match |
+  | `TagResource` | `findByName()` | `filterEq('name', …)`: ignored | cursor + exact `getName()` match |
+  | `TicketStatusResource` | `findByName()` | `filterEq('name', …)`: ignored | cursor + exact `getName()` match |
+  | `TicketStatusResource` | `findClosed()` | `filterEq('isClosed', true)`: field doesn't exist | cursor with `fields=id,name,behaviour` + `behaviour === 'CLOSED'` |
+  | `DocumentTemplateResource` | `findByName()` | `filterEq('name', …)`: ignored | cursor + exact `getName()` match |
+  | `UserResource` | `findByEmail()` | `filterEq('email', …)`: ignored | delegates to existing `findFirstByEmail()` (server-side endpoint) |
+  | `CustomerResource` | `findByCustomerId()` | `param('customerId', …)`: ignored | cursor with `fields=id,customerId` + exact `getCustomerId()` match |
+  | `CustomerResource` | `findOneByCustomerId()` | `param('customerId', …)`: ignored | same cursor approach, returns `null` instead of throwing |
 
   **Additional findings from live probes:**
-  - `ServiceType.number` is NOT returned in the default list response — must be requested via
+  - `ServiceType.number` is NOT returned in the default list response, must be requested via
     `?fields=id,name,number,deactivated`.  `findByNumber()` now always requests this field.
-  - `TicketStatus.isClosed` is NOT a real API field — it is absent from all API responses.
+  - `TicketStatus.isClosed` is NOT a real API field, it is absent from all API responses.
     "Closed" statuses have `behaviour === 'CLOSED'`; `TicketStatusResource` now exposes
     `BEHAVIOUR_CLOSED`, `BEHAVIOUR_NORMAL`, and `BEHAVIOUR_PAUSED` constants.
   - `CustomerResource` note: with 2 261+ customers the cursor scan takes ~23 pages (~11 s).
     For high-frequency lookups, cache the `customerId → id` mapping at startup via `cursor()`.
 
 ### Added
-- **Performance fixes — server-filter corrections and N+1 elimination** (live-tested against
+- **Performance fixes, server-filter corrections and N+1 elimination** (live-tested against
   a tenant with 55 070 tickets and 3 963 documents; OpenAPI spec 2025.3.0 used as reference):
 
-  **`QueryBuilder` — `changedSince` / `createdSince` date format fixed (critical bug):**
+  **`QueryBuilder`: `changedSince` / `createdSince` date format fixed (critical bug):**
   The Docbee API requires `YYYY-MM-DDTHH:mm:ss.mmmZ` (ISO 8601 UTC with millisecond precision).
   The previous `Y-m-d\TH:i:s` format caused HTTP 400 "changedSince has invalid date format" on
   every `findModifiedSince()` / `findCreatedSince()` call.  The `.000Z` suffix is now appended
-  automatically — no caller changes needed.
+  automatically, no caller changes needed.
 
-  **`TicketResource::findByErpReferenceNumber()` — 5.5 min → ≤ 5 s:**
+  **`TicketResource::findByErpReferenceNumber()`: 5.5 min → ≤ 5 s:**
   The previous implementation used `erpReferenceNumber-eq=` (server filter silently ignored →
   full scan of all 55 070 tickets, 329 s).  The new implementation uses `search=<value>` (the
   only server-side mechanism for this field on tickets, confirmed by OpenAPI spec), requests
   `fields=id,erpReferenceNumber` so the field is present in the list response, and then
   applies an exact-match filter client-side.  Typical timing: 2–4 s regardless of tenant size.
 
-  **`DocumentResource::findByTicket()` — new method, correct filter:**
+  **`DocumentResource::findByTicket()`: new method, correct filter:**
   `filterEq('ticket', …)` (`ticket-eq=`) is silently ignored by the Docbee API and returns
   all documents unfiltered.  The OpenAPI spec documents `ticketIds` (array[string]) as the
   correct parameter.  The new `findByTicket(int $ticketId)` uses `param('ticketIds', …)` and
   was verified live (12 exact-match results for a ticket with 12 linked documents, vs 3 963
   with the old filter).
 
-  **`DocumentResource::findByCustomFieldValue()` — N+1 eliminated:**
+  **`DocumentResource::findByCustomFieldValue()`: N+1 eliminated:**
   Previously, looking up a document by a custom field value required one `getCustomFieldValues()`
   call per document (= 3 963 API calls for a customer with 3 963 documents).  The new method
   uses `fields=id,customFields.id,customFields.value` in the list query, loading custom field
   values inline for every document in each page response.  This reduces 3 963 calls to ~40
   paginated calls.
 
-  **`DocumentResource::cursorWithCustomFields()` — memory-efficient bulk custom-field reader:**
+  **`DocumentResource::cursorWithCustomFields()`: memory-efficient bulk custom-field reader:**
   Generator-based helper that yields documents with their custom fields pre-loaded (dot-notation
   field selection).  Designed for processing large datasets without holding the entire list in memory.
 
-  **`DocumentResource::findByErpReferenceNumber()` — new method (scoped scan):**
+  **`DocumentResource::findByErpReferenceNumber()`: new method (scoped scan):**
   No server-side filter exists for `erpReferenceNumber` on documents (neither `-eq` nor plain
   form is honoured; document full-text search also does not cover this field).  The new method
   performs a paginated scan scoped to one customer with `fields=id,erpReferenceNumber`, minimising
   payload size.
 
-  **`MaterialItemResource::findByNumber()` — honest O(n) implementation:**
+  **`MaterialItemResource::findByNumber()`: honest O(n) implementation:**
   `GET /materialItem` exposes only `deactivated`, `limit`, `offset`, `fields`, `changedSince`,
-  `sortings`, `tableSortings` — no `number` or `search` filter exists (confirmed via OpenAPI spec
+  `sortings`, `tableSortings`: no `number` or `search` filter exists (confirmed via OpenAPI spec
   2025.3.0).  `findByNumber()` performs a cursor-based full scan and returns the first exact match.
   Callers are advised to cache the result or build a `number → id` map at startup.
 
-  **`MaterialItemResource::findActive()` — convenience filter:**
-  Adds `deactivated=0` — the only content filter the endpoint supports.
+  **`MaterialItemResource::findActive()`: convenience filter:**
+  Adds `deactivated=0`: the only content filter the endpoint supports.
 
   **Docbee API quirks documented (confirmed by live tests):**
   - `changedSince` requires millisecond-precision UTC: `2026-05-18T12:00:00.000Z` ✅  
@@ -655,137 +655,137 @@ should be aware of these **behavioral changes**:
   - `erpReferenceNumber-eq=` is ignored on both tickets and documents; only `search=` produces
     server-side narrowing for tickets (2 hits in 2.4 s for a 55 000-ticket tenant).
   - `GET /docBeeDocument/findByExternalId/{val}` does NOT match `externalReferenceNumber`,
-    `erpReferenceNumber`, or `referenceNumber` — confirmed by live test (set all three fields,
+    `erpReferenceNumber`, or `referenceNumber`: confirmed by live test (set all three fields,
     all returned 404 on `findByExternalId`).  The endpoint appears to search an internal
     integration field not settable via the standard REST API.
   - `customer-eq=<id>` on documents filters by company/organisation-level customer; the
-    `customer` field returned in each document may differ (child entity — location or contact).
+    `customer` field returned in each document may differ (child entity, location or contact).
   - Custom field values ARE readable in list responses via `fields=id,customFields.id,customFields.value`
     (dot-notation), enabling batch reads in one paginated request instead of N individual calls.
 
-- **Custom Fields — complete lifecycle support** (provisioning, assignment, reading and writing
+- **Custom Fields, complete lifecycle support** (provisioning, assignment, reading and writing
   values).  The Docbee API works differently from most REST APIs for custom fields; the
   following notes describe the key behaviours discovered during live testing:
 
   **How the API works:**
-  1. *Define* — `POST /customField` creates the field definition (name, parentType, type).
-  2. *Assign* — `PUT /docBeeDocument/customFields` (or `/ticket/customFields`) assigns the
+  1. *Define*, `POST /customField` creates the field definition (name, parentType, type).
+  2. *Assign*, `PUT /docBeeDocument/customFields` (or `/ticket/customFields`) assigns the
      field to an entity type globally.  This is a merge operation: the current list must be
      read first, the new ID appended, and the full merged list written back.
-  3. *Write* — `PUT /docBeeDocument/{id}` with `{"customFields":[{"id":<cfId>,"value":<v>}]}`
+  3. *Write*, `PUT /docBeeDocument/{id}` with `{"customFields":[{"id":<cfId>,"value":<v>}]}`
      sets a value on a specific document.
-  4. *Read* — `GET /docBeeDocument/{id}` returns values **only when requested with dot-notation**:
+  4. *Read*, `GET /docBeeDocument/{id}` returns values **only when requested with dot-notation**:
      `?fields=customFields.id,customFields.value` → `[{"id":102,"value":123},{"id":104,"value":"WO-12345"}]`.
      The seemingly equivalent `?fields=customFields` returns only a flat list of IDs
-     (`[102,104]`) — **no values**.  This is a Docbee API behaviour confirmed by live testing.
+     (`[102,104]`): **no values**.  This is a Docbee API behaviour confirmed by live testing.
 
   **Docbee API quirks (confirmed by live tests):**
-  - `parentType-eq=` filter is silently ignored on `GET /customField` — use the plain
+  - `parentType-eq=` filter is silently ignored on `GET /customField`: use the plain
     `parentType=` parameter instead.
   - The default `GET /customField/{id}` response omits `parentType` and `type`; request
     `?fields=id,name,parentType,type` explicitly.
-  - `DELETE /customField/{id}` returns HTTP 403 — field deletion is admin-only, not available
+  - `DELETE /customField/{id}` returns HTTP 403, field deletion is admin-only, not available
     via the REST API.
 
-- **`DocumentTemplateResource` — full custom field support:**
+- **`DocumentTemplateResource`: full custom field support:**
   Document templates share custom-field definitions with regular documents (both use
   `parentType = DOCBEE_DOCUMENT`).  A single field definition can appear on Leistungen *and*
   Leistungsvorlagen simultaneously.  The following methods have been added:
-  - `setCustomFieldValue(int $templateId, int $fieldId, mixed $value)` — sets one CF value via PUT.
-  - `setCustomFieldValues(int $templateId, array $valuesByFieldId)` — sets multiple CF values in one request.
-  - `getCustomFieldValues(int $templateId): array<int, mixed>` — returns a `fieldId => value` map
+  - `setCustomFieldValue(int $templateId, int $fieldId, mixed $value)`: sets one CF value via PUT.
+  - `setCustomFieldValues(int $templateId, array $valuesByFieldId)`: sets multiple CF values in one request.
+  - `getCustomFieldValues(int $templateId): array<int, mixed>`: returns a `fieldId => value` map
     via `?fields=customFields.id,customFields.value` dot-notation.
-  - `getCustomFieldValue(int $templateId, int $fieldId): mixed` — returns a single field value or null.
-  - `getCustomFieldIds(int $templateId): list<int>` — lightweight check: which fields have values set.
-  - `hasCustomFieldValue(int $templateId, int $fieldId): bool` — presence check without reading values.
-  - `cursorWithCustomFields(int $customerId): Generator` — yields templates with inline custom field data.
-  - `findByCustomFieldValue(int $customerId, int $fieldId, mixed $value): array` — cursor scan matching
+  - `getCustomFieldValue(int $templateId, int $fieldId): mixed`: returns a single field value or null.
+  - `getCustomFieldIds(int $templateId): list<int>`: lightweight check: which fields have values set.
+  - `hasCustomFieldValue(int $templateId, int $fieldId): bool`: presence check without reading values.
+  - `cursorWithCustomFields(int $customerId): Generator`: yields templates with inline custom field data.
+  - `findByCustomFieldValue(int $customerId, int $fieldId, mixed $value): array`: cursor scan matching
     templates by CF value (no server-side CF filter exists; reads values inline per page, no N+1).
-  - `getCustomFields() / updateCustomFields()` — global assignment list for the entity type.
+  - `getCustomFields() / updateCustomFields()`: global assignment list for the entity type.
 
-  **`CustomFieldResource::ensureAssignedToDocumentTemplate(int $fieldId)`** — idempotent helper
+  **`CustomFieldResource::ensureAssignedToDocumentTemplate(int $fieldId)`**: idempotent helper
   that ensures the field is available on document templates.  **Live probe confirmed:**
-  `GET/PUT /docBeeDocumentTemplate/customFields` returns HTTP 400 — the endpoint does not exist
+  `GET/PUT /docBeeDocumentTemplate/customFields` returns HTTP 400, the endpoint does not exist
   for templates.  Templates and regular documents share the same `docBeeDocument/customFields`
   assignment list; assigning a field to `docBeeDocument` is both necessary *and* sufficient for
   CF values to be readable and writable on templates.  `ensureAssignedToDocumentTemplate` is
   therefore an alias for `ensureAssignedToDocument` and does not need to be called separately.
 
-  **`DocBeeDocumentTemplateDTO`** — `customFields` is now deserialized as `CustomFieldValueDTO[]`
+  **`DocBeeDocumentTemplateDTO`**: `customFields` is now deserialized as `CustomFieldValueDTO[]`
   (same as `DocBeeDocumentDTO`), enabling `instanceof` checks and typed access via `getCustomFields()`.
 
-- **`CustomFieldResource::findByParentType(string $parentType): array`** — returns all custom
+- **`CustomFieldResource::findByParentType(string $parentType): array`**: returns all custom
   field definitions for a given entity type (e.g. `PARENT_TYPE_DOCBEE_DOCUMENT`).  Uses the
-  plain `parentType=<value>` parameter — the standard `parentType-eq=` form is silently
+  plain `parentType=<value>` parameter, the standard `parentType-eq=` form is silently
   ignored by the Docbee API and returns all fields regardless.  Also requests
   `?fields=id,name,parentType,type` explicitly since the default list omits those.
   `findByName()` is now implemented on top of `findByParentType()` (server-side pre-filter,
   then name match client-side) instead of scanning all fields globally.
-- **`CustomFieldResource` — typed constants and provisioning helpers**:
+- **`CustomFieldResource`: typed constants and provisioning helpers**:
   - `PARENT_TYPE_DOCBEE_DOCUMENT`, `PARENT_TYPE_TICKET`, `PARENT_TYPE_CUSTOMER`,
     `PARENT_TYPE_CUSTOMER_CONTACT`, `PARENT_TYPE_CUSTOMER_LOCATION`, `PARENT_TYPE_MATERIAL_ITEM`
     (typed `string` constants for the `parentType` field).
   - `TYPE_SINGLELINE_TEXT`, `TYPE_MULTILINE_TEXT`, `TYPE_NUMBER_LONG`, `TYPE_NUMBER_DECIMAL`,
     `TYPE_BOOLEAN`, `TYPE_DATE`, `TYPE_SELECTION` (typed `string` constants for the `type` field).
-  - `findByName(string $name, string $parentType): ?CustomFieldDTO` — finds an existing
+  - `findByName(string $name, string $parentType): ?CustomFieldDTO`: finds an existing
     definition by name + parent type.  Requests `?fields=id,name,parentType,type` explicitly
     because the default list response omits `parentType` and `type`.
-  - `ensureDefinition(string $name, string $parentType, string $type, ...): CustomFieldDTO` —
+  - `ensureDefinition(string $name, string $parentType, string $type, ...): CustomFieldDTO`,
     idempotent find-or-create: returns the existing field when a matching name + parentType
     combination already exists, otherwise POSTs a new definition.
-  - `ensureAssignedToDocument(int $fieldId): void` — idempotent merge-and-write for
+  - `ensureAssignedToDocument(int $fieldId): void`: idempotent merge-and-write for
     `GET/PUT /docBeeDocument/customFields` (assigns a field to Leistungen global settings).
-  - `ensureAssignedToTicket(int $fieldId): void` — same pattern for
+  - `ensureAssignedToTicket(int $fieldId): void`: same pattern for
     `GET/PUT /ticket/customFields`.
-- **`DocumentResource` — custom field value helpers**:
-  - `getCustomFieldValues(int $docId): array<int, mixed>` — returns all stored values as a
+- **`DocumentResource`: custom field value helpers**:
+  - `getCustomFieldValues(int $docId): array<int, mixed>`: returns all stored values as a
     `fieldId => value` map.  Uses `?fields=customFields.id,customFields.value` (dot-notation
-    is required — the plain `?fields=customFields` form returns only IDs without values).
-  - `getCustomFieldValue(int $docId, int $fieldId): mixed` — returns the value for a single
+    is required, the plain `?fields=customFields` form returns only IDs without values).
+  - `getCustomFieldValue(int $docId, int $fieldId): mixed`: returns the value for a single
     field, or null when not set.
-  - `getCustomFieldIds(int $docId): array` — lightweight presence check: returns IDs of
+  - `getCustomFieldIds(int $docId): array`: lightweight presence check: returns IDs of
     fields that have a non-null value (`?fields=customFields`).
-  - `hasCustomFieldValue(int $docId, int $fieldId): bool` — convenience wrapper around
+  - `hasCustomFieldValue(int $docId, int $fieldId): bool`: convenience wrapper around
     `getCustomFieldIds()`.
-  - `setCustomFieldValue(int $docId, int $fieldId, mixed $value): void` — sets a single
+  - `setCustomFieldValue(int $docId, int $fieldId, mixed $value): void`: sets a single
     custom field value via `PUT /docBeeDocument/{id}` with the correct nested payload.
-  - `setCustomFieldValues(int $docId, array $valuesByFieldId): void` — sets multiple
+  - `setCustomFieldValues(int $docId, array $valuesByFieldId): void`: sets multiple
     custom field values in a single request; no-op on an empty map.
-- **`DocBeeDocumentDTO::fromArray()`** — fixed crash when `customFields` contains plain
+- **`DocBeeDocumentDTO::fromArray()`**: fixed crash when `customFields` contains plain
   integers (the `?fields=customFields` response format).  The mapper now only constructs
   `CustomFieldValueDTO` objects when elements are arrays; integer-only arrays are ignored
   gracefully.
-- **`DocBeeDocumentTaskResource` — task helpers**:
-  - `updateDescription(int $taskId, string $description): DocBeeDocumentTaskDTO` —
+- **`DocBeeDocumentTaskResource`: task helpers**:
+  - `updateDescription(int $taskId, string $description): DocBeeDocumentTaskDTO`,
     convenience method wrapping `update()` with a single-field payload.
-  - `canBeDeleted(int $taskId): DocumentTaskDeletionCheckDTO` — performs three lightweight
+  - `canBeDeleted(int $taskId): DocumentTaskDeletionCheckDTO`: performs three lightweight
     count queries (`workLog`, `planningTime`, `material`) and returns a value object
     indicating whether the task is safe to delete.
-- **`DocumentTaskDeletionCheckDTO`** — new read-only value object returned by
+- **`DocumentTaskDeletionCheckDTO`**: new read-only value object returned by
   `DocBeeDocumentTaskResource::canBeDeleted()`.  Exposes `canDelete(): bool`,
   `getBlockers(): array` (human-readable strings), and individual count accessors
   `getWorkLogCount()`, `getPlanningTimeCount()`, `getMaterialCount()`.
-- **`DocBeeDocumentTaskMaterialResource` — material helpers**:
-  - `findByMaterialItemId(int $materialItemId): ?MaterialDTO` — scans the task's material
+- **`DocBeeDocumentTaskMaterialResource`: material helpers**:
+  - `findByMaterialItemId(int $materialItemId): ?MaterialDTO`: scans the task's material
     list client-side and returns the first matching entry, or null.
-  - `addOrIncrementByMaterialItemId(int $materialItemId, float $quantity): MaterialDTO` —
+  - `addOrIncrementByMaterialItemId(int $materialItemId, float $quantity): MaterialDTO`,
     idempotent read-before-write: increments the `amount` of an existing entry, or creates
     a new one if absent.
-- **`TicketResource::iterateNonClosed(int $closedStatusId): Generator`** — memory-efficient
+- **`TicketResource::iterateNonClosed(int $closedStatusId): Generator`**: memory-efficient
   generator that yields all tickets not matching the given status ID, auto-paginating via
   `cursor()` with a `ticketStatus-neq=` filter.
 - **`CustomFieldDTO::toArray()`** now includes `parentType` and `type` so callers can use
   `$dto->toArray()` as a create payload without extra boilerplate.
-- **`TicketResource::findByCustomerContact(int $contactId)`** — returns all tickets linked to a
+- **`TicketResource::findByCustomerContact(int $contactId)`**: returns all tickets linked to a
   specific customer contact.  Uses the plain `customerContact=<id>` parameter (the `-eq` operator
   form is silently ignored by the Docbee API for relation filters on this endpoint).
-- **`TicketResource::findByCustomerLocation(int $locationId)`** — returns all tickets linked to a
+- **`TicketResource::findByCustomerLocation(int $locationId)`**: returns all tickets linked to a
   specific customer location.  Uses the plain `customerLocation=<id>` parameter for the same
   reason as `findByCustomerContact()`.
-- **`CustomerResource::findOneByCustomerId(string $customerId): ?CustomerDTO`** — null-safe variant
+- **`CustomerResource::findOneByCustomerId(string $customerId): ?CustomerDTO`**: null-safe variant
   of `findByCustomerId()`.  Returns `null` instead of throwing `NotFoundException`, designed for
   existence checks during ERP imports (e.g. *"does this weclapp customer already exist in Docbee?"*).
-- **`AbstractResource::search(string $query)`** — new method available on **every** resource
+- **`AbstractResource::search(string $query)`**: new method available on **every** resource
   class.  Sets the Docbee `search` parameter and returns all matching records via `listAll()`.
   The Docbee API supports `search` on 70 endpoints; what is searched depends on the resource
   (name, number, email, reference number, …).  Notable use cases:
@@ -795,7 +795,7 @@ should be aware of these **behavioral changes**:
   - `/ticket` → matches title, description, reference number, …
   - `/user` → matches username and email
   - `/object` → matches object name and serial/scan codes
-- **`QueryBuilder::search(string $query)`** — backing method used by `AbstractResource::search()`.
+- **`QueryBuilder::search(string $query)`**: backing method used by `AbstractResource::search()`.
   Can also be combined with other filters: `QueryBuilder::new()->search('…')->filterEq(…)`.
 - **`CustomerResource::search()`** now inherits from `AbstractResource`; the customer number
   workflow is documented in the class DocBlock.  Example:
@@ -805,21 +805,21 @@ should be aware of these **behavioral changes**:
   $contacts   = $client->customerContacts()->findByCustomer($internalId);
   $locations  = $client->customerLocations()->findByCustomer($internalId);
   ```
-- **`QueryBuilder::param(string $key, mixed $value)`** — new method for plain query parameters
+- **`QueryBuilder::param(string $key, mixed $value)`**: new method for plain query parameters
   without an operator suffix (e.g. `customer=42` instead of `customer-eq=42`).  Required for
   endpoints where the Docbee API accepts only the bare field name as a filter parameter.
-- **`CustomerContactResource::findByCustomerLocation(int $customerLocationId)`** — new method
+- **`CustomerContactResource::findByCustomerLocation(int $customerLocationId)`**: new method
   to filter contacts by location, using the plain `customerLocation=<id>` parameter.
-- **`AbstractResource::find(int $id, array $fields = [])`** — optional `$fields` parameter
+- **`AbstractResource::find(int $id, array $fields = [])`**: optional `$fields` parameter
   appends `?fields=f1,f2,...` to the request URL, allowing callers to restrict which fields
   the API returns.  Fully backward-compatible; existing calls without a second argument are
   unaffected.
-- **Integration test infrastructure** — full read-only live-API test suite:
-  - `tests/bootstrap.php` — PHPUnit bootstrap that loads `tests/.env.test` automatically
+- **Integration test infrastructure**: full read-only live-API test suite:
+  - `tests/bootstrap.php`: PHPUnit bootstrap that loads `tests/.env.test` automatically
     (dependency-free parser; skips gracefully when the file is absent).
-  - `tests/.env.test.example` — template with `DOCBEE_TENANT`, `DOCBEE_TOKEN`, and all
+  - `tests/.env.test.example`: template with `DOCBEE_TENANT`, `DOCBEE_TOKEN`, and all
     ~25 optional parent-ID variables for sub-resource tests.
-  - `tests/Integration/IntegrationTestCase` — base class that auto-skips all tests when
+  - `tests/Integration/IntegrationTestCase`: base class that auto-skips all tests when
     credentials are missing; `callApi()` helper converts HTTP 403/404 responses to skipped
     tests instead of errors; `optionalIntEnv()` for conditional per-test parent IDs.
   - **13 integration test classes** (262 tests) covering every readable resource and
@@ -831,27 +831,27 @@ should be aware of these **behavioral changes**:
     `ProtocolResourceIntegrationTest`, `ProtocolSubResourceIntegrationTest`,
     `SystemResourceIntegrationTest`, `TicketResourceIntegrationTest`,
     `UserResourceIntegrationTest`.
-  - `phpunit.xml` — new `Integration` test suite; `defaultTestSuite="Unit"` ensures
+  - `phpunit.xml`: new `Integration` test suite; `defaultTestSuite="Unit"` ensures
     integration tests never run accidentally during normal `composer test`.
-  - `composer.json` — `"test:integration"` script added.
-  - `.gitignore` — `tests/.env.test` excluded to prevent credential commits.
+  - `composer.json`: `"test:integration"` script added.
+  - `.gitignore`: `tests/.env.test` excluded to prevent credential commits.
 - **15 new Resource classes** for previously unimplemented endpoint groups:
-  - **Group C — Protocol entry / group variants**: `ProtocolGroupEntriesResource`
+  - **Group C, Protocol entry / group variants**: `ProtocolGroupEntriesResource`
     (indexed group instance entries, `v1/protocol/{id}/protocolGroupEntries/{groupId}`),
     `ProtocolGroupResource` (standalone class covering entries + mapping at both the
     all-instances and per-`groupIdx` level), `ProtocolPlanningTimeResource`
     (`v1/protocol/{id}/planningTime`).
-  - **Group D — Document tasks**: `DocBeeDocumentTaskResource`, `DocBeeDocumentTaskMaterialResource`,
+  - **Group D, Document tasks**: `DocBeeDocumentTaskResource`, `DocBeeDocumentTaskMaterialResource`,
     `DocBeeDocumentTaskPlanningTimeResource`, `DocBeeDocumentTaskWorkLogResource`
     (all nested under `v1/docBeeDocument/{id}/task/…`).
-  - **Group E — Document travel logs**: `DocBeeDocumentTravelLogResource`
+  - **Group E, Document travel logs**: `DocBeeDocumentTravelLogResource`
     (`v1/docBeeDocument/{id}/travelLog`).
-  - **Group F — Document-template task templates**: `DocBeeDocumentTemplateTaskTemplateResource`,
+  - **Group F, Document-template task templates**: `DocBeeDocumentTemplateTaskTemplateResource`,
     `DocBeeDocumentTemplateTaskTemplateMaterialTemplateResource`,
     `DocBeeDocumentTemplateTaskTemplatePlanningTimeTemplateResource`,
     `DocBeeDocumentTemplateTaskTemplateWorkLogTemplateResource`,
     `DocBeeDocumentTemplateTravelLogTemplateResource`.
-  - **Group G — Protocol template entry elements**: `ProtocolTemplateEntryElementResource`
+  - **Group G, Protocol template entry elements**: `ProtocolTemplateEntryElementResource`
     (`v1/protocolTemplateEntry/{id}/element`).
   - **Messaging**: `MessageResource` (standalone class, `POST v1/message/sendMail`).
 - **Action methods** added to existing resource classes:
@@ -884,19 +884,19 @@ should be aware of these **behavioral changes**:
 - **26 new unit tests** in `SubResourceTest` covering the new sub-resource
   constructor-injection pattern, endpoint construction, and DTO mapping.
 - **API compatibility checker improvements** (`bin/ApiCompatChecker.php`):
-  - Method-body scanning — `extractMethodEndpointsFromSource()` now scans every
+  - Method-body scanning, `extractMethodEndpointsFromSource()` now scans every
     `$this->http->*()` call site for the path argument, resolving `{$this->endpoint}`
     and `{$this->base}` placeholders against the resource's discovered base endpoint.
-  - Ternary constructor detection — endpoints set via a ternary expression
+  - Ternary constructor detection, endpoints set via a ternary expression
     (`$this->endpoint = $x ? 'a' : 'b'`) are now detected correctly.
-  - Spec `${id}` normalization — the spec occasionally uses `${id}` (dollar sign
+  - Spec `${id}` normalization, the spec occasionally uses `${id}` (dollar sign
     before the brace); the normaliser now treats this identically to `{id}`.
-  - Wildcard-segment matching — a `*` in an implemented pattern now matches any
+  - Wildcard-segment matching, a `*` in an implemented pattern now matches any
     single path segment in the spec path, enabling MapView-filter coverage detection.
-  - Standalone-resource support — resource classes without an `$endpoint` property
+  - Standalone-resource support, resource classes without an `$endpoint` property
     (e.g. `MessageResource`, `ProtocolGroupResource`) are no longer silently skipped;
     their method bodies are scanned for explicit path literals.
-  - Private helper-method extraction — URL-builder methods (e.g. `private function
+  - Private helper-method extraction, URL-builder methods (e.g. `private function
     base(int $x): string { return "v1/…/{$x}"; }`) are detected and their return
     templates combined with the concatenated suffix in each HTTP call site.
   - These improvements reduce the false-positive "unimplemented" count from **262 to 1**
@@ -904,19 +904,19 @@ should be aware of these **behavioral changes**:
     parameter in the implementation vs. a query parameter in the spec).
 
 ### Fixed
-- **`CustomerResource::findByCustomerId()`** — the filter was silently broken: `filterEq('customerId', …)`
+- **`CustomerResource::findByCustomerId()`**: the filter was silently broken: `filterEq('customerId', …)`
   appends a `-eq` suffix that the Docbee API ignores even for scalar fields on this endpoint,
   causing the first customer in the list to be returned regardless of the value.  Fixed by
   switching to `QueryBuilder::param('customerId', …)`.  A regression-guard unit test
   (`testFindByCustomerIdDoesNotUseEqSuffix`) prevents the broken form from reappearing.
-- **`CustomerLocationResource::findByCustomer()`** — address fields (`street`, `city`, `zipcode`)
+- **`CustomerLocationResource::findByCustomer()`**: address fields (`street`, `city`, `zipcode`)
   were always empty because the Docbee API omits them from list responses unless `fields=` is
   specified.  The method now requests these fields explicitly via `QueryBuilder::fields()`.
-- **Double `v1/` URL prefix** — `DocbeeConfig::BASE_URL_TEMPLATE` already includes
+- **Double `v1/` URL prefix**: `DocbeeConfig::BASE_URL_TEMPLATE` already includes
   `/v1/`; ~177 resource files had endpoint strings starting with `'v1/…'`, resulting in
   URLs like `restApi/v1/v1/agreement`.  All endpoint strings stripped to their bare path
   (e.g. `'agreement'`, `'invoice'`).  `SubResourceTest` expectations updated accordingly.
-- **camelCase endpoint names** — eight resources used lowercase-compound endpoint strings
+- **camelCase endpoint names**: eight resources used lowercase-compound endpoint strings
   that the API does not recognise (HTTP 404):
   - `DocumentResource`: `'docbeedocument'` → `'docBeeDocument'`
   - `DocumentTaskResource`: `'docbeedocumenttask'` → `'docBeeDocumentTask'`
@@ -933,13 +933,13 @@ should be aware of these **behavioral changes**:
   `updateByPlaceholderName()`.
 - `ContingentItemRecurrenceDTO`: removed spurious `name` field that is not present
   in the OpenAPI specification.
-- **`CustomerContactResource::findByCustomer()` and `CustomerLocationResource::findByCustomer()`**
-  — fixed server-side filtering.  The Docbee API requires `customer=<id>` (plain parameter)
+- **`CustomerContactResource::findByCustomer()` and `CustomerLocationResource::findByCustomer()`**:
+  fixed server-side filtering.  The Docbee API requires `customer=<id>` (plain parameter)
   for these endpoints; the standard `customer-eq=<id>` operator form is silently ignored,
   causing all records to be returned regardless of the filter.  Both methods now use
   `QueryBuilder::param()` and auto-paginate via `listAll()` (previously `list()` returned
   only the first 50 records).
-- **`DocumentTaskResource::create()`** — overrides the inherited `create()` with an
+- **`DocumentTaskResource::create()`**: overrides the inherited `create()` with an
   immediate `\LogicException`.  `POST /docBeeDocumentTask` returns HTTP 500 from the
   Docbee server; tasks must be created via the sub-resource endpoint
   `docBeeDocument/{id}/task` (`$client->docBeeDocumentTasks($id)->create([...])`).
@@ -952,36 +952,36 @@ should be aware of these **behavioral changes**:
   except the `customer` plain-parameter fix described above):
   - `AbstractResource::find()`: several ticket fields are absent in `GET /ticket/{id}`
     responses (`description`, `erpReferenceNumber`, `internalDescription`, `priority`,
-    `ticketStatus`) — server-side limitation, cannot be worked around via `$fields`.
+    `ticketStatus`): server-side limitation, cannot be worked around via `$fields`.
   - `TicketResource::findByErpReferenceNumber()`: filter is a broad/fuzzy match, not an
     exact match; callers must filter the result client-side.
   - `TicketResource` and `CustomerContactResource`: `filterEq('id', …)` acts as a
-    foreign-key (customer ID) filter, not a primary-key filter — use `find(int $id)`
+    foreign-key (customer ID) filter, not a primary-key filter, use `find(int $id)`
     for single-record lookup.
   - `DocumentResource`: `filterEq('ticket', $ticketId)` is silently ignored by the API;
     workaround documented (fetch by customer, filter client-side).
 
 ---
 
-- **Complete API coverage** — 98 new DTO classes and 93 new Resource classes covering every
+- **Complete API coverage**: 98 new DTO classes and 93 new Resource classes covering every
   endpoint in the Docbee OpenAPI specification (v1).
-- **Sub-resource pattern** — 29 sub-resource classes for nested endpoints (e.g.
+- **Sub-resource pattern**: 29 sub-resource classes for nested endpoints (e.g.
   `AgreementComponentResource`, `TicketMessageResource`, `SlaProfileWorkingHourResource`).
   Each is instantiated via a factory method on `DocbeeClient` that accepts the parent ID:
   `$client->ticketMessages(42)->listAll()`.
 - `AbstractDTO::toFloat()` helper for `number`-type API fields.
 - 15 new unit tests in `SubResourceTest` covering the sub-resource constructor-injection
   pattern, endpoint construction, and DTO mapping.
-- **API compatibility checker** (`bin/check-api-compat.php` + `bin/ApiCompatChecker.php`) —
+- **API compatibility checker** (`bin/check-api-compat.php` + `bin/ApiCompatChecker.php`),
   compares the live Docbee OpenAPI specification against every DTO and Resource in the
   implementation.  Reports missing fields, extra fields (potentially deprecated), type
   mismatches, read-only mismatches, nested sub-field coverage, and unimplemented endpoints.
   Supports snapshot-based drift detection: saving a baseline with `--save-snapshot` lets
   future runs show exactly what changed in the API since the last acknowledged state.
   Reports can be saved as text (`--output`) or machine-readable JSON (`--json-output`).
-- `config/api-compat.php` — committed configuration file containing the OpenAPI spec URL
+- `config/api-compat.php`: committed configuration file containing the OpenAPI spec URL
   (`https://pcs.docbee.com/restApi/v1/openapi.json`) and all checker settings.
-- `tests/Unit/ApiCompatibilityTest.php` — PHPUnit integration: skipped when spec is
+- `tests/Unit/ApiCompatibilityTest.php`: PHPUnit integration: skipped when spec is
   unreachable, marked incomplete (not failed) when differences are found.
 - Comprehensive security test suite (`tests/Unit/Security/`) covering HTTP header injection,
   authentication header handling, response parser edge cases, rate-limiter behaviour,
@@ -1019,7 +1019,7 @@ should be aware of these **behavioral changes**:
 
 ---
 
-## [2.0.0] — 2026-01-xx
+## [2.0.0] - 2026-01-xx
 
 > Complete rewrite. Replaces the original procedural API wrappers with a professional,
 > layered architecture.
@@ -1062,6 +1062,6 @@ should be aware of these **behavioral changes**:
 
 ---
 
-## [1.x] — Pre-rewrite
+## [1.x] - Pre-rewrite
 
 Original implementation using direct procedural API wrappers. Not versioned formally.

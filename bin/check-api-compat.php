@@ -4,7 +4,7 @@
 declare(strict_types=1);
 
 /**
- * Docbee API Compatibility Check — CLI entry point.
+ * Docbee API Compatibility Check, CLI entry point.
  *
  * Compares the live Docbee OpenAPI specification against the PHP client
  * implementation and prints a comprehensive compatibility report.
@@ -28,7 +28,7 @@ declare(strict_types=1);
  *                            exists (report only spec vs implementation).
  *
  * Exit codes:
- *   0  All checks passed (or spec was unreachable — check stdout for details).
+ *   0  All checks passed (or spec was unreachable, check stdout for details).
  *   1  Compatibility issues were found.
  *   2  An unexpected error occurred.
  */
@@ -149,7 +149,7 @@ if ($spec === null) {
     printLine('         Reason: Network error, timeout, or invalid response.', $quiet);
     printLine('         Compatibility check could not be performed.', $quiet);
     printLine('', $quiet);
-    exit(0); // Not an error — spec just wasn't reachable
+    exit(0); // Not an error, spec just wasn't reachable
 }
 
 printLine('  Spec fetched. Version: ' . ($spec['info']['version'] ?? 'unknown'), $quiet);

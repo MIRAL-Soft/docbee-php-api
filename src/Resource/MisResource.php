@@ -10,7 +10,7 @@ use miralsoft\docbee\api\Client\HttpClientInterface;
  * Provides access to Docbee Management Information System (MIS) charts.
  *
  * All methods accept an optional `$params` array of query parameters (date range,
- * filters, …) which is appended to the request — previously the parameter existed
+ * filters, …) which is appended to the request, previously the parameter existed
  * but was silently discarded, so every call returned unfiltered default data.
  *
  * The `…Csv()` variants return raw CSV bytes (`string`); the chart/sum variants

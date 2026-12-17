@@ -59,7 +59,7 @@ abstract class AbstractDTO implements \JsonSerializable
      * or not numeric.
      *
      * Non-numeric strings previously cast to 0 silently (`(int) 'abc' === 0`),
-     * turning malformed API data into a plausible-looking ID — null is honest.
+     * turning malformed API data into a plausible-looking ID, null is honest.
      *
      * @param mixed $value
      */

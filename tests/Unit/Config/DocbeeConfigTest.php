@@ -98,7 +98,7 @@ final class DocbeeConfigTest extends TestCase
     public function testFromEnvThrowsWhenVarsNotSet(): void
     {
         // fromEnv() now also falls back to $_ENV (set by tests/bootstrap.php when
-        // tests/.env.test exists), so BOTH sources must be cleared — and restored
+        // tests/.env.test exists), so BOTH sources must be cleared, and restored
         // afterwards so later integration tests still find their credentials.
         $backup = [
             'DOCBEE_TENANT' => $_ENV['DOCBEE_TENANT'] ?? null,
@@ -124,7 +124,7 @@ final class DocbeeConfigTest extends TestCase
     public function testFromEnvFallsBackToEnvSuperglobal(): void
     {
         // getenv() empty but $_ENV populated (variables_order without "E",
-        // dotenv loaders) — fromEnv() must still find the credentials.
+        // dotenv loaders): fromEnv() must still find the credentials.
         $backup = [
             'DOCBEE_TENANT' => $_ENV['DOCBEE_TENANT'] ?? null,
             'DOCBEE_TOKEN'  => $_ENV['DOCBEE_TOKEN'] ?? null,

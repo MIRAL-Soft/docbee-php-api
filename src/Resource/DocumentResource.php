@@ -29,7 +29,7 @@ use miralsoft\docbee\api\Query\QueryBuilder;
  *
  * - Searching by `externalReferenceNumber`: the `/findByExternalId/{val}` endpoint
  *   does NOT map to `externalReferenceNumber`, `erpReferenceNumber`, or
- *   `referenceNumber` — it searches an internal integration field that is not settable
+ *   `referenceNumber`: it searches an internal integration field that is not settable
  *   via the standard REST API.  Use custom fields + {@see findByCustomFieldValue()}
  *   as a unique-key lookup instead.
  *
@@ -37,7 +37,7 @@ use miralsoft\docbee\api\Query\QueryBuilder;
  *
  * - `erpReferenceNumber` on DocBeeDocumentDTO is **not** the billing number.
  *   It is an ERP integration reference (e.g. work-order number) that can only be set
- *   at document creation time — `update($id, ['erpReferenceNumber' => …])` is silently
+ *   at document creation time, `update($id, ['erpReferenceNumber' => …])` is silently
  *   ignored (HTTP 200, value stays null).  In CSV exports it appears as the column
  *   "Vorgangs-Referenznummer".
  *
@@ -63,7 +63,7 @@ final class DocumentResource extends AbstractResource
      *
      * The Docbee API omits billing and status fields from the default single-record response.
      * `approved`, `finished`, `billable`, `invoiceNumber`, `erpReferenceNumber` and `ticket`
-     * are all absent unless requested explicitly — making them silently null even when set.
+     * are all absent unless requested explicitly, making them silently null even when set.
      * This default set ensures `find($id)` always returns a fully usable document.
      *
      * @var array<string>
@@ -91,12 +91,12 @@ final class DocumentResource extends AbstractResource
     protected int $defaultPageSize = 500;
 
     /**
-     * Same as `$findFields` — ensures list/cursor/findModifiedSince/findCreatedSince
+     * Same as `$findFields`: ensures list/cursor/findModifiedSince/findCreatedSince
      * return DTOs that are as fully populated as a `find($id)` call.
      *
      * **Why:** The Docbee list endpoint omits billing/status fields by default.
      * Without this, `findModifiedSince()` would return documents where `getModified()`,
-     * `getTicket()`, `getApproved()` etc. all return null — making delta-sync logic
+     * `getTicket()`, `getApproved()` etc. all return null, making delta-sync logic
      * silently broken (live-verified bug, 2026-05-27).
      *
      * Callers that need a slim projection (e.g. for performance) can still pass an
@@ -134,7 +134,7 @@ final class DocumentResource extends AbstractResource
      * Because the Docbee API does not support server-side filtering by `approved` or `billable`,
      * this method performs a paginated cursor scan with explicit field selection and filters
      * client-side.  The `approved`, `finished`, and `billable` fields are **absent** from the
-     * default list response — this method requests them explicitly so the filter works correctly.
+     * default list response, this method requests them explicitly so the filter works correctly.
      *
      * ```php
      * $docs = $client->documents()->findApprovedBillable($customerId);
@@ -177,7 +177,7 @@ final class DocumentResource extends AbstractResource
      *
      * Uses the `ticketIds` query parameter documented in the Docbee OpenAPI spec.
      * The seemingly equivalent `ticket-eq=<id>` form is silently ignored by the
-     * Docbee API and returns all documents unfiltered — use this method instead.
+     * Docbee API and returns all documents unfiltered, use this method instead.
      *
      * ```php
      * $docs = $client->documents()->findByTicket(261861);
@@ -234,7 +234,7 @@ final class DocumentResource extends AbstractResource
      *
      * Unlike {@see findByCustomer()}, this method requests
      * `fields=id,customFields.id,customFields.value` so that each document in the
-     * paginated list response already carries its custom field data — avoiding the
+     * paginated list response already carries its custom field data, avoiding the
      * N+1 problem of calling {@see getCustomFieldValues()} per document.
      *
      * Documents that have no custom fields assigned return an empty `customFields`
@@ -263,7 +263,7 @@ final class DocumentResource extends AbstractResource
     /**
      * Finds documents where the given custom field has the specified value.
      *
-     * The Docbee API does not support server-side custom field filters — this method
+     * The Docbee API does not support server-side custom field filters, this method
      * performs a paginated scan of all documents for the given customer, fetching
      * custom field values in each page response (no N+1 calls).
      *
@@ -277,7 +277,7 @@ final class DocumentResource extends AbstractResource
      * // Returns all documents for customer 205023 where custom field 104 === 'WO-12345'
      * ```
      *
-     * **Performance:** one API call per page (100 docs) — far better than the N+1
+     * **Performance:** one API call per page (100 docs): far better than the N+1
      * pattern of one call per document.  For a customer with 3 963 documents: ~40
      * page calls instead of 3 963 individual calls.
      *
@@ -440,7 +440,7 @@ final class DocumentResource extends AbstractResource
     {
         $current = $this->find($docId, ['id', 'tags'])->getTags() ?? [];
         if (in_array($tagId, $current, true)) {
-            return; // already tagged — nothing to do
+            return; // already tagged, nothing to do
         }
         $current[] = $tagId;
         $this->update($docId, ['tags' => array_values($current)]);
@@ -464,7 +464,7 @@ final class DocumentResource extends AbstractResource
     {
         $current = $this->find($docId, ['id', 'tags'])->getTags() ?? [];
         if (!in_array($tagId, $current, true)) {
-            return; // not tagged — nothing to do
+            return; // not tagged, nothing to do
         }
         $merged = array_values(array_filter($current, static fn(int $id) => $id !== $tagId));
         $this->update($docId, ['tags' => $merged]);
@@ -473,21 +473,21 @@ final class DocumentResource extends AbstractResource
     /**
      * Creates a new document from a template.
      *
-     * **Required payload key is `templateId`** — the seemingly obvious `template` key
+     * **Required payload key is `templateId`**: the seemingly obvious `template` key
      * is silently rejected with HTTP 400 "You must specify a templateId or a templateName".
      * Alternatively pass `['templateName' => 'My Template']` in `$data` and omit the
      * `$templateId` argument (pass `0`).
      *
      * **Accepted `$data` fields (confirmed by live test):**
-     * - `customer` (int) — applied to the created document ✓
+     * - `customer` (int): applied to the created document ✓
      *
      * **Silently ignored `$data` fields (confirmed by live test):**
-     * - `ticket` — HTTP 400 "Unknown error" when passed to this endpoint
-     * - `erpReferenceNumber` — accepted without error but value stays null
-     * - `billable` — accepted without error but value stays null
+     * - `ticket`: HTTP 400 "Unknown error" when passed to this endpoint
+     * - `erpReferenceNumber`: accepted without error but value stays null
+     * - `billable`: accepted without error but value stays null
      *
      * **Creating a document with a ticket link:**
-     * `fromTemplate()` cannot link a ticket.  Use {@see createFromTemplate()} instead —
+     * `fromTemplate()` cannot link a ticket.  Use {@see createFromTemplate()} instead,
      * it fetches the full template payload (including tasks) and supports `ticket`,
      * `erpReferenceNumber`, and `billable` via its `$overrides` parameter.
      *
@@ -506,17 +506,17 @@ final class DocumentResource extends AbstractResource
      *
      * This is the recommended alternative to {@see fromTemplate()} when the document
      * must be linked to a ticket, or when `erpReferenceNumber` / `billable` need to be
-     * set at creation time — fields that `fromTemplate()` silently ignores.
+     * set at creation time, fields that `fromTemplate()` silently ignores.
      *
      * Internally calls `GET /docBeeDocumentTemplate/{id}/createPayloadForDocBeeDocument`
      * to obtain the complete template payload (including embedded task structure), merges
      * `$overrides` on top, then creates the document via `POST /docBeeDocument`.
      *
      * **Supported `$overrides` keys (confirmed by live test):**
-     * - `customer` (int) — customer ID
-     * - `ticket` (int) — links the document to an existing ticket ✓
-     * - `erpReferenceNumber` (string) — ERP reference
-     * - `billable` (bool) — whether the document is billable
+     * - `customer` (int): customer ID
+     * - `ticket` (int): links the document to an existing ticket ✓
+     * - `erpReferenceNumber` (string): ERP reference
+     * - `billable` (bool): whether the document is billable
      *
      * ```php
      * $doc = $client->documents()->createFromTemplate(
@@ -591,12 +591,12 @@ final class DocumentResource extends AbstractResource
     /**
      * Renders a single document (Leistung) as its "Leistungsnachweis" PDF and returns the raw bytes.
      *
-     * Maps to `GET /docBeeDocument/{id}/preview` — the same output as "Leistung → Drucken/PDF"
+     * Maps to `GET /docBeeDocument/{id}/preview`: the same output as "Leistung → Drucken/PDF"
      * in the Docbee UI.  The result is the **single-document detail page only**, WITHOUT the
      * "Leistungsnachweis-Übersicht" cover sheet that `invoices()->exportPdfByIds()` prepends.
      *
      * **No PDF layout parameter:** the endpoint renders with the document's own configured
-     * layout; passing a `pdfLayoutId` has no effect (live-verified — identical bytes for every
+     * layout; passing a `pdfLayoutId` has no effect (live-verified, identical bytes for every
      * layout ID).  No special document-type layout needs to be set up in Docbee.
      *
      * ```php
@@ -613,7 +613,7 @@ final class DocumentResource extends AbstractResource
     public function preview(int $id): string { return $this->http->getRaw("{$this->endpoint}/{$id}/preview"); }
 
     /**
-     * Alias of {@see preview()} — renders a single document as its "Leistungsnachweis" PDF.
+     * Alias of {@see preview()}, renders a single document as its "Leistungsnachweis" PDF.
      *
      * Provided for naming symmetry with the export family.  Returns raw PDF bytes for exactly
      * one document, with no overview cover sheet.  For multi-document combined reports use

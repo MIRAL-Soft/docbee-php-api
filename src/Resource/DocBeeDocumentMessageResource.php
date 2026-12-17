@@ -15,14 +15,14 @@ use miralsoft\docbee\api\DTO\DocBeeDocumentMessageDTO;
  *
  * **API limitation (confirmed by spec):** This endpoint supports only
  * GET (list/single) and POST (add).  `update()` and `delete()` inherited
- * from `AbstractResource` are NOT available on this endpoint — calling them
+ * from `AbstractResource` are NOT available on this endpoint, calling them
  * will result in HTTP 404 or 405.  Use `TicketMessageResource` if you need
  * full CRUD on messages.
  *
  * ```php
  * // Check whether a document has any comments
  * if ($client->documentMessages($documentId)->hasMessages()) {
- *     // document has activity — do not clean up
+ *     // document has activity, do not clean up
  * }
  *
  * // List all comments

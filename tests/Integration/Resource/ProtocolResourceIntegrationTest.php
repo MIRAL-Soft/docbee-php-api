@@ -9,11 +9,11 @@ use miralsoft\docbee\api\DTO\ProtocolTemplateDTO;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Integration tests for top-level protocol resources — read-only.
+ * Integration tests for top-level protocol resources, read-only.
  *
  * Optional env vars:
- *   DOCBEE_TEST_PROTOCOL_ID          — enables find($id) test for Protocol
- *   DOCBEE_TEST_PROTOCOL_TEMPLATE_ID — enables find($id) test for ProtocolTemplate
+ *   DOCBEE_TEST_PROTOCOL_ID         : enables find($id) test for Protocol
+ *   DOCBEE_TEST_PROTOCOL_TEMPLATE_ID: enables find($id) test for ProtocolTemplate
  */
 final class ProtocolResourceIntegrationTest extends IntegrationTestCase
 {

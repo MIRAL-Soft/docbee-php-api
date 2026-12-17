@@ -31,7 +31,7 @@ final class WorkingDaysDTO extends AbstractDTO
     #[\Override]
     public function toArray(): array
     {
-        // UpdateWorkingDays accepts workingHolidays/workingHours — both were parsed
+        // UpdateWorkingDays accepts workingHolidays/workingHours, both were parsed
         // by fromArray() but lost on the way back (round-trip data loss).
         return array_filter([
             'calendarRegion'  => $this->calendarRegion,
