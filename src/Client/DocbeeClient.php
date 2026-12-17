@@ -802,6 +802,15 @@ final class DocbeeClient
     }
 
     /**
+     * Returns the message draft resource for a specific document.
+     */
+    public function documentMessageDrafts(
+        int $documentId,
+    ): \miralsoft\docbee\api\Resource\DocBeeDocumentMessageDraftResource {
+        return new \miralsoft\docbee\api\Resource\DocBeeDocumentMessageDraftResource($this->http, $documentId);
+    }
+
+    /**
      * Returns the DocBee script parameter resource for a specific script.
      */
     public function docBeeScriptParameters(int $scriptId): \miralsoft\docbee\api\Resource\DocBeeScriptParameterResource
@@ -942,6 +951,14 @@ final class DocbeeClient
     public function ticketMessages(int $ticketId): \miralsoft\docbee\api\Resource\TicketMessageResource
     {
         return new \miralsoft\docbee\api\Resource\TicketMessageResource($this->http, $ticketId);
+    }
+
+    /**
+     * Returns the message draft resource for a specific ticket.
+     */
+    public function ticketMessageDrafts(int $ticketId): \miralsoft\docbee\api\Resource\TicketMessageDraftResource
+    {
+        return new \miralsoft\docbee\api\Resource\TicketMessageDraftResource($this->http, $ticketId);
     }
 
     /**
