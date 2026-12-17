@@ -149,7 +149,7 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->exportProfiles()` | Export profiles |
 | `$client->invoices()` | Invoices |
 | `$client->materialItems()` | Material items / products |
-| `$client->messages()` | Send e-mails (`sendMail()`) |
+| `$client->messages()` | Outgoing message log (`list()`, `find()`, `failed()`, `resend()`) and `sendMail()` |
 | `$client->messageTemplates()` | Message templates |
 | `$client->notes()` | Notes |
 | `$client->notifications()` | Notifications |
@@ -1240,6 +1240,22 @@ foreach ($client->ticketMessages($ticketId)->cursor() as $msg) {
 
 `original()` exists for ticket and document messages; for a message without an original
 Docbee answers 404.
+
+#### Outgoing message log
+
+`messages()` lists the e-mails and SMS Docbee sent or tried to send:
+
+```php
+foreach ($client->messages()->failed() as $message) {      // delivery status ERROR
+    echo $message->getSubject() . ': ' . $message->getComment();
+    $client->messages()->resend($message->getId());          // queue it again
+}
+
+$recent = $client->messages()->list(QueryBuilder::new()->param('startDate', '2026-12-01'));
+```
+
+The log is read-only; `create()`, `update()` and `delete()` throw without sending a request.
+`resend()` works only for failed messages. `sendMail()` sends an e-mail as before.
 
 ### Users
 

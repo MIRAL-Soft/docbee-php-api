@@ -70,6 +70,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `original($messageId)` on ticket and document messages: the received original as HTML.
 - `hasOriginal()` and `getPlainTextContent()` on `TicketMessageDTO`, `DocBeeDocumentMessageDTO`
   and `MessageDTO`.
+- `messages()` reads Docbee's outgoing message log: `list()`, `listAll()`, `cursor()`, `count()`,
+  `find()`, `failed()` and `resend()`, with `CommunicationMessageDTO`. `create()`, `update()` and
+  `delete()` throw `BadMethodCallException` without sending a request. `sendMail()` is unchanged.
 
 ### Deprecated
 
