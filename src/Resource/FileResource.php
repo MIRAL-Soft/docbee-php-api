@@ -97,6 +97,64 @@ final class FileResource
     }
 
     /**
+     * Uploads a file from base64-encoded data (`POST /file/uploadBase64`, JSON body).
+     *
+     * Meant for data that already arrives base64-encoded, for example from a webhook or
+     * another JSON API, so it does not have to be decoded first. For raw bytes use
+     * {@see uploadContents()}, which sends a third less data. The same retention rule
+     * applies: reference the upload promptly.
+     *
+     * @param string $base64Data Base64-encoded file contents (standard alphabet, padding optional).
+     * @param string $filename   File name shown in Docbee; sanitised like in {@see uploadContents()}.
+     * @param string $mimeType   MIME type such as `image/png`. Required by the endpoint.
+     * @throws \InvalidArgumentException when the data is empty or not valid base64, or the MIME
+     *                                   type is malformed.
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function uploadBase64(string $base64Data, string $filename, string $mimeType): FileDTO
+    {
+        $data = (string) preg_replace('/\s+/', '', $base64Data);
+        if ($data === '' || base64_decode($data, true) === false) {
+            throw new \InvalidArgumentException(
+                'FileResource::uploadBase64(): $base64Data is empty or not valid base64.'
+            );
+        }
+
+        return FileDTO::fromArray($this->http->post('file/uploadBase64', [
+            'mimetype' => self::validateMimeType($mimeType),
+            'filename' => self::sanitizeFilename($filename),
+            'data'     => $data,
+        ]));
+    }
+
+    /**
+     * Creates a file from text or base64 data (`POST /file/writeFile`, JSON body).
+     *
+     * Per the API specification `$data` may be plain text, stored as UTF-8, or a
+     * base64-encoded string. The specification does not say how the server tells the two
+     * apart, so text that is itself valid base64 may be decoded. When the exact bytes
+     * matter, use {@see uploadContents()} instead.
+     *
+     * @param string $data     File contents as text or base64. Must not be empty.
+     * @param string $filename File name shown in Docbee; sanitised like in {@see uploadContents()}.
+     * @param string $mimeType MIME type; defaults to `text/plain`.
+     * @throws \InvalidArgumentException on empty data or a malformed MIME type.
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function writeFile(string $data, string $filename, string $mimeType = 'text/plain'): FileDTO
+    {
+        if ($data === '') {
+            throw new \InvalidArgumentException('FileResource::writeFile(): $data must not be empty.');
+        }
+
+        return FileDTO::fromArray($this->http->post('file/writeFile', [
+            'mimetype' => self::validateMimeType($mimeType),
+            'filename' => self::sanitizeFilename($filename),
+            'data'     => $data,
+        ]));
+    }
+
+    /**
      * Upload a file.
      *
      * @deprecated This method sends a JSON body, but `POST /file/upload` only accepts
