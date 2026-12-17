@@ -469,7 +469,8 @@ and single-record endpoints (`GET /resource/{id}`).  Many fields, such as `modif
 `ticket`, `approved`, `billable`, `invoiceNumber`: are absent from list responses unless
 explicitly requested.  Without them, getter methods silently return `null`.
 
-**`DocumentResource`** and **`InvoiceResource`** address this automatically: they define a
+**`DocumentResource`**, **`InvoiceResource`**, the ticket and document message resources and
+`messages()` address this automatically: they define a
 `$defaultListFields` set that mirrors their `find()` field set.  Every call to `list()`,
 `cursor()`, `listAll()`, `findModifiedSince()`, `findCreatedSince()`, or `search()` includes
 these fields automatically, no extra configuration needed.
@@ -1192,7 +1193,9 @@ is retried with the identical body; a 5xx is not retried.
 > it. The API has **no** endpoint to delete an upload, so a file whose message is deleted is
 > left to that clean-up.
 
-Ticket comments support full CRUD: `list()`, `find()`, `add()`, `update()`, `delete()`.
+Ticket comments support full CRUD: `list()`, `find()`, `add()`, `update()`, `delete()`. Ticket and
+document comments are listed with every field of the record; without a field selection the
+server returns only `id`, `subject` and `link`.
 
 #### Document comments
 

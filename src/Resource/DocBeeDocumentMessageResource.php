@@ -41,6 +41,21 @@ final class DocBeeDocumentMessageResource extends AbstractResource
     protected string $dtoClass = DocBeeDocumentMessageDTO::class;
     protected string $listKey  = 'message'; // the server's list key, live-verified 2026-11-06
 
+    /**
+     * The server's default field set has only `id`, `subject` and `link` (live-verified
+     * 2026-12-17), which left content, sender and dates empty. list() and find() request
+     * every field of the record; pass `QueryBuilder::fields()` for a smaller selection.
+     *
+     * @var array<string>
+     */
+    private const array ALL_FIELDS = [
+        'id', 'link', 'content', 'subject', 'internal', 'hidden', 'attachments', 'user', 'sender',
+        'contact', 'created', 'receivedDate', 'senderType', 'hasOriginal', 'plainTextContent',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function __construct(HttpClientInterface $http, int $documentId)
     {
         $this->endpoint = "docBeeDocument/{$documentId}/message";

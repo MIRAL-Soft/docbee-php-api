@@ -47,6 +47,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   never took effect for conditions, and `create()`, `find()`, `update()` and `delete()` were
   affected as well, contrary to the entry. The entry for reactions and settings is correct.
 
+### Changed
+
+- **Ticket and document messages come with all their fields.** Without a field selection the
+  server returns only `id`, `subject` and `link` for each message, so `list()`, `listAll()`,
+  `cursor()` and `find()` of `ticketMessages()` and `documentMessages()` left content, sender and
+  dates empty. They now request every field of the record. An explicit `QueryBuilder::fields()`
+  still takes precedence.
+
 ### Added
 
 - `ruleEngineConditions()` takes an optional condition group ID.
