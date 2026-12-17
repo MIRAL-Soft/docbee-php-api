@@ -1,6 +1,6 @@
 # Docbee PHP API Client
 
-A professional PHP client library for the [Docbee](https://www.docbee.com) REST API.
+A PHP client library for the [Docbee](https://www.docbee.com) REST API.
 
 Provides typed access to all Docbee resources (tickets, customers, documents, webhooks and more) without having to deal with raw HTTP requests or JSON parsing.
 
@@ -11,7 +11,7 @@ Provides typed access to all Docbee resources (tickets, customers, documents, we
 | Requirement | Version |
 |-------------|---------|
 | PHP         | ≥ 8.3   |
-| Guzzle      | ^7.0    |
+| Guzzle      | ^7.19.1 |
 | PSR Log     | ^2.0 or ^3.0 |
 
 ---
@@ -19,8 +19,27 @@ Provides typed access to all Docbee resources (tickets, customers, documents, we
 ## Installation
 
 ```bash
-composer require miralsoft/docbee-api
+composer require miralsoft/docbee-api:^2.0
 ```
+
+### Versions
+
+| Version | Status |
+|---------|--------|
+| 2.x | Current. A complete rewrite with typed resources and DTOs. |
+| 1.x | Superseded by 2.x and no longer maintained. Its API is not compatible with 2.x. |
+
+Until 2.0.0 the rewrite was only available as the development branch `dev-DocbeeAPIv2`.
+Projects requiring that branch should switch to `^2.0`; the branch will be removed.
+
+### What this library does and does not do
+
+- It talks only to the Docbee tenant you configure, at `https://<tenant>.docbee.com`, with the
+  token you give it. It sends no data anywhere else and collects no telemetry.
+- It stores nothing: no cache, no files, no database. Logging happens only through the PSR-3
+  logger you pass in, and query values in log lines and exception messages are redacted.
+- It does not create, change or delete anything in Docbee unless your code calls a method that
+  does.
 
 ---
 
@@ -1379,7 +1398,7 @@ php bin/check-api-compat.php --save-snapshot \
 
 ### PHPUnit integration
 
-The compatibility check also runs as part of the test suite (`ApiCompatibilityTest`).  If the API is unreachable the test is **skipped**; if differences are found it is marked **incomplete** (never failed) so a spec drift does not break the build.
+The offline part (configuration and committed snapshot) runs in the unit suite (`ApiCompatibilityTest`). The comparison with the live specification runs in the opt-in integration suite (`ApiCompatibilityIntegrationTest`): if the specification is unreachable the test is **skipped**; if differences are found it is marked **incomplete** (never failed), so a specification drift does not break the build.
 
 ### Configuration
 
@@ -1393,28 +1412,32 @@ The spec URL and all paths are configured in `config/api-compat.php`.  This file
 Note that a default XAMPP/PHP 8.2 will refuse to install the dev dependencies, use a
 PHP 8.3 or 8.4 binary.
 
-`composer.lock` is intentionally **not** committed (this is a library). Use
-`composer update` to install dependencies for development:
+`composer.lock` is committed so that development and CI use the same tool versions; Composer
+ignores it for projects that install the library.
 
 ```bash
-composer update
-composer test       # unit tests (offline, mocked)
-composer analyse    # PHPStan level 8 (config in phpstan.neon, no baseline)
+composer install
+composer check      # all checks: validate, PSR-12, PHPStan level 8, unit tests, audit
 ```
+
+The individual checks are `composer cs` (PSR-12, `composer cs:fix` repairs), `composer analyse`
+(PHPStan level 8, no baseline), `composer test` (unit suite) and `composer audit`. The rules for
+contributions are in `CONTRIBUTING.md`, the release procedure in `RELEASING.md`.
 
 ### Continuous Integration
 
-`.github/workflows/ci.yml` runs on every push and pull request to `main` / `DocbeeAPIv2`:
-the **unit suite** and **PHPStan level 8** on **PHP 8.3 and 8.4**. The build fails on any
-test failure or new static-analysis error. Integration tests are **not** run in CI (they
-require live credentials): run them locally as described below.
+`.github/workflows/ci.yml` runs on every push and pull request: Composer validation, PSR-12,
+PHPStan level 8, the unit suite and `composer audit` on **PHP 8.3 and 8.4** against the lock
+file, and the unit suite again with the newest and with the lowest dependency versions the
+constraints allow. Integration tests are **not** run in CI (they need live credentials): run
+them locally as described below.
 
 ## Testing
 
 ### Unit tests
 
 ```bash
-composer update
+composer install
 composer test
 ```
 
@@ -1469,14 +1492,18 @@ composer test:integration-write
   test ticket's owner (a rule may e-mail the owner about new messages).
 - Never part of `composer test`, `composer test:integration` or CI.
 
-### Static analysis
+### Static analysis and coding standard
 
 ```bash
-composer analyse
+composer analyse   # PHPStan level 8
+composer cs        # PSR-12
 ```
 
 ---
 
 ## License
 
-Proprietary, © Miralsoft
+MIT, see `LICENSE`.
+
+"Docbee" is a trademark of its owner. This library is an independent project and is not made,
+endorsed or supported by Docbee.

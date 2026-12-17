@@ -1,16 +1,30 @@
 {
   "name": "miralsoft/docbee-api",
-  "description": "A professional PHP client library for the Docbee REST API, supporting tickets, customers, documents, webhooks, and delta-sync.",
+  "description": "PHP client library for the Docbee REST API: tickets, customers, contacts, documents, files, messages, webhooks and more, with typed resources and DTOs.",
   "type": "library",
-  "license": "proprietary",
+  "keywords": [
+    "docbee",
+    "api",
+    "client",
+    "rest",
+    "ticket",
+    "helpdesk"
+  ],
+  "homepage": "https://github.com/MIRAL-Soft/docbee-php-api",
+  "license": "MIT",
   "minimum-stability": "stable",
   "authors": [
     {
       "name": "Michael Tosch",
-      "email": "m.tosch@miralsoft.com",
-      "role": "Software Engineer"
+      "email": "20637644+miralsoft@users.noreply.github.com",
+      "role": "Developer"
     }
   ],
+  "support": {
+    "issues": "https://github.com/MIRAL-Soft/docbee-php-api/issues",
+    "source": "https://github.com/MIRAL-Soft/docbee-php-api",
+    "security": "https://github.com/MIRAL-Soft/docbee-php-api/security/policy"
+  },
   "require": {
     "php": ">=8.3",
     "guzzlehttp/guzzle": "^7.19.1",
