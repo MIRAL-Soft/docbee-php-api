@@ -78,7 +78,7 @@ final class DocumentResource extends AbstractResource
         'releasedDate', 'personInCharge', 'priority', 'type',
         'sendMessage', 'needSignature', 'needFinishPin',
         'completedSuccessfully', 'totalInvoicePrice', 'totalTasksInvoicePrice',
-        'tags',
+        'tags', 'erpCompany',
     ];
 
     /**
@@ -114,7 +114,7 @@ final class DocumentResource extends AbstractResource
         'releasedDate', 'personInCharge', 'priority', 'type',
         'sendMessage', 'needSignature', 'needFinishPin',
         'completedSuccessfully', 'totalInvoicePrice', 'totalTasksInvoicePrice',
-        'tags',
+        'tags', 'erpCompany',
     ];
 
     /**
