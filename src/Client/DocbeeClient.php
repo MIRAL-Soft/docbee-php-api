@@ -1151,7 +1151,12 @@ final class DocbeeClient
 
     // ── Protocol group entries ─────────────────────────────────────────────────
 
-    /** Returns the group-entries resource for a specific protocol + template group. */
+    /**
+     * Returns the group-entries resource for a specific protocol + template group.
+     *
+     * @deprecated Docbee marks the `protocolGroupEntries` endpoints as deprecated in favour of
+     *             `protocol/{protocolId}/group/{groupId}/entries`. Use {@see protocolGroup()} instead.
+     */
     public function protocolGroupEntries(int $protocolId, int $groupId): \miralsoft\docbee\api\Resource\ProtocolGroupEntriesResource
     {
         return new \miralsoft\docbee\api\Resource\ProtocolGroupEntriesResource($this->http, $protocolId, $groupId);

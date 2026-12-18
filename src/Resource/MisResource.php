@@ -225,7 +225,8 @@ final class MisResource
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
-     * @deprecated
+     * @deprecated Docbee marks `GET mis/requestServiceTypeChartData` as deprecated and names no replacement;
+     *             expect it to be removed from the API.
      */
     public function getRequestServiceTypeChartData(array $params = []): array
     {
@@ -235,7 +236,8 @@ final class MisResource
     /**
      * @param array<string, mixed> $params
      * @return array<string, mixed>
-     * @deprecated
+     * @deprecated Docbee marks `GET mis/requestWorkerChartData` as deprecated and names no replacement;
+     *             expect it to be removed from the API.
      */
     public function getRequestWorkerChartData(array $params = []): array
     {

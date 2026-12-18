@@ -27,27 +27,51 @@ final class ProtocolTemplateResource extends AbstractResource
         $this->http->put("{$this->endpoint}/{$id}/revision", []);
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * Returns the component of a protocol template.
+     *
+     * @return array<string, mixed>
+     *
+     * @deprecated Docbee marks `GET protocolTemplate/{templateId}/component` as deprecated and names no replacement;
+     *             expect it to be removed from the API.
+     */
     public function getComponent(int $templateId): array
     {
         return $this->http->get("{$this->endpoint}/{$templateId}/component");
     }
     /**
+     * Creates or updates the component of a protocol template.
+     *
      * @param array<string, mixed> $data
      * @return array<string, mixed>
+     *
+     * @deprecated Docbee marks `PUT protocolTemplate/{templateId}/component` as deprecated and names no replacement;
+     *             expect it to be removed from the API.
      */
     public function updateComponent(int $templateId, array $data): array
     {
         return $this->http->put("{$this->endpoint}/{$templateId}/component", $data);
     }
-    /** @return array<string, mixed> */
+    /**
+     * Returns the component of a group of a protocol template.
+     *
+     * @return array<string, mixed>
+     *
+     * @deprecated Docbee marks `GET protocolTemplate/{templateId}/group/{groupId}/component` as deprecated and names no replacement;
+     *             expect it to be removed from the API.
+     */
     public function getGroupComponent(int $templateId, int $groupId): array
     {
         return $this->http->get("{$this->endpoint}/{$templateId}/group/{$groupId}/component");
     }
     /**
+     * Creates or updates the component of a group of a protocol template.
+     *
      * @param array<string, mixed> $data
      * @return array<string, mixed>
+     *
+     * @deprecated Docbee marks `PUT protocolTemplate/{templateId}/group/{groupId}/component` as deprecated and names no replacement;
+     *             expect it to be removed from the API.
      */
     public function updateGroupComponent(int $templateId, int $groupId, array $data): array
     {
