@@ -18,6 +18,15 @@ final class ExportProfileResource extends AbstractResource
     protected string $dtoClass = ExportProfileDTO::class;
     protected string $listKey  = 'exportProfile';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'exportType', 'fileName', 'name',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /** @return list<array<string, mixed>> */
     public function getExportEncodings(): array
     {

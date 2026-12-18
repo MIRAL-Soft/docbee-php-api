@@ -43,6 +43,8 @@ final class MessageResource extends AbstractResource
     private const array ALL_FIELDS = [
         'id', 'link', 'receivers', 'ccReceivers', 'sender', 'subject', 'message', 'messageHtml',
         'messageType', 'deliveryStatus', 'comment', 'createdDate', 'sendDate', 'ticketMessageId',
+        // the spellings of the API specification, which Docbee does not send (2026-12-17)
+        'receiver', 'created',
     ];
 
     protected array $findFields        = self::ALL_FIELDS;

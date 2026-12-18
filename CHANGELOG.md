@@ -46,6 +46,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   since removed that route; it answered 404 when checked on 2026-12-17. So in 2.0.0 the fix
   never took effect for conditions, and `create()`, `find()`, `update()` and `delete()` were
   affected as well, contrary to the entry. The entry for reactions and settings is correct.
+- **Records read without a field list were nearly empty.** Without a `fields` parameter Docbee
+  answers almost every endpoint with little more than `id` and `name` (checked live on every
+  resource the tenant holds data for): a customer came back with 2 of its 19 fields, a ticket
+  with 3 of 45, so most getters returned null unless the caller listed the fields. Every
+  resource now requests the fields its DTO reads, in `find()` and in `list()`, `listAll()`,
+  `cursor()`, `findModifiedSince()` and `findCreatedSince()`. Documents and invoices keep their
+  curated set. Responses grow accordingly (100 tickets: 7 KB and 0.49 s before, 130 KB and
+  0.64 s now); an explicit `QueryBuilder::fields()` still takes precedence for slim scans. A
+  unit test fails when a DTO reads a field its resource does not request.
 - **`documentTasks()` listed nothing.** It read the list key `docBeeDocumentTask`, but the server
   sends `task`, so `list()`, `listAll()`, `cursor()`, `findByDocument()` and `findFinished()` returned
   no tasks while `count()` reported thousands. The resource now reads `task` and requests every

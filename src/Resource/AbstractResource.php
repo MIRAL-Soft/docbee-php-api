@@ -85,7 +85,8 @@ abstract class AbstractResource
      *
      * Subclasses should set this to the same value as `$findFields` (or a superset)
      * to guarantee that list DTOs are as fully populated as single-record DTOs.
-     * Leave empty to preserve the API's narrow default field selection.
+     * Every resource of this library sets it, because Docbee's default answer holds little
+     * more than id and name. Leave empty only to get exactly that default.
      *
      * When the caller explicitly sets fields via `QueryBuilder::fields([...])`,
      * that explicit selection takes precedence and this default is ignored, so
@@ -179,25 +180,10 @@ abstract class AbstractResource
      * {@see find()}.  Callers that need a slim projection can always override by
      * passing an explicit `QueryBuilder::new()->fields([...])`.
      *
-     * **Docbee API field behaviour on resources without `$defaultListFields`:**
-     * The default list response omits many DTO fields.
-     * Getter methods for omitted fields return `null` silently, no error is raised.
-     * Use `QueryBuilder::new()->fields([...])` to request specific fields explicitly:
-     *
-     * ```php
-     * // Without fields(): number will be null on every ServiceTypeDTO
-     * $types = $client->serviceTypes()->list();
-     *
-     * // With fields(): number is present
-     * $types = $client->serviceTypes()->list(
-     *     QueryBuilder::new()->fields(['id', 'name', 'number', 'deactivated'])
-     * );
-     * ```
-     *
-     * Known fields that require explicit request in list responses:
-     * `ServiceType.number`, `DocBeeDocument.erpReferenceNumber`,
-     * `DocBeeDocument.ticket`, `customFields` (use dot-notation
-     * `customFields.id,customFields.value` to get values, not just IDs).
+     * **Docbee API field behaviour:** without a `fields` parameter Docbee answers with little
+     * more than id and name, and getters for omitted fields return `null` silently. Every
+     * resource of this library therefore configures `$defaultListFields`. For `customFields`
+     * use dot-notation (`customFields.id,customFields.value`) to get values, not just IDs.
      *
      * @return list<T>
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException

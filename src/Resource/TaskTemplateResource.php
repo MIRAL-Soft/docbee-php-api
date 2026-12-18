@@ -17,4 +17,18 @@ final class TaskTemplateResource extends AbstractResource
     protected string $endpoint = 'taskTemplate';
     protected string $dtoClass = TaskTemplateDTO::class;
     protected string $listKey  = 'taskTemplate';
+
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'materialTemplates', 'planningTimeTemplates', 'workLogTemplates',
+        'alternativeLocationAddress', 'alternativeLocationLatitude', 'alternativeLocationLongitude',
+        'arrivalEstimate', 'contingent', 'customer', 'customerContact', 'customerLocation',
+        'customerObjects', 'description', 'dueDateOffset', 'dueDateTime', 'estimate', 'internalDescription',
+        'name', 'planningEstimate', 'remainingEstimate', 'returnEstimate', 'serviceType', 'templateName',
+        'workers',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
 }

@@ -30,6 +30,8 @@ final class RuleEngineConditionResource extends AbstractResource
     private const array ALL_FIELDS = [
         'id', 'link', 'comparator', 'propertyType', 'domain', 'property', 'value', 'propertyName',
         'domainName', 'propertyEntityId', 'timeBound',
+        // the name of the API specification, which Docbee does not send (2026-12-18)
+        'type',
     ];
 
     protected array $findFields        = self::ALL_FIELDS;

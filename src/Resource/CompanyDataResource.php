@@ -20,4 +20,14 @@ final class CompanyDataResource extends AbstractResource
     protected string $endpoint = 'companyData';
     protected string $dtoClass = CompanyDataDTO::class;
     protected string $listKey  = 'companyData';
+
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'isDefault', 'city', 'documentLogo', 'faxNumber', 'name', 'pdfLayout',
+        'street', 'telephoneNumber', 'websiteLogo', 'zipcode',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
 }

@@ -33,6 +33,18 @@ final class CustomerContactResource extends AbstractResource
     protected string $dtoClass = CustomerContactDTO::class;
     protected string $listKey  = 'customerContact';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'customer', 'customerLocation', 'temporary', 'customFields', 'email',
+        'firstName', 'gender', 'info', 'labeling', 'lastName', 'mobile', 'name', 'sendEmail',
+        'sendEmailIfSelected', 'sendFax', 'sendFaxIfSelected', 'syncToApp', 'telefax', 'telephone',
+        'website',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /** Fewest digits {@see findByPhone()} accepts; shorter input is not a phone number. */
     public const int PHONE_MIN_DIGITS = 6;
 

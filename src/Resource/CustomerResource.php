@@ -43,6 +43,17 @@ final class CustomerResource extends AbstractResource
     protected string $dtoClass = CustomerDTO::class;
     protected string $listKey  = 'customer';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'created', 'modified', 'defaultCustomerLocation', 'companyData', 'customFields',
+        'customerId', 'customerStatus', 'info', 'inhouse', 'name', 'shortName', 'syncToApp', 'warning',
+        'wildcardAddress', 'erpCompany',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /**
      * Finds a customer by their ERP customer ID (e.g. "K-10042" or "12355").
      *

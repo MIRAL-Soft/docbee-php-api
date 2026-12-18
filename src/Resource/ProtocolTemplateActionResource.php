@@ -17,6 +17,16 @@ final class ProtocolTemplateActionResource extends AbstractResource
     protected string $dtoClass = ProtocolTemplateActionDTO::class;
     protected string $listKey  = 'protocolTemplateAction';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'group', 'groupEntryMapping', 'groupContainer', 'conditionCollection', 'name',
+        'conditions', 'reactions', 'conditionCollections', 'position',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function __construct(HttpClientInterface $http, int $templateId)
     {
         $this->endpoint = "protocolTemplate/{$templateId}/action";
