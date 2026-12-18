@@ -15,13 +15,13 @@ final class ServiceProviderDTO extends AbstractDTO
         /** REST API Link */
         private readonly ?string $link,
         /** deactivated */
-        private readonly ?bool $deactivated,
+        private ?bool $deactivated,
         /** email */
-        private readonly ?string $email,
+        private ?string $email,
         /** number */
-        private readonly ?string $number,
+        private ?string $number,
         /** shortName */
-        private readonly ?string $shortName,
+        private ?string $shortName,
         /** @var CustomFieldValueDTO[]|null list of customFieldValues */
         private ?array $customFields,
         /** name */
@@ -149,7 +149,11 @@ final class ServiceProviderDTO extends AbstractDTO
             'taskTemplateProfiles' => $this->taskTemplateProfiles,
             'serviceTypeProfiles' => $this->serviceTypeProfiles,
             'protocolTemplateProfiles' => $this->protocolTemplateProfiles,
-            'calendarRegion' => $this->calendarRegion
+            'calendarRegion' => $this->calendarRegion,
+            'deactivated' => $this->deactivated,
+            'email' => $this->email,
+            'number' => $this->number,
+            'shortName' => $this->shortName,
         ], fn($v) => $v !== null);
     }
 

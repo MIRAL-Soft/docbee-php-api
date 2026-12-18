@@ -46,6 +46,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   since removed that route; it answered 404 when checked on 2026-12-17. So in 2.0.0 the fix
   never took effect for conditions, and `create()`, `find()`, `update()` and `delete()` were
   affected as well, contrary to the entry. The entry for reactions and settings is correct.
+- **`ServiceProviderDTO` did not write `shortName`, `deactivated`, `number` and `email`.** The API
+  specification lists them in the create and update schemas; `toArray()` now includes them.
 - **The read-only integration tests skipped every 404.** They treated a 404 as a module the tenant
   has not licensed, which hid paths Docbee does not serve: the rule-engine conditions, the four
   paths above. A 404 now fails the test; only a lookup of a configured ID that may not exist skips.
