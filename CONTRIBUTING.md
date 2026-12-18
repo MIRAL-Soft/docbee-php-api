@@ -32,7 +32,7 @@ It runs, in this order:
 | Unit tests | `composer test` | the offline unit suite |
 | Dependencies | `composer audit` | no known security advisories in the locked dependencies |
 
-CI runs the same checks on PHP 8.3 and 8.4, once against the lock file and once with the newest and
+CI runs the same checks on PHP 8.3, 8.4 and 8.5, once against the lock file and once with the newest and
 the lowest dependency versions the constraints allow.
 
 ## Tests

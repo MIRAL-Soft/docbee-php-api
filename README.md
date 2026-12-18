@@ -1410,7 +1410,7 @@ The spec URL and all paths are configured in `config/api-compat.php`.  This file
 
 **PHP 8.3+ is required** (the library uses typed class constants and `#[\Override]`).
 Note that a default XAMPP/PHP 8.2 will refuse to install the dev dependencies, use a
-PHP 8.3 or 8.4 binary.
+PHP 8.3 or newer binary.
 
 `composer.lock` is committed so that development and CI use the same tool versions; Composer
 ignores it for projects that install the library.
@@ -1427,7 +1427,7 @@ contributions are in `CONTRIBUTING.md`, the release procedure in `RELEASING.md`.
 ### Continuous Integration
 
 `.github/workflows/ci.yml` runs on every push and pull request: Composer validation, PSR-12,
-PHPStan level 8, the unit suite and `composer audit` on **PHP 8.3 and 8.4** against the lock
+PHPStan level 8, the unit suite and `composer audit` on **PHP 8.3, 8.4 and 8.5** against the lock
 file, and the unit suite again with the newest and with the lowest dependency versions the
 constraints allow. Integration tests are **not** run in CI (they need live credentials): run
 them locally as described below.
