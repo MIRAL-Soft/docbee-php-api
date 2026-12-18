@@ -45,7 +45,14 @@ final class UserActivityDTO extends AbstractDTO
         /** Email of a user. Only used if user is not provided. */
         private ?string $userEmail,
         /** Telephone or mobile number of a user. Only used if user is not provided. */
-        private ?string $userPhoneNumber
+        private ?string $userPhoneNumber,
+        /** Ticket (Vorgang) identifier when not expanded; expanded object when requested via fields */
+        private readonly ?int $ticket = null,
+        /**
+         * DocBeeDocument (Leistung) identifier when not expanded; expanded object when requested
+         * via fields
+         */
+        private readonly ?int $docBeeDocument = null
     ) {
     }
 
@@ -70,7 +77,9 @@ final class UserActivityDTO extends AbstractDTO
             url: self::toString($data['url'] ?? null),
             user: self::toInt($data['user'] ?? null),
             userEmail: self::toString($data['userEmail'] ?? null),
-            userPhoneNumber: self::toString($data['userPhoneNumber'] ?? null)
+            userPhoneNumber: self::toString($data['userPhoneNumber'] ?? null),
+            ticket: self::toInt($data['ticket'] ?? null),
+            docBeeDocument: self::toInt($data['docBeeDocument'] ?? null)
         );
     }
 
@@ -167,5 +176,13 @@ final class UserActivityDTO extends AbstractDTO
     public function getUserPhoneNumber(): ?string
     {
         return $this->userPhoneNumber;
+    }
+    public function getTicket(): ?int
+    {
+        return $this->ticket;
+    }
+    public function getDocBeeDocument(): ?int
+    {
+        return $this->docBeeDocument;
     }
 }

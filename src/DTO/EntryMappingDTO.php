@@ -21,7 +21,12 @@ final class EntryMappingDTO extends AbstractDTO
         /** protocolTemplateEntry */
         private ?int $protocolTemplateEntry,
         /** isMultiGroupLabel */
-        private ?bool $isMultiGroupLabel
+        private ?bool $isMultiGroupLabel,
+        /**
+         * Width of the entry inside a group with horizontal orientation; null is displayed like
+         * AUTO
+         */
+        private ?string $width = null
     ) {
     }
 
@@ -34,7 +39,8 @@ final class EntryMappingDTO extends AbstractDTO
             link: self::toString($data['link'] ?? null),
             entryStyle: self::toInt($data['entryStyle'] ?? null),
             protocolTemplateEntry: self::toInt($data['protocolTemplateEntry'] ?? null),
-            isMultiGroupLabel: isset($data['isMultiGroupLabel']) ? self::toBool($data['isMultiGroupLabel']) : null
+            isMultiGroupLabel: isset($data['isMultiGroupLabel']) ? self::toBool($data['isMultiGroupLabel']) : null,
+            width: self::toString($data['width'] ?? null)
         );
     }
 
@@ -43,7 +49,8 @@ final class EntryMappingDTO extends AbstractDTO
     {
         return array_filter([
             'protocolTemplateEntry' => $this->protocolTemplateEntry,
-            'isMultiGroupLabel' => $this->isMultiGroupLabel
+            'isMultiGroupLabel' => $this->isMultiGroupLabel,
+            'width' => $this->width
         ], fn($v) => $v !== null);
     }
 
@@ -70,5 +77,9 @@ final class EntryMappingDTO extends AbstractDTO
     public function getIsMultiGroupLabel(): ?bool
     {
         return $this->isMultiGroupLabel;
+    }
+    public function getWidth(): ?string
+    {
+        return $this->width;
     }
 }

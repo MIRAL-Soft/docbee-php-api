@@ -29,7 +29,15 @@ final class ProtocolTemplateReactionDTO extends AbstractDTO
         /** domain */
         private ?string $domain,
         /** property */
-        private ?string $property
+        private ?string $property,
+        /** Whether the modules the reaction type requires are licensed and active for the mandant */
+        private readonly ?bool $typeAvailable = null,
+        /**
+         * The keys of the modules the reaction type requires that are licensed but switched off
+         * (e.g
+         * @var array<int, string>|null
+         */
+        private readonly ?array $typeInactiveModules = null
     ) {
     }
 
@@ -46,7 +54,11 @@ final class ProtocolTemplateReactionDTO extends AbstractDTO
             value: self::toString($data['value'] ?? null),
             data: self::toString($data['data'] ?? null),
             domain: self::toString($data['domain'] ?? null),
-            property: self::toString($data['property'] ?? null)
+            property: self::toString($data['property'] ?? null),
+            typeAvailable: isset($data['typeAvailable']) ? self::toBool($data['typeAvailable']) : null,
+            typeInactiveModules: isset($data['typeInactiveModules']) && is_array($data['typeInactiveModules'])
+                ? array_values(array_map('strval', $data['typeInactiveModules']))
+                : null
         );
     }
 
@@ -101,5 +113,16 @@ final class ProtocolTemplateReactionDTO extends AbstractDTO
     public function getProperty(): ?string
     {
         return $this->property;
+    }
+    public function isTypeAvailable(): ?bool
+    {
+        return $this->typeAvailable;
+    }
+    /**
+     * @return array<int, string>|null
+     */
+    public function getTypeInactiveModules(): ?array
+    {
+        return $this->typeInactiveModules;
     }
 }

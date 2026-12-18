@@ -87,7 +87,12 @@ final class ProtocolTemplateEntryDTO extends AbstractDTO
         /** selectionCategory */
         private ?int $selectionCategory,
         /** pdfStyle */
-        private ?string $pdfStyle
+        private ?string $pdfStyle,
+        /**
+         * Write the selected option in its color into the PDF, used for entry type SELECTION and
+         * SELECTION_CATEGORY
+         */
+        private ?bool $pdfUseOptionColor = null
     ) {
     }
 
@@ -132,7 +137,8 @@ final class ProtocolTemplateEntryDTO extends AbstractDTO
             maxValue: self::toFloat($data['maxValue'] ?? null),
             observerCategory: self::toInt($data['observerCategory'] ?? null),
             selectionCategory: self::toInt($data['selectionCategory'] ?? null),
-            pdfStyle: self::toString($data['pdfStyle'] ?? null)
+            pdfStyle: self::toString($data['pdfStyle'] ?? null),
+            pdfUseOptionColor: isset($data['pdfUseOptionColor']) ? self::toBool($data['pdfUseOptionColor']) : null
         );
     }
 
@@ -170,7 +176,8 @@ final class ProtocolTemplateEntryDTO extends AbstractDTO
             'maxValue' => $this->maxValue,
             'observerCategory' => $this->observerCategory,
             'selectionCategory' => $this->selectionCategory,
-            'pdfStyle' => $this->pdfStyle
+            'pdfStyle' => $this->pdfStyle,
+            'pdfUseOptionColor' => $this->pdfUseOptionColor
         ], fn($v) => $v !== null);
     }
 
@@ -328,5 +335,9 @@ final class ProtocolTemplateEntryDTO extends AbstractDTO
     public function getPdfStyle(): ?string
     {
         return $this->pdfStyle;
+    }
+    public function isPdfUseOptionColor(): ?bool
+    {
+        return $this->pdfUseOptionColor;
     }
 }

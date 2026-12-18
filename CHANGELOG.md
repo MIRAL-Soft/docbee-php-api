@@ -103,6 +103,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `move()` on document task work logs (to another task) and on document travel logs (to another
   document).
 - `PlanningTimeDTO::getOnlyForWorkers()`.
+- New fields on existing records, each with a getter: `AwayDTO` (`externalAppName`, `externalId`),
+  `ContingentDTO::isExternal()`, `CustomFieldDTO::isWithTimeSeriesData()`,
+  `DashboardWidgetDTO::getReportElement()`, `DocBeeDocumentDTO::getCreateTicketData()`, `ElementDTO`
+  and `SelectionValueDTO` (`icon`, `color`), `EntryMappingDTO::getWidth()`, `ErrorLogDTO`
+  (`lastOccurred`, `persistentError`), `GroupDTO` (`color`, `pdfUseGroupColor`),
+  `ProtocolTemplateActionDTO::getPosition()`, `ProtocolTemplateEntryDTO::isPdfUseOptionColor()`,
+  `ProtocolTemplateReactionDTO` (`typeAvailable`, `typeInactiveModules`), `ServiceProviderDTO` (12
+  fields: profiles, queues, permission groups, `maxUsers`, `withQueue`, `calendarRegion`),
+  `UserActivityDTO` (`ticket`, `docBeeDocument`) and `UserAndQueueDTO::getLink()`.
 - `erpCompanies()`: ERP companies of a multi-company ERP, with `ErpCompanyDTO`.
 - `agreementContentItems($agreementId)` and `agreementTemplateContentItems($agreementTemplateId)`: the
   text lines of an agreement and of an agreement template, with `AgreementContentItemDTO` and
