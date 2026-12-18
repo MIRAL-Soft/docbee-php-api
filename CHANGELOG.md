@@ -138,6 +138,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - `RuleEngineActionDTO::getConditions()`: Docbee no longer sends the flat condition list, so it
   returns null. Use the condition groups instead.
+Docbee marks these operations as deprecated; the methods that call them are marked too.
+
+- `users()->changePassword()`: use `changeMyPassword()`. The endpoint changes the password of the
+  current user, not of another user as the method's description said.
+- `protocolGroupEntries($protocolId, $groupId)` and `ProtocolGroupEntriesResource`: use
+  `protocolGroup($protocolId)`.
+- `protocolTemplates()->getComponent()`, `updateComponent()`, `getGroupComponent()` and
+  `updateGroupComponent()`, and `MisResource::getRequestServiceTypeChartData()` and
+  `getRequestWorkerChartData()`: Docbee names no replacement.
 
 ---
 

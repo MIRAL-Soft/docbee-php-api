@@ -14,6 +14,10 @@ use miralsoft\docbee\api\DTO\ProtocolEntryDTO;
  * Each "group instance" is addressed by a zero-based groupIdx. Standard CRUD methods
  * inherited from AbstractResource operate on individual instances via groupIdx as the ID.
  *
+ * @deprecated Docbee marks `protocol/{protocolId}/protocolGroupEntries/{groupId}` as deprecated in
+ *             favour of `protocol/{protocolId}/group/{groupId}/entries`. Use
+ *             `$client->protocolGroup($protocolId)` instead.
+ *
  * @extends AbstractResource<ProtocolEntryDTO>
  */
 final class ProtocolGroupEntriesResource extends AbstractResource

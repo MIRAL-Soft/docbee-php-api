@@ -163,9 +163,15 @@ final class UserResource extends AbstractResource
     }
 
     /**
-     * Change password for a specific user (admin).
+     * Changes the password of the current user (`POST user/changePassword`).
+     *
+     * The endpoint changes the password of the user the token belongs to, not of another
+     * user, as this method's former description said.
      *
      * @param array<string, mixed> $data
+     *
+     * @deprecated Docbee marks `POST user/changePassword` as deprecated in favour of
+     *             `user/me/changePassword`. Use {@see changeMyPassword()} instead.
      */
     public function changePassword(array $data): void
     {
