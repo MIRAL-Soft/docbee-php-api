@@ -23,6 +23,14 @@ final class RuleEngineConditionCollectionResource extends AbstractResource
     protected string $dtoClass = RuleEngineConditionCollectionDTO::class;
     protected string $listKey  = 'conditionCollection';
 
+    // Without `fields` Docbee returns little more than id and link (live-verified 2026-12-18).
+    private const array ALL_FIELDS = [
+        'id', 'link', 'type', 'treeLevel', 'superordinate', 'conditions',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function __construct(HttpClientInterface $http, private readonly int $actionId)
     {
         $this->endpoint = "ruleEngineAction/{$actionId}/conditionCollection";

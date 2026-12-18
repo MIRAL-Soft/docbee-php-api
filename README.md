@@ -267,6 +267,25 @@ foreach ($client->ruleEngineConditionCollections(3)->listAll() as $group) {
 }
 ```
 
+Docbee returns a condition flat, with `propertyType`, `domain`, `property` and `value`, but
+expects it nested when it is written: `type`, `comparator` and a `data` object holding `domain`,
+`property` and `value`. `RuleEngineConditionDTO` reads both shapes, and `toArray()` gives the
+nested one, so `toArray()` of a condition read with `find()` is a valid body for `update()`:
+
+```php
+$condition = $client->ruleEngineConditions(3)->find(12);
+$condition->getType();     // e.g. "ID"
+$condition->getDomain();   // e.g. "ticket"
+$condition->getProperty(); // e.g. "status"
+$condition->getValue();    // e.g. [3, 4]
+
+$client->ruleEngineConditions(3)->create([
+    'type'       => 'BOOLEAN',
+    'comparator' => 'EQUALS',
+    'data'       => ['domain' => 'customer', 'property' => 'inhouse', 'value' => true],
+]);
+```
+
 ---
 
 ## Common Operations
