@@ -722,6 +722,23 @@ final class DocbeeClient
     }
 
     /**
+     * Returns the content item resource for a specific agreement.
+     */
+    public function agreementContentItems(int $agreementId): \miralsoft\docbee\api\Resource\AgreementContentItemResource
+    {
+        return new \miralsoft\docbee\api\Resource\AgreementContentItemResource($this->http, $agreementId);
+    }
+
+    /**
+     * Returns the content item template resource for a specific agreement template.
+     */
+    public function agreementTemplateContentItems(
+        int $agreementTemplateId,
+    ): \miralsoft\docbee\api\Resource\AgreementContentItemTemplateResource {
+        return new \miralsoft\docbee\api\Resource\AgreementContentItemTemplateResource($this->http, $agreementTemplateId);
+    }
+
+    /**
      * Returns the agreement period resource for a specific agreement.
      */
     public function agreementPeriods(int $agreementId): \miralsoft\docbee\api\Resource\AgreementPeriodResource
