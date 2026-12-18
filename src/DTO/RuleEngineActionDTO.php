@@ -118,6 +118,7 @@ final class RuleEngineActionDTO extends AbstractDTO
      *             {@see getConditionCollection()} and
      *             `$client->ruleEngineConditions($actionId, $groupId)` instead.
      */
+    #[\Deprecated(message: 'Docbee no longer sends the flat condition list; use the condition groups', since: '2.1.0')]
     public function getConditions(): ?array
     {
         return $this->conditions;

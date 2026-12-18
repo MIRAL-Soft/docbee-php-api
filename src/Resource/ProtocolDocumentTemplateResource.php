@@ -9,9 +9,10 @@ use miralsoft\docbee\api\DTO\ProtocolDocumentTemplateDTO;
 use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 
 /**
- * Provides access to Docbee ProtocolDocumentTemplate records.
- * When $protocolTemplateId is provided, uses the sub-resource endpoint
- * v1/protocolTemplate/{id}/documentTemplate; otherwise uses v1/protocolDocumentTemplate.
+ * Provides access to Docbee ProtocolDocumentTemplate records under `v1/protocolDocumentTemplate`.
+ *
+ * Docbee has no `protocolTemplate/{id}/documentTemplate` sub-path; it answers 404 and the API
+ * specification does not list it. Passing an ID therefore throws. Filter the list by `getProtocolTemplate()` instead.
  *
  * @extends AbstractResource<ProtocolDocumentTemplateDTO>
  */
@@ -32,14 +33,19 @@ final class ProtocolDocumentTemplateResource extends AbstractResource
     protected array $findFields        = self::ALL_FIELDS;
     protected array $defaultListFields = self::ALL_FIELDS;
 
+    /**
+     * @param int|null $protocolTemplateId Must be null: Docbee has no per-parent endpoint.
+     * @throws \InvalidArgumentException when an ID is given.
+     */
     public function __construct(HttpClientInterface $http, ?int $protocolTemplateId = null)
     {
-        if ($protocolTemplateId !== null && $protocolTemplateId <= 0) {
-            throw new \InvalidArgumentException('protocolTemplateId must be a positive integer.');
+        if ($protocolTemplateId !== null) {
+            throw new \InvalidArgumentException(
+                'Docbee has no protocolTemplate/{id}/documentTemplate endpoint. '
+                . 'Call protocolDocumentTemplates() without an ID and filter by getProtocolTemplate().'
+            );
         }
-        $this->endpoint = $protocolTemplateId !== null
-            ? "protocolTemplate/{$protocolTemplateId}/documentTemplate"
-            : 'protocolDocumentTemplate';
+        $this->endpoint = 'protocolDocumentTemplate';
         parent::__construct($http);
     }
 }

@@ -17,10 +17,14 @@ use ReflectionNamedType;
  * A resource without a client method can only be used by building an HttpClient by hand, and
  * the README does not mention it. This test lists every concrete class in `src/Resource` and
  * fails for one that no public client method returns. It also calls every client method with
- * placeholder IDs; none of them sends a request.
+ * placeholder IDs; none of them sends a request. The methods for endpoints Docbee does not have
+ * must throw instead of returning a resource that can only fail with 404.
  */
 final class ClientFactoryCoverageTest extends TestCase
 {
+    /** Client methods for endpoints Docbee does not have; they throw. */
+    private const array UNAVAILABLE = ['observerTypes', 'requestTypes'];
+
     /**
      * @return array<string, ReflectionMethod>
      */
@@ -59,18 +63,66 @@ final class ClientFactoryCoverageTest extends TestCase
     {
         $client = new DocbeeClient(new DocbeeConfig(tenant: 'testco', token: 'tok'));
         $checked = 0;
+        // Deprecated methods are called on purpose; PHP 8.4+ reports them through #[\Deprecated].
+        set_error_handler(static fn(): bool => true, E_USER_DEPRECATED);
+        try {
+            $this->callEveryFactory($client, $checked);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertGreaterThan(100, $checked);
+    }
+
+    private function callEveryFactory(DocbeeClient $client, int &$checked): void
+    {
 
         foreach (self::factories() as $class => $method) {
             $args = [];
             foreach ($method->getParameters() as $parameter) {
                 $type = $parameter->getType();
-                $args[] = $type instanceof ReflectionNamedType && $type->getName() === 'string' ? 'ticketMapView' : 7;
+                $args[] = match (true) {
+                    // an ID there throws, because Docbee has no per-parent endpoint
+                    in_array($method->getName(), ['paymentProfileMappings', 'protocolDocumentTemplates'], true) => null,
+                    $type instanceof ReflectionNamedType && $type->getName() === 'string' => 'ticketMapView',
+                    default => 7,
+                };
+            }
+
+            if (in_array($method->getName(), self::UNAVAILABLE, true)) {
+                try {
+                    $method->invokeArgs($client, $args);
+                    $this->fail($method->getName() . '() must throw: Docbee has no such endpoint.');
+                } catch (\BadMethodCallException $e) {
+                    $this->assertStringContainsString('Docbee has no', $e->getMessage());
+                }
+                continue;
             }
 
             $this->assertInstanceOf($class, $method->invokeArgs($client, $args), $method->getName());
             $checked++;
         }
+    }
 
-        $this->assertGreaterThan(100, $checked);
+    public function testPerParentIdsThatDocbeeDoesNotServeThrow(): void
+    {
+        $client = new DocbeeClient(new DocbeeConfig(tenant: 'testco', token: 'tok'));
+
+        foreach (['paymentProfileMappings', 'protocolDocumentTemplates'] as $method) {
+            try {
+                $client->{$method}(5);
+                $this->fail("{$method}(5) must throw: Docbee has no per-parent endpoint.");
+            } catch (\InvalidArgumentException $e) {
+                $this->assertStringContainsString('without an ID', $e->getMessage());
+            }
+        }
+    }
+
+    public function testDeprecatedClientMethodsCarryTheDeprecatedAttribute(): void
+    {
+        foreach (['observerTypes', 'requestTypes', 'protocolGroupEntries'] as $name) {
+            $attributes = (new ReflectionMethod(DocbeeClient::class, $name))->getAttributes(\Deprecated::class);
+            $this->assertCount(1, $attributes, "{$name}() has #[\\Deprecated].");
+        }
     }
 }

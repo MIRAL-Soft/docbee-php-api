@@ -121,8 +121,20 @@ final class CustomerResourceTest extends TestCase
             ->with($this->stringContains('search=Acme'))
             ->willReturn(['totalCount' => 0, 'customer' => []]);
 
-        $results = $this->resource->findByName('Acme');
+        $deprecations = [];
+        set_error_handler(function (int $errno, string $message) use (&$deprecations): bool {
+            $deprecations[] = $message;
+            return true;
+        }, E_USER_DEPRECATED);
+        try {
+            $results = $this->resource->findByName('Acme');
+        } finally {
+            restore_error_handler();
+        }
+
         $this->assertSame([], $results);
+        // PHP 8.4+ reports the deprecation through #[\Deprecated]; PHP 8.3 ignores the attribute.
+        $this->assertCount(PHP_VERSION_ID >= 80400 ? 1 : 0, $deprecations);
     }
 
     public function testFindByCustomerStatusFiltersCorrectly(): void
