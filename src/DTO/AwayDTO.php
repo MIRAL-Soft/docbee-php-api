@@ -27,7 +27,11 @@ final class AwayDTO extends AbstractDTO
         /** user identifier */
         private ?int $substitutionUser,
         /** user identifier */
-        private ?int $user
+        private ?int $user,
+        /** Name of the external application the away comes from */
+        private ?string $externalAppName = null,
+        /** Identifier of the away in the external application */
+        private ?string $externalId = null
     ) {
     }
 
@@ -43,7 +47,9 @@ final class AwayDTO extends AbstractDTO
             isPeriod: isset($data['isPeriod']) ? self::toBool($data['isPeriod']) : null,
             startDate: self::toString($data['startDate'] ?? null),
             substitutionUser: self::toInt($data['substitutionUser'] ?? null),
-            user: self::toInt($data['user'] ?? null)
+            user: self::toInt($data['user'] ?? null),
+            externalAppName: self::toString($data['externalAppName'] ?? null),
+            externalId: self::toString($data['externalId'] ?? null)
         );
     }
 
@@ -56,7 +62,9 @@ final class AwayDTO extends AbstractDTO
             'isPeriod' => $this->isPeriod,
             'startDate' => $this->startDate,
             'substitutionUser' => $this->substitutionUser,
-            'user' => $this->user
+            'user' => $this->user,
+            'externalAppName' => $this->externalAppName,
+            'externalId' => $this->externalId
         ], fn($v) => $v !== null);
     }
 
@@ -95,5 +103,13 @@ final class AwayDTO extends AbstractDTO
     public function getUser(): ?int
     {
         return $this->user;
+    }
+    public function getExternalAppName(): ?string
+    {
+        return $this->externalAppName;
+    }
+    public function getExternalId(): ?string
+    {
+        return $this->externalId;
     }
 }

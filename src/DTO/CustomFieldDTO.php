@@ -55,7 +55,9 @@ final class CustomFieldDTO extends AbstractDTO
          */
         private ?array $showPermissionUserProfiles,
         /** visible for customer */
-        private ?bool $visibleForCustomer
+        private ?bool $visibleForCustomer,
+        /** With time series data */
+        private readonly ?bool $withTimeSeriesData = null
     ) {
     }
 
@@ -86,7 +88,8 @@ final class CustomFieldDTO extends AbstractDTO
             name: self::toString($data['name'] ?? null),
             searchable: isset($data['searchable']) ? self::toBool($data['searchable']) : null,
             showPermissionUserProfiles: isset($data['showPermissionUserProfiles']) && is_array($data['showPermissionUserProfiles']) ? $data['showPermissionUserProfiles'] : null,
-            visibleForCustomer: isset($data['visibleForCustomer']) ? self::toBool($data['visibleForCustomer']) : null
+            visibleForCustomer: isset($data['visibleForCustomer']) ? self::toBool($data['visibleForCustomer']) : null,
+            withTimeSeriesData: isset($data['withTimeSeriesData']) ? self::toBool($data['withTimeSeriesData']) : null
         );
     }
 
@@ -200,5 +203,9 @@ final class CustomFieldDTO extends AbstractDTO
     public function getVisibleForCustomer(): ?bool
     {
         return $this->visibleForCustomer;
+    }
+    public function isWithTimeSeriesData(): ?bool
+    {
+        return $this->withTimeSeriesData;
     }
 }

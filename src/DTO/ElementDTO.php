@@ -17,7 +17,11 @@ final class ElementDTO extends AbstractDTO
         /** REST API Link */
         private readonly ?string $link,
         /** name */
-        private ?string $name
+        private ?string $name,
+        /** Name of an icon of the curated Material icon list, e.g */
+        private ?string $icon = null,
+        /** HTML color code in hexadecimal representation */
+        private ?string $color = null
     ) {
     }
 
@@ -28,7 +32,9 @@ final class ElementDTO extends AbstractDTO
             id: self::toInt($data['id'] ?? null),
             modified: self::toString($data['modified'] ?? null),
             link: self::toString($data['link'] ?? null),
-            name: self::toString($data['name'] ?? null)
+            name: self::toString($data['name'] ?? null),
+            icon: self::toString($data['icon'] ?? null),
+            color: self::toString($data['color'] ?? null)
         );
     }
 
@@ -36,7 +42,9 @@ final class ElementDTO extends AbstractDTO
     public function toArray(): array
     {
         return array_filter([
-            'name' => $this->name
+            'name' => $this->name,
+            'icon' => $this->icon,
+            'color' => $this->color
         ], fn($v) => $v !== null);
     }
 
@@ -55,5 +63,13 @@ final class ElementDTO extends AbstractDTO
     public function getName(): ?string
     {
         return $this->name;
+    }
+    public function getIcon(): ?string
+    {
+        return $this->icon;
+    }
+    public function getColor(): ?string
+    {
+        return $this->color;
     }
 }

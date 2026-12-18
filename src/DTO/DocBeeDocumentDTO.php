@@ -151,7 +151,13 @@ final class DocBeeDocumentDTO extends AbstractDTO
         /** @var list<int>|null tag identifiers */
         private ?array $tags = null,
         /** ERP company identifier */
-        private readonly ?int $erpCompany = null
+        private readonly ?int $erpCompany = null,
+        /**
+         * Ids replacing the defaults of the ticket created with the document; only evaluated when
+         * a ticket is created and the user has ROLE_TICKET_CREATE, ignored otherwise
+         * @var array<int|string, mixed>|null
+         */
+        private ?array $createTicketData = null
     ) {
     }
 
@@ -240,7 +246,10 @@ final class DocBeeDocumentDTO extends AbstractDTO
             tags: isset($data['tags']) && is_array($data['tags'])
                 ? array_values(array_map('intval', $data['tags']))
                 : null,
-            erpCompany: self::toInt($data['erpCompany'] ?? null)
+            erpCompany: self::toInt($data['erpCompany'] ?? null),
+            createTicketData: isset($data['createTicketData']) && is_array($data['createTicketData'])
+                ? $data['createTicketData']
+                : null
         );
     }
 
@@ -273,7 +282,8 @@ final class DocBeeDocumentDTO extends AbstractDTO
             'ticket' => $this->ticket,
             'travelLog' => $this->travelLog,
             'type' => $this->type,
-            'tags' => $this->tags
+            'tags' => $this->tags,
+            'createTicketData' => $this->createTicketData
         ], fn($v) => $v !== null);
     }
 
@@ -560,5 +570,12 @@ final class DocBeeDocumentDTO extends AbstractDTO
     public function getErpCompany(): ?int
     {
         return $this->erpCompany;
+    }
+    /**
+     * @return array<int|string, mixed>|null
+     */
+    public function getCreateTicketData(): ?array
+    {
+        return $this->createTicketData;
     }
 }

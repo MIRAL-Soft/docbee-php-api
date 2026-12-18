@@ -35,7 +35,12 @@ final class ProtocolTemplateActionDTO extends AbstractDTO
         /**
          * @var array<int|string, mixed>|null list of conditionCollections
          */
-        private ?array $conditionCollections
+        private ?array $conditionCollections,
+        /**
+         * Order of the action among the actions of its element (group, groupEntryMapping or
+         * groupContainer) resp
+         */
+        private ?int $position = null
     ) {
     }
 
@@ -52,7 +57,9 @@ final class ProtocolTemplateActionDTO extends AbstractDTO
             name: self::toString($data['name'] ?? null),
             conditions: isset($data['conditions']) && is_array($data['conditions']) ? $data['conditions'] : null,
             reactions: isset($data['reactions']) && is_array($data['reactions']) ? $data['reactions'] : null,
-            conditionCollections: isset($data['conditionCollections']) && is_array($data['conditionCollections']) ? $data['conditionCollections'] : null
+            conditionCollections: isset($data['conditionCollections'])
+                && is_array($data['conditionCollections']) ? $data['conditionCollections'] : null,
+            position: self::toInt($data['position'] ?? null)
         );
     }
 
@@ -63,7 +70,8 @@ final class ProtocolTemplateActionDTO extends AbstractDTO
             'name' => $this->name,
             'conditions' => $this->conditions,
             'reactions' => $this->reactions,
-            'conditionCollections' => $this->conditionCollections
+            'conditionCollections' => $this->conditionCollections,
+            'position' => $this->position
         ], fn($v) => $v !== null);
     }
 
@@ -115,5 +123,9 @@ final class ProtocolTemplateActionDTO extends AbstractDTO
     public function getConditionCollections(): ?array
     {
         return $this->conditionCollections;
+    }
+    public function getPosition(): ?int
+    {
+        return $this->position;
     }
 }

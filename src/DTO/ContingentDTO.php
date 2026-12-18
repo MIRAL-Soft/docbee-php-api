@@ -49,7 +49,9 @@ final class ContingentDTO extends AbstractDTO
         /** timeThreshold */
         private ?int $timeThreshold,
         /** visibleForCustomer */
-        private ?bool $visibleForCustomer
+        private ?bool $visibleForCustomer,
+        /** True if this contingent is managed by an external system */
+        private readonly ?bool $external = null
     ) {
     }
 
@@ -76,7 +78,8 @@ final class ContingentDTO extends AbstractDTO
             name: self::toString($data['name'] ?? null),
             showOnInvoice: isset($data['showOnInvoice']) ? self::toBool($data['showOnInvoice']) : null,
             timeThreshold: self::toInt($data['timeThreshold'] ?? null),
-            visibleForCustomer: isset($data['visibleForCustomer']) ? self::toBool($data['visibleForCustomer']) : null
+            visibleForCustomer: isset($data['visibleForCustomer']) ? self::toBool($data['visibleForCustomer']) : null,
+            external: isset($data['external']) ? self::toBool($data['external']) : null
         );
     }
 
@@ -170,5 +173,9 @@ final class ContingentDTO extends AbstractDTO
     public function getVisibleForCustomer(): ?bool
     {
         return $this->visibleForCustomer;
+    }
+    public function isExternal(): ?bool
+    {
+        return $this->external;
     }
 }

@@ -55,7 +55,14 @@ final class GroupDTO extends AbstractDTO
         /** pdfOrientation */
         private ?string $pdfOrientation,
         /** pdfStyle */
-        private ?string $pdfStyle
+        private ?string $pdfStyle,
+        /**
+         * Fixed color of the group as hex (#RRGGBB); a SET_GROUP_COLOR reaction overrides it while
+         * its action is valid
+         */
+        private ?string $color = null,
+        /** Draw the border and the header of the group in its color in the pdf */
+        private ?bool $pdfUseGroupColor = null
     ) {
     }
 
@@ -84,7 +91,9 @@ final class GroupDTO extends AbstractDTO
             pdfTableLayout: isset($data['pdfTableLayout']) ? self::toBool($data['pdfTableLayout']) : null,
             orientation: self::toString($data['orientation'] ?? null),
             pdfOrientation: self::toString($data['pdfOrientation'] ?? null),
-            pdfStyle: self::toString($data['pdfStyle'] ?? null)
+            pdfStyle: self::toString($data['pdfStyle'] ?? null),
+            color: self::toString($data['color'] ?? null),
+            pdfUseGroupColor: isset($data['pdfUseGroupColor']) ? self::toBool($data['pdfUseGroupColor']) : null
         );
     }
 
@@ -109,7 +118,9 @@ final class GroupDTO extends AbstractDTO
             'pdfTableLayout' => $this->pdfTableLayout,
             'orientation' => $this->orientation,
             'pdfOrientation' => $this->pdfOrientation,
-            'pdfStyle' => $this->pdfStyle
+            'pdfStyle' => $this->pdfStyle,
+            'color' => $this->color,
+            'pdfUseGroupColor' => $this->pdfUseGroupColor
         ], fn($v) => $v !== null);
     }
 
@@ -203,5 +214,13 @@ final class GroupDTO extends AbstractDTO
     public function getPdfStyle(): ?string
     {
         return $this->pdfStyle;
+    }
+    public function getColor(): ?string
+    {
+        return $this->color;
+    }
+    public function isPdfUseGroupColor(): ?bool
+    {
+        return $this->pdfUseGroupColor;
     }
 }
