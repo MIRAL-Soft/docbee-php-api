@@ -86,6 +86,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `ticketMessageDrafts($ticketId)` and `documentMessageDrafts($documentId)`: message drafts with
   `TicketMessageDraftDTO`.
 - `files()->uploadBase64()` and `files()->writeFile()`: uploads through the JSON endpoints.
+- **Every resource class is reachable from `DocbeeClient`.** 64 resource classes had no client
+  method and could only be used by building an `HttpClient` by hand. They now have one, named
+  after their endpoint: lists in the plural (`reports()`, `reportElements($reportId)`,
+  `ticketReminders($ticketId)`, `ticketInwardLinks($ticketId)`, `protocolTemplateGroups($id)`,
+  `paymentProfilePrices($id)`), services in the singular (`ai()`, `auth()`, `mis()`,
+  `search()`, `systemStatus()`, `mandantSettings()`, `usageStatistics()`). The README lists all of
+  them; a unit test fails for a resource class without a client method.
 - `ticketCategoryStatusTransitions($ticketCategoryId)`: the allowed status transitions of a ticket
   category, with `TicketCategoryStatusTransitionDTO`. `TicketCategoryDTO` gains `getDescription()`,
   `getColor()`, `isRestrictStatusTransitions()`, `getStatusTransitions()` and
