@@ -8,18 +8,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-### Changed
+### Fixed
 
-- **Rule-engine conditions now live in condition groups.** Docbee removed
-  `ruleEngineAction/{id}/condition`; it answers 404, so `ruleEngineConditions($actionId)` failed
-  on every call. Conditions are now read and written under
+- **`ruleEngineConditions()` failed on every call in 2.0.0.** Docbee removed
+  `ruleEngineAction/{id}/condition` and answers it with 404, so `list()`, `listAll()`,
+  `cursor()`, `find()`, `create()`, `update()` and `delete()` all threw `NotFoundException`.
+  Conditions now live in condition groups and are read and written under
   `ruleEngineAction/{id}/conditionCollection/{groupId}/condition`. `ruleEngineConditions()` takes
   an optional group ID. Without it, the resource uses the action's root group, which it looks up
   with one extra request, so existing calls work again for actions without subgroups. Conditions
   in subgroups need the group ID.
+- **Conditions read from Docbee had no type and no data.** Docbee returns a condition flat
+  (`propertyType`, `domain`, `property`, `value`) but expects `type`, `comparator` and a nested
+  `data` object when it is written. `RuleEngineConditionDTO` read only the nested shape, so
+  `getType()` and `getData()` returned null for every condition read from Docbee. It now reads
+  both shapes; `toArray()` still gives the nested one. New: `getDomain()`, `getProperty()`,
+  `getValue()`, `getPropertyName()`, `getDomainName()`, `getPropertyEntityId()`.
+- **Rule-engine records were nearly empty.** Without a field list Docbee answers the rule-engine
+  endpoints with little more than `id` and `link`: an action came back without its trigger,
+  active flag, reactions or settings, a reaction without its type and data. Actions, condition
+  groups, conditions, reactions and settings now request their fields in `find()`, `list()`,
+  `listAll()` and `cursor()`. An explicit field list still takes precedence.
+- **The removed route went unnoticed because the integration tests skip on 404.** They treat a
+  404 as a module the tenant has not licensed. A new read-only integration test takes an
+  existing action from the tenant and fails when any of its rule-engine routes answers 404.
+- **Correction to the 2.0.0 entry on rule-engine list keys.** That entry says
+  `ruleEngineConditions()` listed nothing and was fixed. The fix was made and checked live on
+  2026-11-05 against `ruleEngineAction/{id}/condition`, which still answered then. Docbee has
+  since removed that route; it answered 404 when checked on 2026-12-17. So in 2.0.0 the fix
+  never took effect for conditions, and `create()`, `find()`, `update()` and `delete()` were
+  affected as well, contrary to the entry. The entry for reactions and settings is correct.
 
 ### Added
 
+- `ruleEngineConditions()` takes an optional condition group ID.
 - `ruleEngineConditionCollections($actionId)` with `RuleEngineConditionCollectionDTO` (`type` AND/OR,
   `superordinate`, `treeLevel`, `conditions`, `isRoot()`) and `rootId()`.
 - `ruleEngineTriggers()`: read-only catalogue of triggers (`list()`, `find()`) and the reaction types
@@ -161,6 +183,9 @@ new parameter is optional and named. Behaviour changes a consumer can notice:
   the resources expected `ruleEngineCondition`, `ruleEngineReaction` and `ruleEngineSetting`,
   so `list()`, `listAll()` and `cursor()` always returned an empty result (live: an action
   with 4 conditions listed 0). `create()`, `find()`, `update()` and `delete()` were not affected.
+  *Correction:* for conditions this fix never took effect in 2.0.0. Docbee removed the route
+  `ruleEngineAction/{id}/condition` after the fix was checked, so every call of
+  `ruleEngineConditions()` failed with 404. Fixed in 2.1.0, see there.
 - **`ticketMessages()` and `docBeeDocumentMessages()` listed nothing.** Both endpoints answer
   with the list key `message`; the resources expected `ticketMessage` and
   `docBeeDocumentMessage`, so `list()`, `listAll()` and `cursor()` always returned an empty
