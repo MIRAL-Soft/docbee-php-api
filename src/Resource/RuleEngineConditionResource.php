@@ -26,6 +26,15 @@ final class RuleEngineConditionResource extends AbstractResource
     // on the old path and 2026-12-17 on the group path).
     protected string $listKey  = 'condition';
 
+    // Without `fields` Docbee returns little more than id and link (live-verified 2026-12-18).
+    private const array ALL_FIELDS = [
+        'id', 'link', 'comparator', 'propertyType', 'domain', 'property', 'value', 'propertyName',
+        'domainName', 'propertyEntityId', 'timeBound',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     private readonly int $conditionCollectionId;
 
     /**
