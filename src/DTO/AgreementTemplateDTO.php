@@ -52,7 +52,16 @@ final class AgreementTemplateDTO extends AbstractDTO
         /** withInvoice */
         private ?bool $withInvoice,
         /** withinWorkingSla */
-        private ?bool $withinWorkingSla
+        private ?bool $withinWorkingSla,
+        /** Whether all service types are included */
+        private ?bool $allServiceTypesInclusive = null,
+        /** Internal description */
+        private ?string $internalDescription = null,
+        /**
+         * IDs of the content item templates, ordered by creation; see `agreementTemplateContentItems()`
+         * @var array<int, int>|null
+         */
+        private readonly ?array $contentItems = null
     ) {
     }
 
@@ -82,7 +91,12 @@ final class AgreementTemplateDTO extends AbstractDTO
             timeEstimate: self::toFloat($data['timeEstimate'] ?? null),
             type: self::toString($data['type'] ?? null),
             withInvoice: isset($data['withInvoice']) ? self::toBool($data['withInvoice']) : null,
-            withinWorkingSla: isset($data['withinWorkingSla']) ? self::toBool($data['withinWorkingSla']) : null
+            withinWorkingSla: isset($data['withinWorkingSla']) ? self::toBool($data['withinWorkingSla']) : null,
+            allServiceTypesInclusive: isset($data['allServiceTypesInclusive']) ? self::toBool($data['allServiceTypesInclusive']) : null,
+            internalDescription: self::toString($data['internalDescription'] ?? null),
+            contentItems: isset($data['contentItems']) && is_array($data['contentItems'])
+                ? array_values(array_map('intval', $data['contentItems']))
+                : null
         );
     }
 
@@ -108,7 +122,9 @@ final class AgreementTemplateDTO extends AbstractDTO
             'timeEstimate' => $this->timeEstimate,
             'type' => $this->type,
             'withInvoice' => $this->withInvoice,
-            'withinWorkingSla' => $this->withinWorkingSla
+            'withinWorkingSla' => $this->withinWorkingSla,
+            'allServiceTypesInclusive' => $this->allServiceTypesInclusive,
+            'internalDescription' => $this->internalDescription
         ], fn($v) => $v !== null);
     }
 
@@ -194,5 +210,20 @@ final class AgreementTemplateDTO extends AbstractDTO
     public function getWithinWorkingSla(): ?bool
     {
         return $this->withinWorkingSla;
+    }
+    public function isAllServiceTypesInclusive(): ?bool
+    {
+        return $this->allServiceTypesInclusive;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
+    /**
+     * @return array<int, int>|null
+     */
+    public function getContentItems(): ?array
+    {
+        return $this->contentItems;
     }
 }

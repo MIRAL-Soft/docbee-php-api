@@ -77,6 +77,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `TicketMessageDraftDTO`.
 - `files()->uploadBase64()` and `files()->writeFile()`: uploads through the JSON endpoints.
 - `erpCompanies()`: ERP companies of a multi-company ERP, with `ErpCompanyDTO`.
+- `agreementContentItems($agreementId)` and `agreementTemplateContentItems($agreementTemplateId)`: the
+  text lines of an agreement and of an agreement template, with `AgreementContentItemDTO` and
+  `AgreementContentItemTemplateDTO`. `delete()` flags an item as deleted.
+- `AgreementDTO` and `AgreementTemplateDTO`: `isAllServiceTypesInclusive()`, `getInternalDescription()`
+  and `getContentItems()`.
 - `getErpCompany()` on `CustomerDTO`, `UserDTO`, `CustomerObjectDTO`, `AgreementDTO`, `TicketDTO`,
   `DocBeeDocumentDTO`, `DocBeeDocumentTemplateDTO`, `TicketTemplateDTO`, `TicketRecurrenceDTO` and
   `DocBeeDocumentRecurrenceDTO`. Docbee sends the field only when it is requested, except for
