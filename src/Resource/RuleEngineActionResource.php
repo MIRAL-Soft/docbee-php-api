@@ -23,6 +23,8 @@ final class RuleEngineActionResource extends AbstractResource
         'id', 'link', 'trigger', 'name', 'description', 'active', 'recurrence', 'conditionCollection',
         'conditionCollections', 'reactions', 'settings', 'triggerAvailable', 'triggerInactiveModules',
         'timeTriggered',
+        // no longer sent by Docbee; read by the deprecated RuleEngineActionDTO::getConditions()
+        'conditions',
     ];
 
     protected array $findFields        = self::ALL_FIELDS;

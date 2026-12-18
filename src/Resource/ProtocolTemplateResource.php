@@ -18,6 +18,20 @@ final class ProtocolTemplateResource extends AbstractResource
     protected string $dtoClass = ProtocolTemplateDTO::class;
     protected string $listKey  = 'protocolTemplate';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'component', 'released', 'releasedDate', 'revision', 'actions',
+        'additionalEmails', 'additionalFaxes', 'allowInheritData', 'color', 'entryStyles', 'finishText',
+        'groupContainers', 'groupStyles', 'groups', 'hideDocumentViewInList', 'inheritCriterion',
+        'instantFinish', 'maxLifeTime', 'messageTemplate', 'mode', 'name', 'pdfLayout', 'pdfTitle',
+        'sendMessageToCustomer', 'sendOnDocBeeDocumentFinished', 'sortingNumber', 'type',
+        'validateFinishTiles', 'withFinishTiles', 'withPlanningTimes',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function release(int $id): void
     {
         $this->http->put("{$this->endpoint}/{$id}/release", []);

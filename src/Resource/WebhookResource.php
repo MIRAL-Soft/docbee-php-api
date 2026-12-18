@@ -78,6 +78,17 @@ final class WebhookResource extends AbstractResource
     protected string $dtoClass = WebhookDTO::class;
     protected string $listKey  = 'webhook';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'name', 'type', 'docBeeDocumentTemplate', 'ticketTemplate', 'protocolTemplate',
+        'withForm', 'withEmail', 'withAttachment', 'threshold', 'successText', 'redirectUrl',
+        'redirectWebhook', 'ruleEngineActionId',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     // -------------------------------------------------------------------------
     // Convenience registration method
     // -------------------------------------------------------------------------

@@ -452,7 +452,12 @@ $new = $client->customers()->findCreatedSince(new DateTimeImmutable('today'));
 
 This is the recommended approach for keeping an external system (e.g. ERP, CRM) in sync with Docbee.
 
-### Fully-populated DTOs in list results (DocumentResource & InvoiceResource)
+### Fully-populated DTOs in list results
+
+Without a `fields` parameter Docbee answers almost every endpoint with little more than `id` and
+`name`. Every resource therefore requests the fields its DTO reads, in `find()` and in every
+list method, so a DTO is populated without any extra work on the caller side. Documents and
+invoices use a curated, somewhat smaller set, described below.
 
 **`DocumentResource`** and **`InvoiceResource`** automatically request a comprehensive field
 set in every list/cursor/findModifiedSince call, so the returned DTOs are as fully populated
@@ -476,9 +481,8 @@ foreach ($client->documents()->findModifiedSince($since) as $doc) {
 > **Background:** The Docbee API list endpoint returns a narrower default field set than the
 > single-record endpoint.  Without an explicit `?fields=` parameter, `modified`, `ticket`,
 > `approved`, `billable`, `invoiceNumber` etc. are absent from list responses and silently
-> return `null`.  `DocumentResource` and `InvoiceResource` work around this automatically
-> via an internal `$defaultListFields` property.  Other resources still use the API's
-> narrow default, pass `QueryBuilder::new()->fields([...])` to request additional fields.
+> return `null`.  Every resource works around this automatically via its `$findFields` and
+> `$defaultListFields`; `DocumentResource` and `InvoiceResource` use a curated set.
 
 To request a **slim projection** instead (e.g. for performance-sensitive scans over many
 records), pass an explicit field selector, this always overrides the default:
@@ -553,16 +557,11 @@ explicitly requested.  Without them, getter methods silently return `null`.
 `cursor()`, `listAll()`, `findModifiedSince()`, `findCreatedSince()`, or `search()` includes
 these fields automatically, no extra configuration needed.
 
-Other resources (tickets, customers, etc.) still use the API's narrow default.  For those,
-request the fields you need explicitly:
+Every other resource requests all fields its DTO reads. An explicit field selection still takes
+precedence, for example to keep a scan over many records small:
 
 ```php
-// ServiceType.number is absent from the default list response
-$types = $client->serviceTypes()->list(
-    QueryBuilder::new()->fields(['id', 'name', 'number', 'deactivated'])
-);
-
-// For delta-sync on tickets, request the fields your sync logic depends on
+// Only what the sync logic depends on
 $changed = $client->tickets()->findModifiedSince(
     new DateTimeImmutable('-1 hour'),
     QueryBuilder::new()->fields(['id', 'modified', 'ticketStatus', 'erpReferenceNumber']),

@@ -21,6 +21,16 @@ final class TimeRecordResource extends AbstractResource
     protected string $dtoClass = TimeRecordDTO::class;
     protected string $listKey  = 'timeRecord';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'enabled', 'comment', 'current', 'externalAppName', 'externalId', 'started', 'time',
+        'user',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /** Returns the current active time record. */
     public function getCurrent(): ?TimeRecordDTO
     {

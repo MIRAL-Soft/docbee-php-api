@@ -18,6 +18,16 @@ final class TicketBoardFilterResource extends AbstractResource
     protected string $dtoClass = TicketBoardFilterDTO::class;
     protected string $listKey  = 'ticketBoardFilter';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'filterData', 'selectionCategory', 'selectionCategoryName', 'type',
+        'visible', 'withData',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function __construct(HttpClientInterface $http, int $boardId)
     {
         $this->endpoint = "ticketBoard/{$boardId}/filter";

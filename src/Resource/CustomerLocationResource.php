@@ -23,6 +23,16 @@ final class CustomerLocationResource extends AbstractResource
     protected string $dtoClass = CustomerLocationDTO::class;
     protected string $listKey  = 'customerLocation';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'created', 'modified', 'customer', 'temporary', 'city', 'customFields', 'name',
+        'street', 'syncToApp', 'zipcode',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /**
      * Returns all locations belonging to a customer, including address fields.
      *

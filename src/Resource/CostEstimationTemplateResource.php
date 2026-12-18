@@ -21,6 +21,17 @@ final class CostEstimationTemplateResource extends AbstractResource
     protected string $dtoClass = CostEstimationTemplateDTO::class;
     protected string $listKey  = 'costEstimationTemplate';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'mode', 'tasks', 'defaultBuffer', 'defaultServiceType',
+        'defaultTicketCategory', 'name', 'pdfLayout', 'personInCharge', 'prependNameToTaskName',
+        'taskPersonInCharge', 'ticketLinkType',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /** @return array<string, mixed> */
     public function createPayloadForCostEstimation(int $id): array
     {

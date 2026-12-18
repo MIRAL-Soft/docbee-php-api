@@ -28,6 +28,16 @@ final class TicketStatusResource extends AbstractResource
     protected string $dtoClass = TicketStatusDTO::class;
     protected string $listKey  = 'ticketStatus';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'behaviour', 'color', 'escalate', 'name', 'sendCustomerMail',
+        'sendOwnerMail', 'syncToApp',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /** Status behaviour value for open / in-progress statuses. */
     public const string BEHAVIOUR_NORMAL = 'NORMAL';
 

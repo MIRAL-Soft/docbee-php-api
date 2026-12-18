@@ -25,6 +25,17 @@ final class ProtocolGroupEntriesResource extends AbstractResource
     protected string $dtoClass = ProtocolEntryDTO::class;
     protected string $listKey  = 'protocolEntry';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'created', 'modified', 'entryMapping', 'groupIdx', 'protocolDocumentIdValue',
+        'booleanValue', 'date', 'doubleValue', 'element', 'files', 'longValue', 'observers',
+        'selectionValues', 'text',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function __construct(HttpClientInterface $http, int $protocolId, int $groupId)
     {
         $this->endpoint = "protocol/{$protocolId}/protocolGroupEntries/{$groupId}";
