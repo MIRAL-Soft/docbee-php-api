@@ -17,7 +17,32 @@ final class DocumentTaskResource extends AbstractResource
 {
     protected string $endpoint = 'docBeeDocumentTask';
     protected string $dtoClass = DocBeeDocumentTaskDTO::class;
-    protected string $listKey  = 'docBeeDocumentTask';
+    // The server answers {"task": [...]}; the class read "docBeeDocumentTask" and listed nothing
+    // (live-verified 2026-12-18).
+    protected string $listKey  = 'task';
+
+    /**
+     * Without a field selection the server returns only `id`, `name`, `description` and `link`
+     * for each task (live-verified 2026-12-18), so `finished`, `docBeeDocument`, times and prices
+     * stayed empty. list() and find() request every field of the record; pass
+     * `QueryBuilder::fields()` for a smaller selection.
+     *
+     * @var array<string>
+     */
+    private const array ALL_FIELDS = [
+        'id', 'created', 'modified', 'link', 'totalWorkingTime', 'totalPlanningTime',
+        'totalInvoiceTime', 'totalInvoiceTimeWithAgreement', 'totalRevisedTime',
+        'totalContingentTime', 'price', 'internalPrice', 'revisedPrice', 'contingentPrice',
+        'invoicePrice', 'invoicePriceWithAgreement', 'name', 'description', 'internalDescription',
+        'serviceType', 'contingent', 'dueDate', 'estimate', 'arrivalEstimate', 'returnEstimate',
+        'remainingEstimate', 'planningEstimate', 'workers', 'customerObjects', 'finished',
+        'isObligingness', 'obligingnessMsg', 'reviseValue', 'reviseType', 'reviseMsg', 'files',
+        'alternativeLocationAddress', 'alternativeLocationLatitude', 'alternativeLocationLongitude',
+        'workLogs', 'planningTimes', 'materials', 'docBeeDocument',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
 
     /**
      * Creating tasks via the top-level endpoint is not supported by the Docbee API
@@ -38,25 +63,35 @@ final class DocumentTaskResource extends AbstractResource
     /**
      * Returns all tasks belonging to a specific document.
      *
+     * Filters with the server parameter `docBeeDocumentIds`. The server ignores the
+     * filters `docBeeDocument-eq` and `finished-eq` on this endpoint and returns every
+     * task of the tenant (live-verified 2026-12-18).
+     *
      * @return list<DocBeeDocumentTaskDTO>
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
      */
     public function findByDocument(int $documentId): array
     {
-        return $this->list(QueryBuilder::new()->filterEq('docBeeDocument', $documentId));
+        /** @var list<DocBeeDocumentTaskDTO> $tasks */
+        $tasks = $this->listAll(QueryBuilder::new()->param('docBeeDocumentIds', $documentId));
+
+        return $tasks;
     }
 
     /**
      * Returns only finished tasks for a document.
+     *
+     * The server offers no filter for the task's own `finished` flag, so the document's
+     * tasks are read and filtered here.
      *
      * @return list<DocBeeDocumentTaskDTO>
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
      */
     public function findFinished(int $documentId): array
     {
-        $query = QueryBuilder::new()
-            ->filterEq('docBeeDocument', $documentId)
-            ->filterEq('finished', true);
-        return $this->list($query);
+        return array_values(array_filter(
+            $this->findByDocument($documentId),
+            static fn(DocBeeDocumentTaskDTO $task): bool => $task->isFinished() === true
+        ));
     }
 }

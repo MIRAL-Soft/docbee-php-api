@@ -103,6 +103,8 @@ final class DocBeeDocumentTaskDTO extends AbstractDTO
         private ?array $planningTimes,
         /** @var MaterialDTO[]|null list of materials */
         private ?array $materials,
+        /** The document the task belongs to; sent by the tenant-wide task list when requested */
+        private readonly ?int $docBeeDocument = null
     ) {
     }
 
@@ -155,6 +157,7 @@ final class DocBeeDocumentTaskDTO extends AbstractDTO
             workLogs:                      self::toDtoList($data['workLogs'] ?? null, WorkLogDTO::class),
             planningTimes:                 self::toDtoList($data['planningTimes'] ?? null, PlanningTimeDTO::class),
             materials:                     self::toDtoList($data['materials'] ?? null, MaterialDTO::class),
+            docBeeDocument: self::toInt($data['docBeeDocument'] ?? null)
         );
     }
 
@@ -369,5 +372,9 @@ final class DocBeeDocumentTaskDTO extends AbstractDTO
     public function getMaterials(): ?array
     {
         return $this->materials;
+    }
+    public function getDocBeeDocument(): ?int
+    {
+        return $this->docBeeDocument;
     }
 }
