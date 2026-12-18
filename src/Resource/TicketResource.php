@@ -532,4 +532,62 @@ final class TicketResource extends AbstractResource
     {
         return $this->postExportByIds("{$this->endpoint}/exportByIds/{$exportProfileId}", $ids);
     }
+    /**
+     * Ranks the workers who could take over a ticket, best first
+     * (`GET ticket/{id}/suggestedOwners`), by skill match, workload and fairness. Only
+     * workers the caller may assign are considered.
+     *
+     * @param array<int, int> $skillIds A worker must hold all of them; empty for no constraint.
+     * @param int|null        $top      Maximum number of candidates; null lets the server use 1.
+     * @param string|null     $deadline UTC timestamp `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`; null uses the ticket's.
+     * @param string|null     $dueDate  UTC timestamp in the same format; null uses the ticket's.
+     * @return array<string, mixed> The ranking: `candidates` (with `userId`, `score` and a breakdown),
+     *                              `urgent`, `urgencyScore`, `reactBy`, `emptyReason` and more.
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function suggestedOwners(
+        int $ticketId,
+        array $skillIds = [],
+        ?int $top = null,
+        ?string $deadline = null,
+        ?string $dueDate = null,
+    ): array {
+        return $this->http->get(
+            "{$this->endpoint}/{$ticketId}/suggestedOwners" . self::ownerQuery($skillIds, $top, $deadline, $dueDate)
+        );
+    }
+
+    /**
+     * Ranks the workers for a process that has no ticket yet (`GET ticket/suggestedOwners`),
+     * from the given skills and dates. See {@see suggestedOwners()} for the parameters.
+     *
+     * @param array<int, int> $skillIds
+     * @return array<string, mixed>
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function suggestedOwnersWithoutTicket(
+        array $skillIds = [],
+        ?int $top = null,
+        ?string $deadline = null,
+        ?string $dueDate = null,
+    ): array {
+        return $this->http->get(
+            "{$this->endpoint}/suggestedOwners" . self::ownerQuery($skillIds, $top, $deadline, $dueDate)
+        );
+    }
+
+    /**
+     * @param array<int, int> $skillIds
+     */
+    private static function ownerQuery(array $skillIds, ?int $top, ?string $deadline, ?string $dueDate): string
+    {
+        $query = array_filter([
+            'skillIds' => $skillIds === [] ? null : implode(',', array_map('intval', $skillIds)),
+            'top'      => $top,
+            'deadline' => $deadline,
+            'dueDate'  => $dueDate,
+        ], fn($v) => $v !== null);
+
+        return $query === [] ? '' : '?' . http_build_query($query);
+    }
 }

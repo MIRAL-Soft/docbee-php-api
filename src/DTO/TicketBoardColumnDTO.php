@@ -23,7 +23,37 @@ final class TicketBoardColumnDTO extends AbstractDTO
         /** name */
         private ?string $name,
         /** @var list<int>|null ticketStatus identifiers */
-        private ?array $ticketStatuses
+        private ?array $ticketStatuses,
+        /**
+         * Owners (users, queues or AI agents) of the column, for boards grouped by OWNER
+         * @var array<int|string, mixed>|null
+         */
+        private ?array $owners = null,
+        /**
+         * Priorities of the column, for boards grouped by PRIORITY
+         * @var array<int|string, mixed>|null
+         */
+        private ?array $priorities = null,
+        /**
+         * Ticket categories of the column, for boards grouped by CATEGORY
+         * @var array<int|string, mixed>|null
+         */
+        private ?array $categories = null,
+        /**
+         * Customers of the column, for boards grouped by CUSTOMER
+         * @var array<int|string, mixed>|null
+         */
+        private ?array $customers = null,
+        /**
+         * Departments of the column, for boards grouped by DEPARTMENT
+         * @var array<int|string, mixed>|null
+         */
+        private ?array $departments = null,
+        /**
+         * Tags of the column, for boards grouped by TAG
+         * @var array<int|string, mixed>|null
+         */
+        private ?array $tags = null
     ) {
     }
 
@@ -37,7 +67,13 @@ final class TicketBoardColumnDTO extends AbstractDTO
             additionalInfo: self::toString($data['additionalInfo'] ?? null),
             customField: self::toInt($data['customField'] ?? null),
             name: self::toString($data['name'] ?? null),
-            ticketStatuses: isset($data['ticketStatuses']) && is_array($data['ticketStatuses']) ? $data['ticketStatuses'] : null
+            ticketStatuses: isset($data['ticketStatuses']) && is_array($data['ticketStatuses']) ? $data['ticketStatuses'] : null,
+            owners: isset($data['owners']) && is_array($data['owners']) ? $data['owners'] : null,
+            priorities: isset($data['priorities']) && is_array($data['priorities']) ? $data['priorities'] : null,
+            categories: isset($data['categories']) && is_array($data['categories']) ? $data['categories'] : null,
+            customers: isset($data['customers']) && is_array($data['customers']) ? $data['customers'] : null,
+            departments: isset($data['departments']) && is_array($data['departments']) ? $data['departments'] : null,
+            tags: isset($data['tags']) && is_array($data['tags']) ? $data['tags'] : null
         );
     }
 
@@ -48,7 +84,13 @@ final class TicketBoardColumnDTO extends AbstractDTO
             'additionalInfo' => $this->additionalInfo,
             'customField' => $this->customField,
             'name' => $this->name,
-            'ticketStatuses' => $this->ticketStatuses
+            'ticketStatuses' => $this->ticketStatuses,
+            'owners' => $this->owners,
+            'priorities' => $this->priorities,
+            'categories' => $this->categories,
+            'customers' => $this->customers,
+            'departments' => $this->departments,
+            'tags' => $this->tags
         ], fn($v) => $v !== null);
     }
 
@@ -80,5 +122,47 @@ final class TicketBoardColumnDTO extends AbstractDTO
     public function getTicketStatuses(): ?array
     {
         return $this->ticketStatuses;
+    }
+    /**
+     * @return array<int|string, mixed>|null
+     */
+    public function getOwners(): ?array
+    {
+        return $this->owners;
+    }
+    /**
+     * @return array<int|string, mixed>|null
+     */
+    public function getPriorities(): ?array
+    {
+        return $this->priorities;
+    }
+    /**
+     * @return array<int|string, mixed>|null
+     */
+    public function getCategories(): ?array
+    {
+        return $this->categories;
+    }
+    /**
+     * @return array<int|string, mixed>|null
+     */
+    public function getCustomers(): ?array
+    {
+        return $this->customers;
+    }
+    /**
+     * @return array<int|string, mixed>|null
+     */
+    public function getDepartments(): ?array
+    {
+        return $this->departments;
+    }
+    /**
+     * @return array<int|string, mixed>|null
+     */
+    public function getTags(): ?array
+    {
+        return $this->tags;
     }
 }
