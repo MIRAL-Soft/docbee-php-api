@@ -81,7 +81,9 @@ final class DocBeeDocumentTemplateDTO extends AbstractDTO
          * tag identifiers
          * @var array<int|string, mixed>|null
          */
-        private ?array $tags
+        private ?array $tags,
+        /** ERP company identifier. Not part of toArray(): only users with the role ROLE_ERP_CHANGE_COMPANY may set it; send it explicitly when needed */
+        private readonly ?int $erpCompany = null
     ) {
     }
 
@@ -129,7 +131,8 @@ final class DocBeeDocumentTemplateDTO extends AbstractDTO
             referenceNumber: self::toString($data['referenceNumber'] ?? null),
             releaseOffset: self::toInt($data['releaseOffset'] ?? null),
             sendMessage: isset($data['sendMessage']) ? self::toBool($data['sendMessage']) : null,
-            tags: isset($data['tags']) && is_array($data['tags']) ? $data['tags'] : null
+            tags: isset($data['tags']) && is_array($data['tags']) ? $data['tags'] : null,
+            erpCompany: self::toInt($data['erpCompany'] ?? null)
         );
     }
 
@@ -277,5 +280,9 @@ final class DocBeeDocumentTemplateDTO extends AbstractDTO
     public function getTags(): ?array
     {
         return $this->tags;
+    }
+    public function getErpCompany(): ?int
+    {
+        return $this->erpCompany;
     }
 }

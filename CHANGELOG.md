@@ -76,6 +76,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `ticketMessageDrafts($ticketId)` and `documentMessageDrafts($documentId)`: message drafts with
   `TicketMessageDraftDTO`.
 - `files()->uploadBase64()` and `files()->writeFile()`: uploads through the JSON endpoints.
+- `erpCompanies()`: ERP companies of a multi-company ERP, with `ErpCompanyDTO`.
+- `getErpCompany()` on `CustomerDTO`, `UserDTO`, `CustomerObjectDTO`, `AgreementDTO`, `TicketDTO`,
+  `DocBeeDocumentDTO`, `DocBeeDocumentTemplateDTO`, `TicketTemplateDTO`, `TicketRecurrenceDTO` and
+  `DocBeeDocumentRecurrenceDTO`. Docbee sends the field only when it is requested, except for
+  documents, whose resource requests it by default. It is part of `toArray()` only for customers
+  and users: on customer objects, agreements and document templates only users with the role
+  `ROLE_ERP_CHANGE_COMPANY` may set it, and on the others it is read-only.
 
 ### Deprecated
 

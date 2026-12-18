@@ -61,7 +61,9 @@ final class CustomerObjectDTO extends AbstractDTO
         /** parentCustomerObject identifier */
         private ?int $parentCustomerObject,
         /** scanCode */
-        private ?string $scanCode
+        private ?string $scanCode,
+        /** ERP company identifier. Not part of toArray(): only users with the role ROLE_ERP_CHANGE_COMPANY may set it; send it explicitly when needed */
+        private readonly ?int $erpCompany = null
     ) {
     }
 
@@ -97,7 +99,8 @@ final class CustomerObjectDTO extends AbstractDTO
             number: self::toString($data['number'] ?? null),
             object: self::toInt($data['object'] ?? null),
             parentCustomerObject: self::toInt($data['parentCustomerObject'] ?? null),
-            scanCode: self::toString($data['scanCode'] ?? null)
+            scanCode: self::toString($data['scanCode'] ?? null),
+            erpCompany: self::toInt($data['erpCompany'] ?? null)
         );
     }
 
@@ -236,5 +239,9 @@ final class CustomerObjectDTO extends AbstractDTO
     public function getScanCode(): ?string
     {
         return $this->scanCode;
+    }
+    public function getErpCompany(): ?int
+    {
+        return $this->erpCompany;
     }
 }

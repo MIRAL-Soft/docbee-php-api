@@ -149,7 +149,9 @@ final class DocBeeDocumentDTO extends AbstractDTO
         /** drafted */
         private ?bool $type,
         /** @var list<int>|null tag identifiers */
-        private ?array $tags = null
+        private ?array $tags = null,
+        /** ERP company identifier */
+        private readonly ?int $erpCompany = null
     ) {
     }
 
@@ -237,7 +239,8 @@ final class DocBeeDocumentDTO extends AbstractDTO
             type: isset($data['type']) ? self::toBool($data['type']) : null,
             tags: isset($data['tags']) && is_array($data['tags'])
                 ? array_values(array_map('intval', $data['tags']))
-                : null
+                : null,
+            erpCompany: self::toInt($data['erpCompany'] ?? null)
         );
     }
 
@@ -553,5 +556,9 @@ final class DocBeeDocumentDTO extends AbstractDTO
     public function getTags(): ?array
     {
         return $this->tags;
+    }
+    public function getErpCompany(): ?int
+    {
+        return $this->erpCompany;
     }
 }

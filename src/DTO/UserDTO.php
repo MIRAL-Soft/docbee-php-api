@@ -69,7 +69,9 @@ final class UserDTO extends AbstractDTO
         /** username */
         private ?string $username,
         /** is time recoding enabled for this user */
-        private ?bool $withTimeRecord
+        private ?bool $withTimeRecord,
+        /** ERP company identifier */
+        private ?int $erpCompany = null
     ) {
     }
 
@@ -108,7 +110,8 @@ final class UserDTO extends AbstractDTO
             use2FA: isset($data['use2FA']) ? self::toBool($data['use2FA']) : null,
             userProfiles: isset($data['userProfiles']) && is_array($data['userProfiles']) ? $data['userProfiles'] : null,
             username: self::toString($data['username'] ?? null),
-            withTimeRecord: isset($data['withTimeRecord']) ? self::toBool($data['withTimeRecord']) : null
+            withTimeRecord: isset($data['withTimeRecord']) ? self::toBool($data['withTimeRecord']) : null,
+            erpCompany: self::toInt($data['erpCompany'] ?? null)
         );
     }
 
@@ -144,7 +147,8 @@ final class UserDTO extends AbstractDTO
             'use2FA' => $this->use2FA,
             'userProfiles' => $this->userProfiles,
             'username' => $this->username,
-            'withTimeRecord' => $this->withTimeRecord
+            'withTimeRecord' => $this->withTimeRecord,
+            'erpCompany' => $this->erpCompany
         ], fn($v) => $v !== null);
     }
 
@@ -277,5 +281,9 @@ final class UserDTO extends AbstractDTO
     public function getWithTimeRecord(): ?bool
     {
         return $this->withTimeRecord;
+    }
+    public function getErpCompany(): ?int
+    {
+        return $this->erpCompany;
     }
 }

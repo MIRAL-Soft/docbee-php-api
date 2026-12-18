@@ -36,6 +36,7 @@ use miralsoft\docbee\api\Resource\DocumentTaskResource;
 use miralsoft\docbee\api\Resource\DocumentTemplateResource;
 use miralsoft\docbee\api\Resource\DueDateColorResource;
 use miralsoft\docbee\api\Resource\EnvVariableResource;
+use miralsoft\docbee\api\Resource\ErpCompanyResource;
 use miralsoft\docbee\api\Resource\ErrorLogResource;
 use miralsoft\docbee\api\Resource\ExportProfileResource;
 use miralsoft\docbee\api\Resource\FileResource;
@@ -154,6 +155,7 @@ final class DocbeeClient
     private ?DocumentTemplateResource $documentTemplates    = null;
     private ?DueDateColorResource $dueDateColors        = null;
     private ?EnvVariableResource $envVariables         = null;
+    private ?ErpCompanyResource $erpCompanies         = null;
     private ?ErrorLogResource $errorLogs            = null;
     private ?ExportProfileResource $exportProfiles       = null;
     private ?FileResource $files                = null;
@@ -399,6 +401,12 @@ final class DocbeeClient
     public function envVariables(): EnvVariableResource
     {
         return $this->envVariables ??= new EnvVariableResource($this->http);
+    }
+
+    /** Returns the ERP company resource handler. */
+    public function erpCompanies(): ErpCompanyResource
+    {
+        return $this->erpCompanies ??= new ErpCompanyResource($this->http);
     }
 
     /** Returns the error log resource handler. */

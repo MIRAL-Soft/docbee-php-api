@@ -76,7 +76,9 @@ final class AgreementDTO extends AbstractDTO
         /** withInvoice */
         private ?bool $withInvoice,
         /** withinWorkingSla */
-        private ?bool $withinWorkingSla
+        private ?bool $withinWorkingSla,
+        /** ERP company identifier. Not part of toArray(): only users with the role ROLE_ERP_CHANGE_COMPANY may set it; send it explicitly when needed */
+        private readonly ?int $erpCompany = null
     ) {
     }
 
@@ -112,7 +114,8 @@ final class AgreementDTO extends AbstractDTO
             ticketSla: self::toInt($data['ticketSla'] ?? null),
             timeEstimate: self::toFloat($data['timeEstimate'] ?? null),
             withInvoice: isset($data['withInvoice']) ? self::toBool($data['withInvoice']) : null,
-            withinWorkingSla: isset($data['withinWorkingSla']) ? self::toBool($data['withinWorkingSla']) : null
+            withinWorkingSla: isset($data['withinWorkingSla']) ? self::toBool($data['withinWorkingSla']) : null,
+            erpCompany: self::toInt($data['erpCompany'] ?? null)
         );
     }
 
@@ -255,5 +258,9 @@ final class AgreementDTO extends AbstractDTO
     public function getWithinWorkingSla(): ?bool
     {
         return $this->withinWorkingSla;
+    }
+    public function getErpCompany(): ?int
+    {
+        return $this->erpCompany;
     }
 }
