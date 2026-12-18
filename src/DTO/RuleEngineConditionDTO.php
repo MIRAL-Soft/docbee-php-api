@@ -7,12 +7,14 @@ namespace miralsoft\docbee\api\DTO;
 /**
  * Represents a Docbee RuleEngineCondition record.
  *
- * Docbee writes and reads conditions in two shapes. A condition is created and updated as
- * `{"type", "comparator", "data": {"domain", "property", "value"}}`, which is what
- * {@see toArray()} sends. Docbee returns it flat instead: `propertyType` holds the type, and
- * `domain`, `property` and `value` sit next to `comparator`. {@see fromArray()} accepts both,
- * so `getType()` and `getData()` give the same result for a condition that was read and one
- * that is about to be written, and a condition read with `find()` can be passed to `update()`.
+ * The API specification describes a condition as `{"type", "comparator", "data": {"domain",
+ * "property", "value"}}`. Docbee deviates from it in both directions (live-verified 2026-12-18):
+ * it returns a condition flat, with `propertyType` holding the type and `domain`, `property` and
+ * `value` next to `comparator`, and it rejects the nested shape on create with "Property [Type]
+ * ... may not be empty", while it accepts the flat one. {@see fromArray()} reads both shapes and
+ * keeps `domain`, `property` and `value` together in `getData()`; {@see toArray()} sends the
+ * flat shape Docbee accepts, so `toArray()` of a condition read with `find()` is a body for
+ * `create()` and `update()`.
  */
 final class RuleEngineConditionDTO extends AbstractDTO
 {
@@ -78,9 +80,8 @@ final class RuleEngineConditionDTO extends AbstractDTO
     {
         return array_filter([
             'comparator' => $this->comparator,
-            'data' => $this->data,
-            'type' => $this->type
-        ], fn($v) => $v !== null);
+            'type' => $this->type,
+        ] + ($this->data ?? []), fn($v) => $v !== null);
     }
 
     public function getId(): ?int
