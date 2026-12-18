@@ -164,13 +164,20 @@ final class FileResource
      *
      * @param array<string, mixed> $data
      */
+    #[\Deprecated(
+        message: 'the endpoint needs multipart/form-data; use uploadContents() or uploadFromPath() instead',
+        since: '2.0.0',
+    )]
     public function upload(array $data): FileDTO
     {
-        @trigger_error(
-            'FileResource::upload() is deprecated: the endpoint needs multipart/form-data. '
-            . 'Use uploadContents() or uploadFromPath() instead.',
-            E_USER_DEPRECATED,
-        );
+        // PHP 8.4 and newer report the deprecation through the #[\Deprecated] attribute.
+        if (PHP_VERSION_ID < 80400) {
+            @trigger_error(
+                'FileResource::upload() is deprecated: the endpoint needs multipart/form-data. '
+                . 'Use uploadContents() or uploadFromPath() instead.',
+                E_USER_DEPRECATED,
+            );
+        }
 
         return FileDTO::fromArray($this->http->post('file/upload', $data));
     }

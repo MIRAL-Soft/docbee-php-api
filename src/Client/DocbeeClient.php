@@ -632,7 +632,12 @@ final class DocbeeClient
         return $this->observerCategories ??= new ObserverCategoryResource($this->http);
     }
 
-    /** Returns the observer type resource handler. */
+    /**
+     * @deprecated Docbee has no `observerType` endpoint; this method always throws. Use
+     *             {@see observerCategoryObserverTypes()}.
+     * @throws \BadMethodCallException always.
+     */
+    #[\Deprecated(message: 'Docbee has no observerType endpoint; use observerCategoryObserverTypes()', since: '2.1.0')]
     public function observerTypes(): ObserverTypeResource
     {
         return $this->observerTypes ??= new ObserverTypeResource($this->http);
@@ -692,7 +697,11 @@ final class DocbeeClient
         return $this->queues ??= new QueueResource($this->http);
     }
 
-    /** Returns the request type resource handler. */
+    /**
+     * @deprecated Docbee has no `requestType` endpoint; this method always throws.
+     * @throws \BadMethodCallException always.
+     */
+    #[\Deprecated(message: 'Docbee has no requestType endpoint', since: '2.1.0')]
     public function requestTypes(): RequestTypeResource
     {
         return $this->requestTypes ??= new RequestTypeResource($this->http);
@@ -1023,10 +1032,15 @@ final class DocbeeClient
     }
 
     /**
-     * Returns the protocol document template resource for a specific protocol template.
+     * Returns the protocol document templates (`v1/protocolDocumentTemplate`).
+     *
+     * @param int|null $protocolTemplateId Must be null: Docbee has no per-template endpoint, so an
+     *                                     ID throws. Filter the list by `getProtocolTemplate()`.
+     * @throws \InvalidArgumentException when an ID is given.
      */
-    public function protocolDocumentTemplates(int $protocolTemplateId): \miralsoft\docbee\api\Resource\ProtocolDocumentTemplateResource
-    {
+    public function protocolDocumentTemplates(
+        ?int $protocolTemplateId = null
+    ): \miralsoft\docbee\api\Resource\ProtocolDocumentTemplateResource {
         return new \miralsoft\docbee\api\Resource\ProtocolDocumentTemplateResource($this->http, $protocolTemplateId);
     }
 
@@ -1159,10 +1173,15 @@ final class DocbeeClient
     }
 
     /**
-     * Returns the payment profile mapping resource for a specific payment profile.
+     * Returns the payment profile mappings (`v1/paymentProfileMapping`).
+     *
+     * @param int|null $paymentProfileId Must be null: Docbee has no per-profile endpoint, so an ID
+     *                                   throws. Filter the list by `getPaymentProfile()`.
+     * @throws \InvalidArgumentException when an ID is given.
      */
-    public function paymentProfileMappings(int $paymentProfileId): \miralsoft\docbee\api\Resource\PaymentProfileMappingResource
-    {
+    public function paymentProfileMappings(
+        ?int $paymentProfileId = null
+    ): \miralsoft\docbee\api\Resource\PaymentProfileMappingResource {
         return new \miralsoft\docbee\api\Resource\PaymentProfileMappingResource($this->http, $paymentProfileId);
     }
 
@@ -1256,6 +1275,10 @@ final class DocbeeClient
      * @deprecated Docbee marks the `protocolGroupEntries` endpoints as deprecated in favour of
      *             `protocol/{protocolId}/group/{groupId}/entries`. Use {@see protocolGroup()} instead.
      */
+    #[\Deprecated(
+        message: 'Docbee deprecated the protocolGroupEntries endpoints; use protocolGroup() instead',
+        since: '2.1.0',
+    )]
     public function protocolGroupEntries(int $protocolId, int $groupId): \miralsoft\docbee\api\Resource\ProtocolGroupEntriesResource
     {
         return new \miralsoft\docbee\api\Resource\ProtocolGroupEntriesResource($this->http, $protocolId, $groupId);

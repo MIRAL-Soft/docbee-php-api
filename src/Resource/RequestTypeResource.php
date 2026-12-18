@@ -4,12 +4,17 @@ declare(strict_types=1);
 
 namespace miralsoft\docbee\api\Resource;
 
+use miralsoft\docbee\api\Client\HttpClientInterface;
 use miralsoft\docbee\api\DTO\RequestTypeDTO;
 use miralsoft\docbee\api\Exception\NotFoundException;
 use miralsoft\docbee\api\Query\QueryBuilder;
 
 /**
  * Provides access to Docbee request types.
+ *
+ * @deprecated Docbee has no `requestType` endpoint; it answers 404, and neither the current nor
+ *             the 2025.3.0 API specification lists one. Creating this resource throws; it will
+ *             be removed in 3.0.
  *
  * @extends AbstractResource<RequestTypeDTO>
  */
@@ -27,6 +32,16 @@ final class RequestTypeResource extends AbstractResource
 
     protected array $findFields        = self::ALL_FIELDS;
     protected array $defaultListFields = self::ALL_FIELDS;
+
+    /**
+     * @throws \BadMethodCallException always: Docbee has no `requestType` endpoint.
+     */
+    public function __construct(HttpClientInterface $http)
+    {
+        parent::__construct($http);
+
+        throw new \BadMethodCallException('Docbee has no requestType endpoint; it answers 404.');
+    }
 
     /**
      * Finds a request type by its exact name.

@@ -13,7 +13,6 @@ use miralsoft\docbee\api\DTO\DueDateColorDTO;
 use miralsoft\docbee\api\DTO\MaterialItemDTO;
 use miralsoft\docbee\api\DTO\PriorityDTO;
 use miralsoft\docbee\api\DTO\QueueDTO;
-use miralsoft\docbee\api\DTO\RequestTypeDTO;
 use miralsoft\docbee\api\DTO\ServiceProviderDTO;
 use miralsoft\docbee\api\DTO\ServiceProviderUserDTO;
 use miralsoft\docbee\api\DTO\ServiceTypeDTO;
@@ -81,18 +80,15 @@ final class OrganizationResourceIntegrationTest extends IntegrationTestCase
 
     // ── RequestType ───────────────────────────────────────────────────────────
 
-    public function testRequestTypeListReturnsArray(): void
+    public function testRequestTypesHasNoEndpointAndThrows(): void
     {
-        $result = $this->callApi(fn() => $this->client->requestTypes()->list());
-        $this->assertIsArray($result);
-    }
-
-    public function testRequestTypeListItemsAreRequestTypeDTOs(): void
-    {
-        $result = $this->callApi(fn() => $this->client->requestTypes()->list());
-        $this->assertIsArray($result);
-        foreach ($result as $item) {
-            $this->assertInstanceOf(RequestTypeDTO::class, $item);
+        // Docbee has no requestType endpoint (404, not in the API specification).
+        $this->expectException(\BadMethodCallException::class);
+        set_error_handler(static fn(): bool => true, E_USER_DEPRECATED);
+        try {
+            $this->client->requestTypes();
+        } finally {
+            restore_error_handler();
         }
     }
 

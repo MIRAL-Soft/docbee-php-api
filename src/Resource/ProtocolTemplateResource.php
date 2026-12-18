@@ -49,6 +49,7 @@ final class ProtocolTemplateResource extends AbstractResource
      * @deprecated Docbee marks `GET protocolTemplate/{templateId}/component` as deprecated and names no replacement;
      *             expect it to be removed from the API.
      */
+    #[\Deprecated(message: 'Docbee deprecated this endpoint and names no replacement', since: '2.1.0')]
     public function getComponent(int $templateId): array
     {
         return $this->http->get("{$this->endpoint}/{$templateId}/component");
@@ -62,6 +63,7 @@ final class ProtocolTemplateResource extends AbstractResource
      * @deprecated Docbee marks `PUT protocolTemplate/{templateId}/component` as deprecated and names no replacement;
      *             expect it to be removed from the API.
      */
+    #[\Deprecated(message: 'Docbee deprecated this endpoint and names no replacement', since: '2.1.0')]
     public function updateComponent(int $templateId, array $data): array
     {
         return $this->http->put("{$this->endpoint}/{$templateId}/component", $data);
@@ -74,6 +76,7 @@ final class ProtocolTemplateResource extends AbstractResource
      * @deprecated Docbee marks `GET protocolTemplate/{templateId}/group/{groupId}/component` as deprecated and names no replacement;
      *             expect it to be removed from the API.
      */
+    #[\Deprecated(message: 'Docbee deprecated this endpoint and names no replacement', since: '2.1.0')]
     public function getGroupComponent(int $templateId, int $groupId): array
     {
         return $this->http->get("{$this->endpoint}/{$templateId}/group/{$groupId}/component");
@@ -87,6 +90,7 @@ final class ProtocolTemplateResource extends AbstractResource
      * @deprecated Docbee marks `PUT protocolTemplate/{templateId}/group/{groupId}/component` as deprecated and names no replacement;
      *             expect it to be removed from the API.
      */
+    #[\Deprecated(message: 'Docbee deprecated this endpoint and names no replacement', since: '2.1.0')]
     public function updateGroupComponent(int $templateId, int $groupId, array $data): array
     {
         return $this->http->put("{$this->endpoint}/{$templateId}/group/{$groupId}/component", $data);

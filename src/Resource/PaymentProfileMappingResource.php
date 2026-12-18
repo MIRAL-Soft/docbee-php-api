@@ -9,9 +9,10 @@ use miralsoft\docbee\api\DTO\PaymentProfileMappingDTO;
 use miralsoft\docbee\api\Resource\Concerns\NotSearchable;
 
 /**
- * Provides access to Docbee PaymentProfileMapping records.
- * When $paymentProfileId is provided, uses the sub-resource endpoint
- * v1/paymentProfile/{id}/mapping; otherwise uses v1/paymentProfileMapping.
+ * Provides access to Docbee PaymentProfileMapping records under `v1/paymentProfileMapping`.
+ *
+ * Docbee has no `paymentProfile/{id}/mapping` sub-path; it answers 404 and the API
+ * specification does not list it. Passing an ID therefore throws. Filter the list by `getPaymentProfile()` instead.
  *
  * @extends AbstractResource<PaymentProfileMappingDTO>
  */
@@ -31,14 +32,19 @@ final class PaymentProfileMappingResource extends AbstractResource
     protected array $findFields        = self::ALL_FIELDS;
     protected array $defaultListFields = self::ALL_FIELDS;
 
+    /**
+     * @param int|null $paymentProfileId Must be null: Docbee has no per-parent endpoint.
+     * @throws \InvalidArgumentException when an ID is given.
+     */
     public function __construct(HttpClientInterface $http, ?int $paymentProfileId = null)
     {
-        if ($paymentProfileId !== null && $paymentProfileId <= 0) {
-            throw new \InvalidArgumentException('paymentProfileId must be a positive integer.');
+        if ($paymentProfileId !== null) {
+            throw new \InvalidArgumentException(
+                'Docbee has no paymentProfile/{id}/mapping endpoint. '
+                . 'Call paymentProfileMappings() without an ID and filter by getPaymentProfile().'
+            );
         }
-        $this->endpoint = $paymentProfileId !== null
-            ? "paymentProfile/{$paymentProfileId}/mapping"
-            : 'paymentProfileMapping';
+        $this->endpoint = 'paymentProfileMapping';
         parent::__construct($http);
     }
 }

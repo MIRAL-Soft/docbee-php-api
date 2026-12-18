@@ -17,7 +17,6 @@ use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
  * Optional env vars:
  *   DOCBEE_TEST_EXPORT_PROFILE_ID           : enables find($id) for ExportProfile
  *   DOCBEE_TEST_PAYMENT_PROFILE_ID          : enables find($id) for PaymentProfile
- *   DOCBEE_TEST_PAYMENT_PROFILE_MAPPINGS_PARENT_ID: enables paymentProfileMappings sub-tests
  */
 final class FinanceResourceIntegrationTest extends IntegrationTestCase
 {
@@ -70,21 +69,13 @@ final class FinanceResourceIntegrationTest extends IntegrationTestCase
 
     public function testPaymentProfileMappingListReturnsArray(): void
     {
-        $parentId = $this->optionalIntEnv('DOCBEE_TEST_PAYMENT_PROFILE_MAPPINGS_PARENT_ID');
-        if ($parentId === null) {
-            $this->markTestSkipped('Set DOCBEE_TEST_PAYMENT_PROFILE_MAPPINGS_PARENT_ID in tests/.env.test to enable.');
-        }
-        $result = $this->callApi(fn() => $this->client->paymentProfileMappings($parentId)->list());
+        $result = $this->callApi(fn() => $this->client->paymentProfileMappings()->list());
         $this->assertIsArray($result);
     }
 
     public function testPaymentProfileMappingListItemsArePaymentProfileMappingDTOs(): void
     {
-        $parentId = $this->optionalIntEnv('DOCBEE_TEST_PAYMENT_PROFILE_MAPPINGS_PARENT_ID');
-        if ($parentId === null) {
-            $this->markTestSkipped('Set DOCBEE_TEST_PAYMENT_PROFILE_MAPPINGS_PARENT_ID in tests/.env.test to enable.');
-        }
-        $result = $this->callApi(fn() => $this->client->paymentProfileMappings($parentId)->list());
+        $result = $this->callApi(fn() => $this->client->paymentProfileMappings()->list());
         $this->assertIsArray($result);
         foreach ($result as $item) {
             $this->assertInstanceOf(PaymentProfileMappingDTO::class, $item);
