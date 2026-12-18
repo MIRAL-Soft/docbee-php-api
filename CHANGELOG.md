@@ -76,6 +76,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `ticketMessageDrafts($ticketId)` and `documentMessageDrafts($documentId)`: message drafts with
   `TicketMessageDraftDTO`.
 - `files()->uploadBase64()` and `files()->writeFile()`: uploads through the JSON endpoints.
+- `ticketCategoryStatusTransitions($ticketCategoryId)`: the allowed status transitions of a ticket
+  category, with `TicketCategoryStatusTransitionDTO`. `TicketCategoryDTO` gains `getDescription()`,
+  `getColor()`, `isRestrictStatusTransitions()`, `getStatusTransitions()` and
+  `getStatusTransitionLayout()`.
+- `TicketBoardDTO::getGrouping()`, and on `TicketBoardColumnDTO` the column values for the other
+  groupings: `getOwners()`, `getPriorities()`, `getCategories()`, `getCustomers()`,
+  `getDepartments()` and `getTags()`.
+- `guess()` on `ticketCategories()`, `ticketTemplates()` and `protocolTemplates()`, with optional
+  similarity search.
+- `tickets()->suggestedOwners($ticketId)` and `tickets()->suggestedOwnersWithoutTicket()`: workers
+  ranked by skill match, workload and fairness.
 - `erpCompanies()`: ERP companies of a multi-company ERP, with `ErpCompanyDTO`.
 - `agreementContentItems($agreementId)` and `agreementTemplateContentItems($agreementTemplateId)`: the
   text lines of an agreement and of an agreement template, with `AgreementContentItemDTO` and

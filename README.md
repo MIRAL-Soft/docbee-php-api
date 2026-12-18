@@ -231,6 +231,7 @@ Sub-resources are scoped to a parent record. Each call returns a fresh resource 
 | `$client->selectionValues(int $selectionCategoryId)` | `v1/selectionCategory/{id}/selectionValue` |
 | `$client->slaProfileSpecializations(int $slaProfileId)` | `v1/slaProfile/{id}/specialization` |
 | `$client->slaProfileWorkingHours(int $slaProfileId)` | `v1/slaProfile/{id}/workingHour` |
+| `$client->ticketCategoryStatusTransitions(int $ticketCategoryId)` | `v1/ticketCategory/{id}/statusTransition` |
 | `$client->ticketBoardColumns(int $boardId)` | `v1/ticketBoard/{id}/column` |
 | `$client->ticketBoardFields(int $boardId)` | `v1/ticketBoard/{id}/field` |
 | `$client->ticketBoardFilters(int $boardId)` | `v1/ticketBoard/{id}/filter` |
