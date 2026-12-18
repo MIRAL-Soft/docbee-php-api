@@ -96,6 +96,70 @@ use miralsoft\docbee\api\Resource\OAuthServerClientResource;
 use miralsoft\docbee\api\Resource\ProtocolTemplateReactionTypeResource;
 use miralsoft\docbee\api\Resource\ServerDataResource;
 use miralsoft\docbee\api\Resource\UserOAuthGrantResource;
+use miralsoft\docbee\api\Resource\AiResource;
+use miralsoft\docbee\api\Resource\AuthResource;
+use miralsoft\docbee\api\Resource\CalendarSiteConfigResource;
+use miralsoft\docbee\api\Resource\CostEstimationSubTaskResource;
+use miralsoft\docbee\api\Resource\CostEstimationSubTaskTemplateResource;
+use miralsoft\docbee\api\Resource\CustomerLinkResource;
+use miralsoft\docbee\api\Resource\CustomerSettingsResource;
+use miralsoft\docbee\api\Resource\DocBeeDocumentMapViewResource;
+use miralsoft\docbee\api\Resource\DocBeeDocumentTemplateProfileResource;
+use miralsoft\docbee\api\Resource\EmailAddressResource;
+use miralsoft\docbee\api\Resource\EntryMappingResource;
+use miralsoft\docbee\api\Resource\EntryStyleResource;
+use miralsoft\docbee\api\Resource\ExportProfileFieldResource;
+use miralsoft\docbee\api\Resource\GroupContainerResource;
+use miralsoft\docbee\api\Resource\GroupResource;
+use miralsoft\docbee\api\Resource\GroupStyleResource;
+use miralsoft\docbee\api\Resource\MailParserConfigResource;
+use miralsoft\docbee\api\Resource\MandantSettingsResource;
+use miralsoft\docbee\api\Resource\MapViewFilterResource;
+use miralsoft\docbee\api\Resource\MessageBucketResource;
+use miralsoft\docbee\api\Resource\MisResource;
+use miralsoft\docbee\api\Resource\MobileNumberResource;
+use miralsoft\docbee\api\Resource\ObjectResource;
+use miralsoft\docbee\api\Resource\ObserverCategoryObserverTypeResource;
+use miralsoft\docbee\api\Resource\ObserverResource;
+use miralsoft\docbee\api\Resource\PriceCalculationBehaviorResource;
+use miralsoft\docbee\api\Resource\PriceResource;
+use miralsoft\docbee\api\Resource\ProtocolMapViewResource;
+use miralsoft\docbee\api\Resource\ProtocolSiteConfigResource;
+use miralsoft\docbee\api\Resource\ProtocolTemplateActionResource;
+use miralsoft\docbee\api\Resource\ProtocolTemplateConditionCollectionResource;
+use miralsoft\docbee\api\Resource\ProtocolTemplateConditionResource;
+use miralsoft\docbee\api\Resource\ProtocolTemplateEntryResource;
+use miralsoft\docbee\api\Resource\ProtocolTemplateProfileResource;
+use miralsoft\docbee\api\Resource\ProtocolTemplateReactionResource;
+use miralsoft\docbee\api\Resource\ProtocolTemplateTypeResource;
+use miralsoft\docbee\api\Resource\RangePlanningTemplateItemElementResource;
+use miralsoft\docbee\api\Resource\RangePlanningTemplateItemResource;
+use miralsoft\docbee\api\Resource\RangePlanningTemplateResource;
+use miralsoft\docbee\api\Resource\ReportElementResource;
+use miralsoft\docbee\api\Resource\ReportParameterResource;
+use miralsoft\docbee\api\Resource\ReportResource;
+use miralsoft\docbee\api\Resource\ReportTrackerResource;
+use miralsoft\docbee\api\Resource\SchedulerSiteConfigResource;
+use miralsoft\docbee\api\Resource\SearchResource;
+use miralsoft\docbee\api\Resource\SystemStatusResource;
+use miralsoft\docbee\api\Resource\TableConfigStorageFieldResource;
+use miralsoft\docbee\api\Resource\TableConfigStorageFilterResource;
+use miralsoft\docbee\api\Resource\TableConfigStorageSettingResource;
+use miralsoft\docbee\api\Resource\TableConfigStorageTypeResource;
+use miralsoft\docbee\api\Resource\TaskTemplateMaterialTemplateResource;
+use miralsoft\docbee\api\Resource\TaskTemplatePlanningTimeTemplateResource;
+use miralsoft\docbee\api\Resource\TaskTemplateProfileResource;
+use miralsoft\docbee\api\Resource\TaskTemplateWorkLogTemplateResource;
+use miralsoft\docbee\api\Resource\TicketInwardLinkResource;
+use miralsoft\docbee\api\Resource\TicketMapViewResource;
+use miralsoft\docbee\api\Resource\TicketOutwardLinkResource;
+use miralsoft\docbee\api\Resource\TicketReminderResource;
+use miralsoft\docbee\api\Resource\TicketSiteConfigResource;
+use miralsoft\docbee\api\Resource\TicketTemplateProfileResource;
+use miralsoft\docbee\api\Resource\UsageStatisticsResource;
+use miralsoft\docbee\api\Resource\UserAccessTokenResource;
+use miralsoft\docbee\api\Resource\UserAndQueueResource;
+use miralsoft\docbee\api\Resource\WorkingHolidayResource;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -223,6 +287,41 @@ final class DocbeeClient
     private ?ProtocolTemplateReactionTypeResource $protocolTemplateReactionTypes = null;
     private ?ServerDataResource $serverData = null;
     private ?UserOAuthGrantResource $userOAuthGrants = null;
+    private ?AiResource $ai = null;
+    private ?AuthResource $auth = null;
+    private ?CalendarSiteConfigResource $calendarSiteConfig = null;
+    private ?CustomerSettingsResource $customerSettings = null;
+    private ?DocBeeDocumentMapViewResource $documentMapViews = null;
+    private ?DocBeeDocumentTemplateProfileResource $documentTemplateProfiles = null;
+    private ?EmailAddressResource $emailAddresses = null;
+    private ?MailParserConfigResource $mailParserConfigs = null;
+    private ?MandantSettingsResource $mandantSettings = null;
+    private ?MessageBucketResource $messageBuckets = null;
+    private ?MisResource $mis = null;
+    private ?MobileNumberResource $mobileNumbers = null;
+    private ?ObjectResource $objects = null;
+    private ?ObserverResource $observers = null;
+    private ?ProtocolMapViewResource $protocolMapViews = null;
+    private ?ProtocolSiteConfigResource $protocolSiteConfig = null;
+    private ?ProtocolTemplateEntryResource $protocolTemplateEntries = null;
+    private ?ProtocolTemplateProfileResource $protocolTemplateProfiles = null;
+    private ?ProtocolTemplateTypeResource $protocolTemplateTypes = null;
+    private ?RangePlanningTemplateResource $rangePlanningTemplates = null;
+    private ?ReportResource $reports = null;
+    private ?ReportTrackerResource $reportTrackers = null;
+    private ?SchedulerSiteConfigResource $schedulerSiteConfig = null;
+    private ?SearchResource $search = null;
+    private ?SystemStatusResource $systemStatus = null;
+    private ?TableConfigStorageSettingResource $tableConfigStorageSettings = null;
+    private ?TableConfigStorageTypeResource $tableConfigStorageTypes = null;
+    private ?TaskTemplateProfileResource $taskTemplateProfiles = null;
+    private ?TicketMapViewResource $ticketMapViews = null;
+    private ?TicketSiteConfigResource $ticketSiteConfig = null;
+    private ?TicketTemplateProfileResource $ticketTemplateProfiles = null;
+    private ?UsageStatisticsResource $usageStatistics = null;
+    private ?UserAccessTokenResource $userAccessTokens = null;
+    private ?UserAndQueueResource $usersAndQueues = null;
+    private ?WorkingHolidayResource $workingHolidays = null;
 
     /**
      * @param DocbeeConfig         $config An immutable configuration object.
@@ -1186,5 +1285,402 @@ final class DocbeeClient
     public function protocolTemplateEntryElements(int $entryId): \miralsoft\docbee\api\Resource\ProtocolTemplateEntryElementResource
     {
         return new \miralsoft\docbee\api\Resource\ProtocolTemplateEntryElementResource($this->http, $entryId);
+    }
+
+    // ── Further resources ──────────────────────────────────────────────────────
+
+    /** Returns the AI text generation for mail messages and task descriptions. */
+    public function ai(): AiResource
+    {
+        return $this->ai ??= new AiResource($this->http);
+    }
+
+    /** Returns login, logout and password reset. */
+    public function auth(): AuthResource
+    {
+        return $this->auth ??= new AuthResource($this->http);
+    }
+
+    /** Returns the calendar site configuration. */
+    public function calendarSiteConfig(): CalendarSiteConfigResource
+    {
+        return $this->calendarSiteConfig ??= new CalendarSiteConfigResource($this->http);
+    }
+
+    /** Returns the tenant-wide customer settings. */
+    public function customerSettings(): CustomerSettingsResource
+    {
+        return $this->customerSettings ??= new CustomerSettingsResource($this->http);
+    }
+
+    /** Returns the map views of documents. */
+    public function documentMapViews(): DocBeeDocumentMapViewResource
+    {
+        return $this->documentMapViews ??= new DocBeeDocumentMapViewResource($this->http);
+    }
+
+    /** Returns the document template profiles. */
+    public function documentTemplateProfiles(): DocBeeDocumentTemplateProfileResource
+    {
+        return $this->documentTemplateProfiles ??= new DocBeeDocumentTemplateProfileResource($this->http);
+    }
+
+    /** Returns the e-mail addresses known to the tenant. */
+    public function emailAddresses(): EmailAddressResource
+    {
+        return $this->emailAddresses ??= new EmailAddressResource($this->http);
+    }
+
+    /** Returns the mail parser configurations. */
+    public function mailParserConfigs(): MailParserConfigResource
+    {
+        return $this->mailParserConfigs ??= new MailParserConfigResource($this->http);
+    }
+
+    /** Returns the tenant settings and its working days. */
+    public function mandantSettings(): MandantSettingsResource
+    {
+        return $this->mandantSettings ??= new MandantSettingsResource($this->http);
+    }
+
+    /** Returns the message buckets. */
+    public function messageBuckets(): MessageBucketResource
+    {
+        return $this->messageBuckets ??= new MessageBucketResource($this->http);
+    }
+
+    /** Returns the charts of the management information system (MIS). */
+    public function mis(): MisResource
+    {
+        return $this->mis ??= new MisResource($this->http);
+    }
+
+    /** Returns the mobile numbers known to the tenant. */
+    public function mobileNumbers(): MobileNumberResource
+    {
+        return $this->mobileNumbers ??= new MobileNumberResource($this->http);
+    }
+
+    /** Returns the objects. */
+    public function objects(): ObjectResource
+    {
+        return $this->objects ??= new ObjectResource($this->http);
+    }
+
+    /** Returns the observers. */
+    public function observers(): ObserverResource
+    {
+        return $this->observers ??= new ObserverResource($this->http);
+    }
+
+    /** Returns the map views of protocols. */
+    public function protocolMapViews(): ProtocolMapViewResource
+    {
+        return $this->protocolMapViews ??= new ProtocolMapViewResource($this->http);
+    }
+
+    /** Returns the protocol site configuration. */
+    public function protocolSiteConfig(): ProtocolSiteConfigResource
+    {
+        return $this->protocolSiteConfig ??= new ProtocolSiteConfigResource($this->http);
+    }
+
+    /** Returns the protocol template entries. */
+    public function protocolTemplateEntries(): ProtocolTemplateEntryResource
+    {
+        return $this->protocolTemplateEntries ??= new ProtocolTemplateEntryResource($this->http);
+    }
+
+    /** Returns the protocol template profiles. */
+    public function protocolTemplateProfiles(): ProtocolTemplateProfileResource
+    {
+        return $this->protocolTemplateProfiles ??= new ProtocolTemplateProfileResource($this->http);
+    }
+
+    /** Returns the protocol template types. */
+    public function protocolTemplateTypes(): ProtocolTemplateTypeResource
+    {
+        return $this->protocolTemplateTypes ??= new ProtocolTemplateTypeResource($this->http);
+    }
+
+    /** Returns the range planning templates. */
+    public function rangePlanningTemplates(): RangePlanningTemplateResource
+    {
+        return $this->rangePlanningTemplates ??= new RangePlanningTemplateResource($this->http);
+    }
+
+    /** Returns the reports. */
+    public function reports(): ReportResource
+    {
+        return $this->reports ??= new ReportResource($this->http);
+    }
+
+    /** Returns the report trackers. */
+    public function reportTrackers(): ReportTrackerResource
+    {
+        return $this->reportTrackers ??= new ReportTrackerResource($this->http);
+    }
+
+    /** Returns the scheduler site configuration. */
+    public function schedulerSiteConfig(): SchedulerSiteConfigResource
+    {
+        return $this->schedulerSiteConfig ??= new SchedulerSiteConfigResource($this->http);
+    }
+
+    /** Returns the full-text search. */
+    public function search(): SearchResource
+    {
+        return $this->search ??= new SearchResource($this->http);
+    }
+
+    /** Returns the system status. */
+    public function systemStatus(): SystemStatusResource
+    {
+        return $this->systemStatus ??= new SystemStatusResource($this->http);
+    }
+
+    /** Returns the settings of the stored table configurations. */
+    public function tableConfigStorageSettings(): TableConfigStorageSettingResource
+    {
+        return $this->tableConfigStorageSettings ??= new TableConfigStorageSettingResource($this->http);
+    }
+
+    /** Returns the types of the stored table configurations. */
+    public function tableConfigStorageTypes(): TableConfigStorageTypeResource
+    {
+        return $this->tableConfigStorageTypes ??= new TableConfigStorageTypeResource($this->http);
+    }
+
+    /** Returns the task template profiles. */
+    public function taskTemplateProfiles(): TaskTemplateProfileResource
+    {
+        return $this->taskTemplateProfiles ??= new TaskTemplateProfileResource($this->http);
+    }
+
+    /** Returns the map views of tickets. */
+    public function ticketMapViews(): TicketMapViewResource
+    {
+        return $this->ticketMapViews ??= new TicketMapViewResource($this->http);
+    }
+
+    /** Returns the ticket site configuration. */
+    public function ticketSiteConfig(): TicketSiteConfigResource
+    {
+        return $this->ticketSiteConfig ??= new TicketSiteConfigResource($this->http);
+    }
+
+    /** Returns the ticket template profiles. */
+    public function ticketTemplateProfiles(): TicketTemplateProfileResource
+    {
+        return $this->ticketTemplateProfiles ??= new TicketTemplateProfileResource($this->http);
+    }
+
+    /** Returns the usage statistics. */
+    public function usageStatistics(): UsageStatisticsResource
+    {
+        return $this->usageStatistics ??= new UsageStatisticsResource($this->http);
+    }
+
+    /** Returns the access tokens of the current user. */
+    public function userAccessTokens(): UserAccessTokenResource
+    {
+        return $this->userAccessTokens ??= new UserAccessTokenResource($this->http);
+    }
+
+    /** Returns users and queues in one list, e.g. for an owner selection. */
+    public function usersAndQueues(): UserAndQueueResource
+    {
+        return $this->usersAndQueues ??= new UserAndQueueResource($this->http);
+    }
+
+    /** Returns the holidays of the tenant's working days. */
+    public function workingHolidays(): WorkingHolidayResource
+    {
+        return $this->workingHolidays ??= new WorkingHolidayResource($this->http);
+    }
+
+    /** Returns the subtasks of a task of a cost estimation. */
+    public function costEstimationSubTasks(int $costEstimationId, int $taskId): CostEstimationSubTaskResource
+    {
+        return new CostEstimationSubTaskResource($this->http, $costEstimationId, $taskId);
+    }
+
+    /** Returns the subtasks of a task of a cost estimation template. */
+    public function costEstimationTemplateSubTasks(
+        int $costEstimationTemplateId,
+        int $taskId
+    ): CostEstimationSubTaskTemplateResource {
+        return new CostEstimationSubTaskTemplateResource($this->http, $costEstimationTemplateId, $taskId);
+    }
+
+    /** Returns the links of a customer. */
+    public function customerLinks(int $customerId): CustomerLinkResource
+    {
+        return new CustomerLinkResource($this->http, $customerId);
+    }
+
+    /** Returns the fields of an export profile. */
+    public function exportProfileFields(int $exportProfileId): ExportProfileFieldResource
+    {
+        return new ExportProfileFieldResource($this->http, $exportProfileId);
+    }
+
+    /** Returns the filters of a map view; `$mapViewType` is the map view endpoint, e.g. "ticketMapView". */
+    public function mapViewFilters(string $mapViewType, int $mapViewId): MapViewFilterResource
+    {
+        return new MapViewFilterResource($this->http, $mapViewType, $mapViewId);
+    }
+
+    /** Returns the observer types of an observer category. */
+    public function observerCategoryObserverTypes(int $observerCategoryId): ObserverCategoryObserverTypeResource
+    {
+        return new ObserverCategoryObserverTypeResource($this->http, $observerCategoryId);
+    }
+
+    /** Returns the prices of a payment profile. */
+    public function paymentProfilePrices(int $paymentProfileId): PriceResource
+    {
+        return new PriceResource($this->http, $paymentProfileId);
+    }
+
+    /** Returns the calculation behaviours of a price of a payment profile. */
+    public function paymentProfilePriceCalculationBehaviors(
+        int $paymentProfileId,
+        int $priceId
+    ): PriceCalculationBehaviorResource {
+        return new PriceCalculationBehaviorResource($this->http, $paymentProfileId, $priceId);
+    }
+
+    /** Returns the actions of a protocol template. */
+    public function protocolTemplateActions(int $templateId): ProtocolTemplateActionResource
+    {
+        return new ProtocolTemplateActionResource($this->http, $templateId);
+    }
+
+    /** Returns the condition groups of an action of a protocol template. */
+    public function protocolTemplateConditionCollections(
+        int $templateId,
+        int $actionId
+    ): ProtocolTemplateConditionCollectionResource {
+        return new ProtocolTemplateConditionCollectionResource($this->http, $templateId, $actionId);
+    }
+
+    /** Returns the conditions of a condition group of an action of a protocol template. */
+    public function protocolTemplateConditions(
+        int $templateId,
+        int $actionId,
+        int $conditionCollectionId
+    ): ProtocolTemplateConditionResource {
+        return new ProtocolTemplateConditionResource($this->http, $templateId, $actionId, $conditionCollectionId);
+    }
+
+    /** Returns the entry mappings of a group of a protocol template. */
+    public function protocolTemplateEntryMappings(int $templateId, int $groupId): EntryMappingResource
+    {
+        return new EntryMappingResource($this->http, $templateId, $groupId);
+    }
+
+    /** Returns the entry styles of a protocol template. */
+    public function protocolTemplateEntryStyles(int $templateId): EntryStyleResource
+    {
+        return new EntryStyleResource($this->http, $templateId);
+    }
+
+    /** Returns the group containers of a protocol template. */
+    public function protocolTemplateGroupContainers(int $templateId): GroupContainerResource
+    {
+        return new GroupContainerResource($this->http, $templateId);
+    }
+
+    /** Returns the groups of a protocol template. */
+    public function protocolTemplateGroups(int $templateId): GroupResource
+    {
+        return new GroupResource($this->http, $templateId);
+    }
+
+    /** Returns the group styles of a protocol template. */
+    public function protocolTemplateGroupStyles(int $templateId): GroupStyleResource
+    {
+        return new GroupStyleResource($this->http, $templateId);
+    }
+
+    /** Returns the reactions of an action of a protocol template. */
+    public function protocolTemplateReactions(int $templateId, int $actionId): ProtocolTemplateReactionResource
+    {
+        return new ProtocolTemplateReactionResource($this->http, $templateId, $actionId);
+    }
+
+    /** Returns the items of a range planning template. */
+    public function rangePlanningTemplateItems(int $templateId): RangePlanningTemplateItemResource
+    {
+        return new RangePlanningTemplateItemResource($this->http, $templateId);
+    }
+
+    /** Returns the elements of an item of a range planning template. */
+    public function rangePlanningTemplateItemElements(
+        int $templateId,
+        int $itemId
+    ): RangePlanningTemplateItemElementResource {
+        return new RangePlanningTemplateItemElementResource($this->http, $templateId, $itemId);
+    }
+
+    /** Returns the elements of a report. */
+    public function reportElements(int $reportId): ReportElementResource
+    {
+        return new ReportElementResource($this->http, $reportId);
+    }
+
+    /** Returns the parameters of a report. */
+    public function reportParameters(int $reportId): ReportParameterResource
+    {
+        return new ReportParameterResource($this->http, $reportId);
+    }
+
+    /** Returns the fields of a stored table configuration. */
+    public function tableConfigStorageFields(int $storageId): TableConfigStorageFieldResource
+    {
+        return new TableConfigStorageFieldResource($this->http, $storageId);
+    }
+
+    /** Returns the filters of a stored table configuration. */
+    public function tableConfigStorageFilters(int $storageId): TableConfigStorageFilterResource
+    {
+        return new TableConfigStorageFilterResource($this->http, $storageId);
+    }
+
+    /** Returns the material templates of a task template. */
+    public function taskTemplateMaterialTemplates(int $taskTemplateId): TaskTemplateMaterialTemplateResource
+    {
+        return new TaskTemplateMaterialTemplateResource($this->http, $taskTemplateId);
+    }
+
+    /** Returns the planning time templates of a task template. */
+    public function taskTemplatePlanningTimeTemplates(int $taskTemplateId): TaskTemplatePlanningTimeTemplateResource
+    {
+        return new TaskTemplatePlanningTimeTemplateResource($this->http, $taskTemplateId);
+    }
+
+    /** Returns the work log templates of a task template. */
+    public function taskTemplateWorkLogTemplates(int $taskTemplateId): TaskTemplateWorkLogTemplateResource
+    {
+        return new TaskTemplateWorkLogTemplateResource($this->http, $taskTemplateId);
+    }
+
+    /** Returns the links other tickets have to a ticket. */
+    public function ticketInwardLinks(int $ticketId): TicketInwardLinkResource
+    {
+        return new TicketInwardLinkResource($this->http, $ticketId);
+    }
+
+    /** Returns the links a ticket has to other tickets. */
+    public function ticketOutwardLinks(int $ticketId): TicketOutwardLinkResource
+    {
+        return new TicketOutwardLinkResource($this->http, $ticketId);
+    }
+
+    /** Returns the reminders of a ticket. */
+    public function ticketReminders(int $ticketId): TicketReminderResource
+    {
+        return new TicketReminderResource($this->http, $ticketId);
     }
 }
