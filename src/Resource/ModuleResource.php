@@ -69,4 +69,16 @@ final class ModuleResource
         }
         return rawurlencode($moduleName);
     }
+
+    /**
+     * Tests the saved embedding configuration of the AI module with one request
+     * (`POST module/ai/testConnection`).
+     *
+     * @return array<string, mixed> `success` and `errorMessages` (localised, HTML-escaped).
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function testAiConnection(): array
+    {
+        return $this->http->post('module/ai/testConnection', []);
+    }
 }

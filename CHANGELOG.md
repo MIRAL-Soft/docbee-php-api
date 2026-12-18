@@ -112,6 +112,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `ProtocolTemplateReactionDTO` (`typeAvailable`, `typeInactiveModules`), `ServiceProviderDTO` (12
   fields: profiles, queues, permission groups, `maxUsers`, `withQueue`, `calendarRegion`),
   `UserActivityDTO` (`ticket`, `docBeeDocument`) and `UserAndQueueDTO::getLink()`.
+- `aiAgentFunctions()` and `protocolTemplateReactionTypes()`: read-only catalogues identified by
+  string keys, with `AiAgentFunctionDTO` and `ProtocolTemplateReactionTypeDTO`.
+- OAuth authorization server: `oauthServerClients()` (trusted applications, `presets()`,
+  `regenerateSecret()`, with `OAuthServerClientDTO`, whose client secret stays out of `toArray()`,
+  JSON and debug output), `oauthServer()` (read, approve or deny a pending authorization request) and
+  `userOAuthGrants()` (the applications the current user connected, `revoke()`).
+- `users()->effectivePermissions($id)`, `serverData()->get()` with `ServerDataDTO`,
+  `calendar()->resolveReferences()`, `modules()` with `testAiConnection()`, and
+  `protocolTemplates()->saveReactions()`.
 - `erpCompanies()`: ERP companies of a multi-company ERP, with `ErpCompanyDTO`.
 - `agreementContentItems($agreementId)` and `agreementTemplateContentItems($agreementTemplateId)`: the
   text lines of an agreement and of an agreement template, with `AgreementContentItemDTO` and

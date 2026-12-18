@@ -88,6 +88,14 @@ use miralsoft\docbee\api\Resource\UserResource;
 use miralsoft\docbee\api\Resource\WebhookResource;
 use miralsoft\docbee\api\Resource\DocBeeDocumentSiteConfigResource;
 use miralsoft\docbee\api\Resource\WorkPipeResource;
+use miralsoft\docbee\api\Resource\AiAgentFunctionResource;
+use miralsoft\docbee\api\Resource\CalendarResource;
+use miralsoft\docbee\api\Resource\ModuleResource;
+use miralsoft\docbee\api\Resource\OAuthServerResource;
+use miralsoft\docbee\api\Resource\OAuthServerClientResource;
+use miralsoft\docbee\api\Resource\ProtocolTemplateReactionTypeResource;
+use miralsoft\docbee\api\Resource\ServerDataResource;
+use miralsoft\docbee\api\Resource\UserOAuthGrantResource;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -207,6 +215,14 @@ final class DocbeeClient
     private ?WebhookResource $webhooks             = null;
     private ?WorkPipeResource $workPipes            = null;
     private ?DocBeeDocumentSiteConfigResource $docBeeDocumentSiteConfig = null;
+    private ?AiAgentFunctionResource $aiAgentFunctions = null;
+    private ?CalendarResource $calendar = null;
+    private ?ModuleResource $modules = null;
+    private ?OAuthServerResource $oauthServer = null;
+    private ?OAuthServerClientResource $oauthServerClients = null;
+    private ?ProtocolTemplateReactionTypeResource $protocolTemplateReactionTypes = null;
+    private ?ServerDataResource $serverData = null;
+    private ?UserOAuthGrantResource $userOAuthGrants = null;
 
     /**
      * @param DocbeeConfig         $config An immutable configuration object.
@@ -222,6 +238,54 @@ final class DocbeeClient
     }
 
     // ── Resource accessors ─────────────────────────────────────────────────────
+
+    /** Returns the read-only catalogue of functions an AI agent can be allowed to call. */
+    public function aiAgentFunctions(): AiAgentFunctionResource
+    {
+        return $this->aiAgentFunctions ??= new AiAgentFunctionResource($this->http);
+    }
+
+    /** Returns the calendar operations. */
+    public function calendar(): CalendarResource
+    {
+        return $this->calendar ??= new CalendarResource($this->http);
+    }
+
+    /** Returns the module settings resource handler. */
+    public function modules(): ModuleResource
+    {
+        return $this->modules ??= new ModuleResource($this->http);
+    }
+
+    /** Returns the pending authorization requests of the OAuth authorization server. */
+    public function oauthServer(): OAuthServerResource
+    {
+        return $this->oauthServer ??= new OAuthServerResource($this->http);
+    }
+
+    /** Returns the trusted applications of the OAuth authorization server. */
+    public function oauthServerClients(): OAuthServerClientResource
+    {
+        return $this->oauthServerClients ??= new OAuthServerClientResource($this->http);
+    }
+
+    /** Returns the read-only catalogue of protocol template reaction types. */
+    public function protocolTemplateReactionTypes(): ProtocolTemplateReactionTypeResource
+    {
+        return $this->protocolTemplateReactionTypes ??= new ProtocolTemplateReactionTypeResource($this->http);
+    }
+
+    /** Returns the version data of the running Docbee server. */
+    public function serverData(): ServerDataResource
+    {
+        return $this->serverData ??= new ServerDataResource($this->http);
+    }
+
+    /** Returns the applications the current user connected through OAuth. */
+    public function userOAuthGrants(): UserOAuthGrantResource
+    {
+        return $this->userOAuthGrants ??= new UserOAuthGrantResource($this->http);
+    }
 
     /** Returns the agreement resource handler. */
     public function agreements(): AgreementResource
