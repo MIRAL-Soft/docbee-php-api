@@ -33,4 +33,22 @@ final class TicketTemplateResource extends AbstractResource
     {
         return $this->http->get("{$this->endpoint}/{$id}/createPayloadForTicket");
     }
+    /**
+     * Finds ticket templates by name (`POST {endpoint}/guess`).
+     *
+     * Each entry is `['eid' => 'your-key', 'data' => ['name' => '...']]`; the answer lists one
+     * result per `eid`. Without `$similarity` only exact matches count and each result holds
+     * only the `id` (null when nothing matched). With `$similarity` (0 to 1) the name is compared
+     * by word similarity and up to 5 results per `eid` come back, most similar first, with the
+     * properties named in `$fields` as `itemData`.
+     *
+     * @param array<int, array<string, mixed>> $entries
+     * @param array<int, string>               $fields
+     * @return array<int|string, mixed>
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function guess(array $entries, ?float $similarity = null, array $fields = []): array
+    {
+        return $this->postGuess($entries, $similarity, $fields);
+    }
 }

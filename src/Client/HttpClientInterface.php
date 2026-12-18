@@ -25,7 +25,7 @@ interface HttpClientInterface
     /**
      * Performs a POST request with a JSON body and returns the decoded response.
      *
-     * @param array<string, mixed> $data
+     * @param array<int|string, mixed> $data A list is sent as a JSON array, e.g. for guess requests.
      * @return array<string, mixed>
      * @throws DocbeeApiException
      */

@@ -939,6 +939,15 @@ final class DocbeeClient
     }
 
     /**
+     * Returns the allowed status transitions of a specific ticket category.
+     */
+    public function ticketCategoryStatusTransitions(
+        int $ticketCategoryId,
+    ): \miralsoft\docbee\api\Resource\TicketCategoryStatusTransitionResource {
+        return new \miralsoft\docbee\api\Resource\TicketCategoryStatusTransitionResource($this->http, $ticketCategoryId);
+    }
+
+    /**
      * Returns the ticket board column resource for a specific ticket board.
      */
     public function ticketBoardColumns(int $boardId): \miralsoft\docbee\api\Resource\TicketBoardColumnResource

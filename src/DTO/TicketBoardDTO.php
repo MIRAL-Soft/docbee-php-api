@@ -21,7 +21,9 @@ final class TicketBoardDTO extends AbstractDTO
         /** @var TableConfigStorageFilterDTO[]|null list of table config filters */
         private ?array $filters,
         /** ticketBoard name */
-        private ?string $name
+        private ?string $name,
+        /** Ticket attribute the columns group by (STATUS, OWNER, PRIORITY, TAG, CATEGORY, CUSTOMER, DEPARTMENT); fixed at creation */
+        private ?string $grouping = null
     ) {
     }
 
@@ -34,7 +36,8 @@ final class TicketBoardDTO extends AbstractDTO
             columns: self::toDtoList($data['columns'] ?? null, TicketBoardColumnDTO::class),
             fields: self::toDtoList($data['fields'] ?? null, TableConfigStorageFieldDTO::class),
             filters: self::toDtoList($data['filters'] ?? null, TableConfigStorageFilterDTO::class),
-            name: self::toString($data['name'] ?? null)
+            name: self::toString($data['name'] ?? null),
+            grouping: self::toString($data['grouping'] ?? null)
         );
     }
 
@@ -45,7 +48,8 @@ final class TicketBoardDTO extends AbstractDTO
             'columns' => $this->columns,
             'fields' => $this->fields,
             'filters' => $this->filters,
-            'name' => $this->name
+            'name' => $this->name,
+            'grouping' => $this->grouping
         ], fn($v) => $v !== null);
     }
 
@@ -75,5 +79,9 @@ final class TicketBoardDTO extends AbstractDTO
     public function getName(): ?string
     {
         return $this->name;
+    }
+    public function getGrouping(): ?string
+    {
+        return $this->grouping;
     }
 }

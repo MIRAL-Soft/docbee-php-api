@@ -376,6 +376,28 @@ abstract class AbstractResource
     // -------------------------------------------------------------------------
 
     /**
+     * Posts a guess request (`POST {endpoint}/guess`).
+     *
+     * @param array<int, array<string, mixed>> $entries    Entries `['eid' => ..., 'data' => [...]]`.
+     * @param float|null                       $similarity Minimum similarity between 0 and 1; null for exact matches.
+     * @param array<int, string>               $fields     Properties returned as `itemData` (with similarity only).
+     * @return array<int|string, mixed>
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    protected function postGuess(array $entries, ?float $similarity, array $fields): array
+    {
+        $query = [];
+        if ($similarity !== null) {
+            $query['similarity'] = $similarity;
+        }
+        if ($fields !== []) {
+            $query['fields'] = implode(',', $fields);
+        }
+        $path = "{$this->endpoint}/guess" . ($query === [] ? '' : '?' . http_build_query($query));
+
+        return $this->http->post($path, $entries);
+    }
+    /**
      * Posts an export-by-ids request and returns the raw file bytes.
      *
      * Centralises two things every `export*ByIds()` method needs:
