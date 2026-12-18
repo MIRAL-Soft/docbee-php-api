@@ -8,6 +8,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+---
+
+## [2.1.0] - 2026-12-18
+
+Brings the library to the Docbee API specification 2026.3.0 and fixes what a check of every
+resource against the live API found. Existing code keeps working; what a consumer may notice:
+
+- Records come with their fields. Every resource requests the fields its DTO reads, because
+  Docbee's default answer holds little more than id and name. Responses are larger; pass
+  `QueryBuilder::fields()` for a slim selection.
+- `ruleEngineConditions($actionId)` works again (Docbee moved conditions into condition groups),
+  and conditions and property reactions are written in the flat shape Docbee accepts.
+- Four client methods called paths Docbee does not have and always failed with 404. Two now use
+  the real paths; `observerTypes()` and `requestTypes()` throw and say why.
+- PHP 8.4 and newer report calls of deprecated methods at run time.
+
 ### Fixed
 
 - **`ruleEngineConditions()` failed on every call in 2.0.0.** Docbee removed
@@ -77,9 +93,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   every task of the tenant. `findByDocument()` now filters with `docBeeDocumentIds` and reads all
   pages; `findFinished()` keeps the finished tasks of the document. `DocBeeDocumentTaskDTO` gains
   `getDocBeeDocument()`.
-
-### Changed
-
 - **Ticket and document messages come with all their fields.** Without a field selection the
   server returns only `id`, `subject` and `link` for each message, so `list()`, `listAll()`,
   `cursor()` and `find()` of `ticketMessages()` and `documentMessages()` left content, sender and
@@ -164,24 +177,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Deprecated
 
-- `RuleEngineActionDTO::getConditions()`: Docbee no longer sends the flat condition list, so it
-  returns null. Use the condition groups instead.
+- Docbee marks these operations as deprecated; the methods that call them are marked too:
+  - `users()->changePassword()`: use `changeMyPassword()`. The endpoint changes the password of the
+    current user, not of another user as the method's description said.
+  - `protocolGroupEntries($protocolId, $groupId)` and `ProtocolGroupEntriesResource`: use
+    `protocolGroup($protocolId)`.
+  - `protocolTemplates()->getComponent()`, `updateComponent()`, `getGroupComponent()` and
+    `updateGroupComponent()`, and `MisResource::getRequestServiceTypeChartData()` and
+    `getRequestWorkerChartData()`: Docbee names no replacement.
 - `observerTypes()` and `requestTypes()`: Docbee has no `observerType` or `requestType` endpoint;
   both answered 404, and neither API specification lists them. Creating either resource now throws a
   `BadMethodCallException` that says so instead of failing on the first request. Observer types
   belong to a category: use `observerCategoryObserverTypes($categoryId)`. Both will be removed in 3.0.
-- Every deprecated method, `RuleEngineActionDTO::getConditions()` included, now also carries PHP's
-  `#[\Deprecated]` attribute, so PHP 8.4 and newer
+- `RuleEngineActionDTO::getConditions()`: Docbee no longer sends the flat condition list, so it
+  returns null. Use the condition groups instead.
+- Every deprecated method now also carries PHP's `#[\Deprecated]` attribute, so PHP 8.4 and newer
   report a call at run time. PHP 8.3 ignores the attribute; the `@deprecated` notes stay.
-Docbee marks these operations as deprecated; the methods that call them are marked too.
-
-- `users()->changePassword()`: use `changeMyPassword()`. The endpoint changes the password of the
-  current user, not of another user as the method's description said.
-- `protocolGroupEntries($protocolId, $groupId)` and `ProtocolGroupEntriesResource`: use
-  `protocolGroup($protocolId)`.
-- `protocolTemplates()->getComponent()`, `updateComponent()`, `getGroupComponent()` and
-  `updateGroupComponent()`, and `MisResource::getRequestServiceTypeChartData()` and
-  `getRequestWorkerChartData()`: Docbee names no replacement.
 
 ---
 
