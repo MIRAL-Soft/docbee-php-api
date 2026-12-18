@@ -18,6 +18,19 @@ final class ProtocolResource extends AbstractResource
     protected string $dtoClass = ProtocolDTO::class;
     protected string $listKey  = 'protocol';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'created', 'modified', 'canceled', 'canceledDate', 'endDate', 'finished',
+        'finishedDate', 'protocolNumber', 'protocolTemplate', 'serverModified', 'webLink',
+        'confidentialTag', 'customer', 'customerContact', 'customerLocation', 'customerObjects',
+        'docBeeDocument', 'dueDate', 'file', 'groupData', 'groups', 'personInCharge', 'protocolEntries',
+        'sendMessage', 'ticket',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /**
      * Find a protocol by its number.
      *

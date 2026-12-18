@@ -40,6 +40,23 @@ final class TicketResource extends AbstractResource
     protected string $dtoClass = TicketDTO::class;
     protected string $listKey  = 'ticket';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'created', 'modified', 'closedStatusChange', 'createdStatusChange', 'docBeeDocuments',
+        'hasDocBeeDocuments', 'hasProtocols', 'hasTicketLinks', 'mergedTickets', 'protocols', 'slaProfile',
+        'slaReports', 'ticketNumber', 'webLink', 'additionalData', 'billable', 'confidentialTag',
+        'customFields', 'customer', 'customerContact', 'customerLocation', 'customerObjects', 'deadline',
+        'department', 'description', 'dueDate', 'erpReferenceNumber', 'externalReferenceNumber',
+        'externalSla', 'externalSlaDueDate', 'internalDescription', 'inwardLinks', 'isLocked', 'lockReason',
+        'lockVisibleForCustomer', 'lowestDueDate', 'mergedToTicket', 'outwardLinks', 'owner', 'priority',
+        'project', 'referenceNumber', 'sla', 'slaDueDate', 'slaRunning', 'startDate', 'tags',
+        'ticketCategory', 'ticketStatus', 'erpCompany',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /**
      * Fields loaded by {@see findOpenByCustomer()} and {@see findOpenByCustomerContact()}.
      *

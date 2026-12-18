@@ -31,7 +31,15 @@ final class TicketResourceTest extends TestCase
         $this->http
             ->expects($this->once())
             ->method('get')
-            ->with('ticket/42')
+            ->with($this->callback(function (string $path): bool {
+                // find() requests the ticket's fields; without them Docbee returns only a few.
+                parse_str((string) parse_url($path, PHP_URL_QUERY), $query);
+                $fields = explode(',', is_string($query['fields'] ?? null) ? $query['fields'] : '');
+
+                return str_starts_with($path, 'ticket/42?')
+                    && in_array('description', $fields, true)
+                    && in_array('ticketStatus', $fields, true);
+            }))
             ->willReturn(['id' => 42, 'description' => 'Test Ticket', 'customer' => 5]);
 
         $dto = $this->resource->find(42);

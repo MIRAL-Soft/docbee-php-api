@@ -22,6 +22,16 @@ final class ProtocolDocumentTemplateResource extends AbstractResource
     protected string $dtoClass = ProtocolDocumentTemplateDTO::class;
     protected string $listKey  = 'protocolDocumentTemplate';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'name', 'protocolTemplate', 'confidentialTag', 'customer',
+        'customerContact', 'customerLocation', 'customerObjects', 'dueDate', 'personInCharge', 'tags',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function __construct(HttpClientInterface $http, ?int $protocolTemplateId = null)
     {
         if ($protocolTemplateId !== null && $protocolTemplateId <= 0) {

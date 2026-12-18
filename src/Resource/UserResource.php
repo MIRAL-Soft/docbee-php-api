@@ -19,6 +19,20 @@ final class UserResource extends AbstractResource
     protected string $dtoClass = UserDTO::class;
     protected string $listKey  = 'user';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'assignableDepartmentProfiles', 'assignableUserProfiles', 'calendarEnabled',
+        'confidentialTags', 'dailyClosingConfig', 'dailyClosingStartDate', 'department',
+        'departmentProfiles', 'email', 'enabled', 'externalErpNumber', 'mobile', 'name', 'password',
+        'permissionGroup', 'presetProfiles', 'profileImage', 'protocolTemplateProfiles',
+        'serviceTypeProfiles', 'shorthandName', 'skills', 'systemUser', 'telephone', 'ticketBoardProfiles',
+        'use2FA', 'userProfiles', 'username', 'withTimeRecord', 'erpCompany',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /**
      * Finds a user by their email address.
      *

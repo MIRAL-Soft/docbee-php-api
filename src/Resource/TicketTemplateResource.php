@@ -18,6 +18,17 @@ final class TicketTemplateResource extends AbstractResource
     protected string $dtoClass = TicketTemplateDTO::class;
     protected string $listKey  = 'ticketTemplate';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'customer', 'customerContact', 'customerLocation', 'customerObjects',
+        'customerSelectable', 'deadline', 'description', 'dueDate', 'internalDescription', 'name', 'owner',
+        'priority', 'tags', 'ticketCategory', 'ticketStatus', 'erpCompany',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /**
      * @return array<string, mixed>
      */

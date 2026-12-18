@@ -17,6 +17,17 @@ final class DocBeeDocumentTravelLogResource extends AbstractResource
     protected string $dtoClass = TravelLogDTO::class;
     protected string $listKey  = 'travelLog';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'created', 'modified', 'invoiceTime', 'revisedTime', 'price', 'internalPrice',
+        'revisedPrice', 'invoicePrice', 'erpAmount', 'distance', 'travelType', 'factor', 'started', 'time',
+        'worker', 'comment',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function __construct(HttpClientInterface $http, int $docBeeDocumentId)
     {
         $this->endpoint = "docBeeDocument/{$docBeeDocumentId}/travelLog";

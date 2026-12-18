@@ -36,6 +36,19 @@ final class CustomFieldResource extends AbstractResource
     protected string $dtoClass = CustomFieldDTO::class;
     protected string $listKey  = 'customField';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'created', 'modified', 'dataEncrypted', 'erpCustomFieldName', 'observerCategory',
+        'parentType', 'placeholderName', 'selectionCategory', 'showAtTicketData', 'type',
+        'advancedPermission', 'deactivated', 'editPermissionUserProfiles', 'important',
+        'isCustomerInfoData', 'name', 'searchable', 'showPermissionUserProfiles', 'visibleForCustomer',
+        'withTimeSeriesData',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     // ── Parent-type constants ─────────────────────────────────────────────────
 
     /** Custom field belongs to a Leistung (service document / DocBeeDocument). */

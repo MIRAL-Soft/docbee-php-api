@@ -18,6 +18,16 @@ final class TimerResource extends AbstractResource
     protected string $dtoClass = TimerDTO::class;
     protected string $listKey  = 'timer';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'capturedTime', 'customer', 'customerLocation', 'customerObject', 'name',
+        'runningStartDate', 'status', 'statusOrder', 'task', 'timerIdentifier', 'user',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /**
      * Start a new timer.
      *

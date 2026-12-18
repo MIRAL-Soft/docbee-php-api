@@ -18,6 +18,15 @@ final class TicketRecurrenceResource extends AbstractResource
     protected string $dtoClass = TicketRecurrenceDTO::class;
     protected string $listKey  = 'ticketRecurrence';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'name', 'recurrence', 'template', 'erpCompany',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function export(int $exportProfileId): string
     {
         return $this->http->getRaw("{$this->endpoint}/export/{$exportProfileId}");

@@ -41,6 +41,20 @@ final class DocumentTemplateResource extends AbstractResource
     protected string $dtoClass = DocBeeDocumentTemplateDTO::class;
     protected string $listKey  = 'docBeeDocumentTemplate';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'modified', 'taskTemplates', 'travelLogTemplates', 'workers', 'billable',
+        'completedSuccessfully', 'confidentialTag', 'customFields', 'customer', 'customerContact',
+        'customerLocation', 'erpReferenceNumber', 'externalReferenceNumber', 'isDraft', 'name',
+        'needFinishPin', 'needSignature', 'personInCharge', 'priority', 'protocolDocumentTemplates',
+        'recordTravelTimeAfterPreFinished', 'referenceNumber', 'releaseOffset', 'sendMessage', 'tags',
+        'erpCompany',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /**
      * Finds a template by its exact name.
      *

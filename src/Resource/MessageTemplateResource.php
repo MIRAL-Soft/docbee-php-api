@@ -18,6 +18,16 @@ final class MessageTemplateResource extends AbstractResource
     protected string $dtoClass = MessageTemplateDTO::class;
     protected string $listKey  = 'messageTemplate';
 
+    // Requested by default: without `fields` Docbee returns little more than id and name
+    // (seen on every resource checked live on 2026-12-18). Unknown names are ignored.
+    private const array ALL_FIELDS = [
+        'id', 'link', 'layout', 'body', 'createHtmlFromText', 'isDefault', 'messageFormat', 'name',
+        'subject', 'targetLink', 'textBody', 'type',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     /**
      * @param array<string, mixed> $data
      * @return array<string, mixed>
