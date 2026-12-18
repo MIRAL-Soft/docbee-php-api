@@ -1646,7 +1646,7 @@ php vendor/bin/phpunit --testsuite Integration --testdox
 
 - If `tests/.env.test` is missing or `DOCBEE_TENANT` / `DOCBEE_TOKEN` are not set, every integration test is **automatically skipped**, the regular unit tests are never affected.
 - HTTP 403 responses (feature not licensed or insufficient permissions) are converted to **skipped** tests.
-- HTTP 404 responses (optional module not installed on the tenant) are also **skipped**.
+- HTTP 404 responses **fail** the test: a 404 from a list endpoint means the library calls a path Docbee does not serve. Only lookups of a configured ID that may not exist skip on 404.
 - Only read-only (GET) calls are made, live data is never modified.
 - Optional env vars in `.env.test` unlock additional `find($id)` and sub-resource tests (see `tests/.env.test.example` for the full list).
 - `DOCBEE_TEST_PHONE`, `DOCBEE_TEST_PHONE_OTHER_FORMAT` and `DOCBEE_TEST_PHONE_BRACKET_FORMAT` enable the `findByPhone()` tests; set one number stored as `0...`, one stored as `+49...` and one stored as `+49 (0) ...` to cover all three stored formats.
