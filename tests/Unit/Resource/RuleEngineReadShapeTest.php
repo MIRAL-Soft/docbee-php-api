@@ -12,6 +12,7 @@ use GuzzleHttp\Psr7\Response;
 use miralsoft\docbee\api\Client\DocbeeClient;
 use miralsoft\docbee\api\Config\DocbeeConfig;
 use miralsoft\docbee\api\DTO\RuleEngineConditionDTO;
+use miralsoft\docbee\api\DTO\RuleEngineReactionDTO;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
@@ -20,10 +21,10 @@ use Psr\Http\Message\RequestInterface;
  * What the rule-engine resources request and how conditions are read.
  *
  * Without `fields` Docbee answers every rule-engine endpoint with little more than id and
- * link, so the resources request their fields. Conditions come back flat (`propertyType`,
- * `domain`, `property`, `value`) while they are written as `type`, `comparator` and a nested
- * `data` object; the DTO reads both (live-verified 2026-12-18 on all 57 conditions of the
- * tenant).
+ * link, so the resources request their fields. Conditions and property reactions come back
+ * flat, with `domain` and `property` outside `data`, and Docbee accepts them only that way, other
+ * than the API specification describes (live-verified 2026-12-18). The DTOs read both shapes,
+ * keep `domain` and `property` in `getData()` and write the flat shape.
  */
 final class RuleEngineReadShapeTest extends TestCase
 {
@@ -87,7 +88,7 @@ final class RuleEngineReadShapeTest extends TestCase
         $this->assertFalse($condition->isTimeBound());
     }
 
-    public function testConditionReadFromDocbeeIsWrittenInTheShapeDocbeeAccepts(): void
+    public function testConditionIsWrittenFlatAsDocbeeAcceptsIt(): void
     {
         $condition = RuleEngineConditionDTO::fromArray([
             'id' => 5,
@@ -99,10 +100,12 @@ final class RuleEngineReadShapeTest extends TestCase
             'propertyName' => 'Subject',
         ]);
 
+        // Docbee rejects the nested shape the specification describes; it accepts the flat one.
         $this->assertSame([
             'comparator' => 'IS_EMPTY',
-            'data' => ['domain' => 'ticket', 'property' => 'subject', 'value' => null],
             'type' => 'TEXT',
+            'domain' => 'ticket',
+            'property' => 'subject',
         ], $condition->toArray());
     }
 
@@ -115,7 +118,7 @@ final class RuleEngineReadShapeTest extends TestCase
 
         $this->assertSame('BOOLEAN', $condition->getType());
         $this->assertSame($data, $condition->getData());
-        $this->assertSame(['comparator' => 'EQUALS', 'data' => $data, 'type' => 'BOOLEAN'], $condition->toArray());
+        $this->assertSame(['comparator' => 'EQUALS', 'type' => 'BOOLEAN'] + $data, $condition->toArray());
     }
 
     public function testConditionWithoutPropertyKeysHasNoData(): void
@@ -125,6 +128,60 @@ final class RuleEngineReadShapeTest extends TestCase
         $this->assertNull($condition->getData());
         $this->assertNull($condition->getType());
         $this->assertNull($condition->getValue());
+    }
+
+    public function testReactionMovesDomainAndPropertyIntoData(): void
+    {
+        $reaction = RuleEngineReactionDTO::fromArray([
+            'id' => 8,
+            'type' => 'CHANGE_TICKET',
+            'data' => ['value' => [12], 'operation' => 'ADD'],
+            'domain' => 'tag',
+            'property' => 'id',
+            'propertyType' => 'IDS',
+            'propertyName' => 'ID',
+            'domainName' => 'Tag',
+            'typeName' => 'Change ticket',
+            'sourceDomain' => null,
+            'sourceProperty' => null,
+        ]);
+
+        $expected = ['value' => [12], 'operation' => 'ADD', 'domain' => 'tag', 'property' => 'id'];
+        $this->assertSame('CHANGE_TICKET', $reaction->getType());
+        $this->assertSame($expected, $reaction->getData());
+        $this->assertSame('tag', $reaction->getDomain());
+        $this->assertSame('id', $reaction->getProperty());
+        $this->assertSame('IDS', $reaction->getPropertyType());
+        $this->assertSame('Change ticket', $reaction->getTypeName());
+        $this->assertNull($reaction->getSourceDomain());
+        $this->assertSame(
+            [
+                'data' => ['value' => [12], 'operation' => 'ADD'],
+                'type' => 'CHANGE_TICKET',
+                'domain' => 'tag',
+                'property' => 'id',
+            ],
+            $reaction->toArray()
+        );
+    }
+
+    public function testReactionWithoutPropertyKeepsItsData(): void
+    {
+        $data = ['httpMethod' => 'POST', 'header' => [], 'url' => 'https://example.test/hook'];
+        $reaction = RuleEngineReactionDTO::fromArray([
+            'id' => 9, 'type' => 'WEBHOOK', 'data' => $data, 'domain' => null, 'property' => null,
+        ]);
+
+        $this->assertSame(['data' => $data, 'type' => 'WEBHOOK'], $reaction->toArray());
+        $this->assertNull($reaction->getDomain());
+    }
+
+    public function testReactionKeepsDomainAlreadyInData(): void
+    {
+        $data = ['domain' => 'priority', 'property' => 'id', 'value' => 1];
+        $reaction = RuleEngineReactionDTO::fromArray(['type' => 'CHANGE_TICKET', 'data' => $data]);
+
+        $this->assertSame($data, $reaction->getData());
     }
 
     /**

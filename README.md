@@ -267,22 +267,41 @@ foreach ($client->ruleEngineConditionCollections(3)->listAll() as $group) {
 }
 ```
 
-Docbee returns a condition flat, with `propertyType`, `domain`, `property` and `value`, but
-expects it nested when it is written: `type`, `comparator` and a `data` object holding `domain`,
-`property` and `value`. `RuleEngineConditionDTO` reads both shapes, and `toArray()` gives the
-nested one, so `toArray()` of a condition read with `find()` is a valid body for `update()`:
+Conditions and reactions that change a property are written flat, other than the API
+specification describes: `domain` and `property` stand next to `comparator` or `data`, not
+inside a `data` object. Docbee rejects the nested shape from the specification with HTTP 400
+and returns these records flat as well. The DTOs read both shapes, keep `domain`, `property`
+and `value` together in `getData()`, and `toArray()` gives the flat shape, so `toArray()` of a
+record read with `find()` is a valid body for `create()` and `update()`:
 
 ```php
 $condition = $client->ruleEngineConditions(3)->find(12);
 $condition->getType();     // e.g. "ID"
-$condition->getDomain();   // e.g. "ticket"
-$condition->getProperty(); // e.g. "status"
+$condition->getDomain();   // e.g. "status"
+$condition->getProperty(); // e.g. "id"
 $condition->getValue();    // e.g. [3, 4]
 
+// A condition: comparator, type, domain, property and value side by side
 $client->ruleEngineConditions(3)->create([
-    'type'       => 'BOOLEAN',
-    'comparator' => 'EQUALS',
-    'data'       => ['domain' => 'customer', 'property' => 'inhouse', 'value' => true],
+    'type'       => 'ID',
+    'comparator' => 'IN',
+    'domain'     => 'tag',
+    'property'   => 'id',
+    'value'      => [17],
+]);
+
+// A reaction that changes a property: domain and property next to data
+$client->ruleEngineReactions(3)->create([
+    'type'     => 'CHANGE_TICKET',
+    'domain'   => 'tag',
+    'property' => 'id',
+    'data'     => ['value' => [17], 'operation' => 'ADD'],
+]);
+
+// A reaction without a property, e.g. a webhook, has everything in data
+$client->ruleEngineReactions(3)->create([
+    'type' => 'WEBHOOK',
+    'data' => ['httpMethod' => 'GET', 'header' => '', 'url' => 'https://example.com/hook'],
 ]);
 ```
 

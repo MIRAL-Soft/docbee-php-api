@@ -21,7 +21,8 @@ final class RuleEngineReactionResource extends AbstractResource
 
     // Without `fields` Docbee returns little more than id and link (live-verified 2026-12-18).
     private const array ALL_FIELDS = [
-        'id', 'link', 'type', 'data', 'typeAvailable', 'typeInactiveModules',
+        'id', 'link', 'type', 'data', 'typeAvailable', 'typeInactiveModules', 'typeName', 'domain',
+        'property', 'propertyType', 'propertyName', 'domainName', 'sourceDomain', 'sourceProperty',
     ];
 
     protected array $findFields        = self::ALL_FIELDS;
