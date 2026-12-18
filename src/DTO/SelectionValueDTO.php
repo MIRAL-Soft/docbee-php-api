@@ -27,7 +27,11 @@ final class SelectionValueDTO extends AbstractDTO
         /** name */
         private ?string $name,
         /** scanCode */
-        private ?string $scanCode
+        private ?string $scanCode,
+        /** Name of an icon of the curated Material icon list, e.g */
+        private ?string $icon = null,
+        /** HTML color code in hexadecimal representation */
+        private ?string $color = null
     ) {
     }
 
@@ -43,7 +47,9 @@ final class SelectionValueDTO extends AbstractDTO
             customFields: self::toDtoList($data['customFields'] ?? null, CustomFieldValueDTO::class),
             filterNames: isset($data['filterNames']) && is_array($data['filterNames']) ? $data['filterNames'] : null,
             name: self::toString($data['name'] ?? null),
-            scanCode: self::toString($data['scanCode'] ?? null)
+            scanCode: self::toString($data['scanCode'] ?? null),
+            icon: self::toString($data['icon'] ?? null),
+            color: self::toString($data['color'] ?? null)
         );
     }
 
@@ -54,7 +60,9 @@ final class SelectionValueDTO extends AbstractDTO
             'customFields' => $this->customFields,
             'filterNames' => $this->filterNames,
             'name' => $this->name,
-            'scanCode' => $this->scanCode
+            'scanCode' => $this->scanCode,
+            'icon' => $this->icon,
+            'color' => $this->color
         ], fn($v) => $v !== null);
     }
 
@@ -95,5 +103,13 @@ final class SelectionValueDTO extends AbstractDTO
     public function getScanCode(): ?string
     {
         return $this->scanCode;
+    }
+    public function getIcon(): ?string
+    {
+        return $this->icon;
+    }
+    public function getColor(): ?string
+    {
+        return $this->color;
     }
 }

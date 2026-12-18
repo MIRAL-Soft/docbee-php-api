@@ -39,7 +39,9 @@ final class UserAndQueueDTO extends AbstractDTO
         /** service provider reference */
         private ?int $serviceProvider,
         /** user type */
-        private ?string $userType
+        private ?string $userType,
+        /** REST API Link */
+        private readonly ?string $link = null
     ) {
     }
 
@@ -61,7 +63,8 @@ final class UserAndQueueDTO extends AbstractDTO
             department: self::toInt($data['department'] ?? null),
             profileImage: self::toInt($data['profileImage'] ?? null),
             serviceProvider: self::toInt($data['serviceProvider'] ?? null),
-            userType: self::toString($data['userType'] ?? null)
+            userType: self::toString($data['userType'] ?? null),
+            link: self::toString($data['link'] ?? null)
         );
     }
 
@@ -145,5 +148,9 @@ final class UserAndQueueDTO extends AbstractDTO
     public function getUserType(): ?string
     {
         return $this->userType;
+    }
+    public function getLink(): ?string
+    {
+        return $this->link;
     }
 }

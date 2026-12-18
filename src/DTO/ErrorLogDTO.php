@@ -30,7 +30,11 @@ final class ErrorLogDTO extends AbstractDTO
         /** count of occurrences */
         private ?int $occurrenceCount,
         /** processed status */
-        private ?bool $processed
+        private ?bool $processed,
+        /** Date of the last occurrence */
+        private readonly ?string $lastOccurred = null,
+        /** Whether the entry is open for at least 3 days and last occurred within the last day */
+        private readonly ?bool $persistentError = null
     ) {
     }
 
@@ -49,7 +53,9 @@ final class ErrorLogDTO extends AbstractDTO
             date: self::toString($data['date'] ?? null),
             level: self::toString($data['level'] ?? null),
             occurrenceCount: self::toInt($data['occurrenceCount'] ?? null),
-            processed: isset($data['processed']) ? self::toBool($data['processed']) : null
+            processed: isset($data['processed']) ? self::toBool($data['processed']) : null,
+            lastOccurred: self::toString($data['lastOccurred'] ?? null),
+            persistentError: isset($data['persistentError']) ? self::toBool($data['persistentError']) : null
         );
     }
 
@@ -108,5 +114,13 @@ final class ErrorLogDTO extends AbstractDTO
     public function getProcessed(): ?bool
     {
         return $this->processed;
+    }
+    public function getLastOccurred(): ?string
+    {
+        return $this->lastOccurred;
+    }
+    public function isPersistentError(): ?bool
+    {
+        return $this->persistentError;
     }
 }

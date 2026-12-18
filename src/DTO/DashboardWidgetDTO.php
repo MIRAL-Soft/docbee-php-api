@@ -29,7 +29,9 @@ final class DashboardWidgetDTO extends AbstractDTO
         private ?int $user,
         /** validForUser */
         private ?bool $validForUser,
-        private mixed $viewConfiguration
+        private mixed $viewConfiguration,
+        /** ReportElement ID linked to this widget (can be expanded) */
+        private ?int $reportElement = null
     ) {
     }
 
@@ -48,7 +50,8 @@ final class DashboardWidgetDTO extends AbstractDTO
             type: self::toString($data['type'] ?? null),
             user: self::toInt($data['user'] ?? null),
             validForUser: isset($data['validForUser']) ? self::toBool($data['validForUser']) : null,
-            viewConfiguration: $data['viewConfiguration'] ?? null
+            viewConfiguration: $data['viewConfiguration'] ?? null,
+            reportElement: self::toInt($data['reportElement'] ?? null)
         );
     }
 
@@ -65,7 +68,8 @@ final class DashboardWidgetDTO extends AbstractDTO
             'type' => $this->type,
             'user' => $this->user,
             'validForUser' => $this->validForUser,
-            'viewConfiguration' => $this->viewConfiguration
+            'viewConfiguration' => $this->viewConfiguration,
+            'reportElement' => $this->reportElement
         ], fn($v) => $v !== null);
     }
 
@@ -107,5 +111,9 @@ final class DashboardWidgetDTO extends AbstractDTO
     public function getViewConfiguration(): mixed
     {
         return $this->viewConfiguration;
+    }
+    public function getReportElement(): ?int
+    {
+        return $this->reportElement;
     }
 }
