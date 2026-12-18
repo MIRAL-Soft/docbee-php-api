@@ -63,4 +63,52 @@ final class DocBeeDocumentTaskResource extends AbstractResource
 
         return new DocumentTaskDeletionCheckDTO($workLogs, $planningTimes, $materials);
     }
+
+    /**
+     * Returns what the worker-add dialog needs (`GET .../task/{taskId}/workerAddPreview`):
+     * the current number of workers (`workerCount`) and the task's future planning times that
+     * are not restricted to particular workers (`planningTimes`, with `id`, `startDate`,
+     * `estimate` and `estimateType`).
+     *
+     * @return array<string, mixed>
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function workerAddPreview(int $taskId): array
+    {
+        return $this->http->get("{$this->endpoint}/{$taskId}/workerAddPreview");
+    }
+
+    /**
+     * Adds workers to a task, and optionally removes others, in one atomic call
+     * (`POST .../task/{taskId}/workerAddApply`).
+     *
+     * @param array<int, int>                       $addWorkerIds            Workers to add; must not be empty.
+     * @param array<int, int>                       $removeWorkerIds         Workers to remove in the same call.
+     * @param array<int, array<string, mixed>>|null $planningTimeAssignments Desired assignment per planning
+     *        time from {@see workerAddPreview()}: `['planningTimeId' => 5, 'workerIds' => [1, 2]]`;
+     *        `workerIds` null leaves it unrestricted. Planning times not listed stay unchanged.
+     * @throws \InvalidArgumentException when $addWorkerIds is empty.
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function workerAddApply(
+        int $taskId,
+        array $addWorkerIds,
+        array $removeWorkerIds = [],
+        ?array $planningTimeAssignments = null,
+    ): DocBeeDocumentTaskDTO {
+        if ($addWorkerIds === []) {
+            throw new \InvalidArgumentException('workerAddApply(): $addWorkerIds must not be empty.');
+        }
+        $payload = ['addWorkerIds' => array_values(array_map('intval', $addWorkerIds))];
+        if ($removeWorkerIds !== []) {
+            $payload['removeWorkerIds'] = array_values(array_map('intval', $removeWorkerIds));
+        }
+        if ($planningTimeAssignments !== null) {
+            $payload['planningTimeAssignments'] = array_values($planningTimeAssignments);
+        }
+
+        $response = $this->http->post("{$this->endpoint}/{$taskId}/workerAddApply", $payload);
+
+        return DocBeeDocumentTaskDTO::fromArray($response);
+    }
 }

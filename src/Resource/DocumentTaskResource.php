@@ -94,4 +94,29 @@ final class DocumentTaskResource extends AbstractResource
             static fn(DocBeeDocumentTaskDTO $task): bool => $task->isFinished() === true
         ));
     }
+
+    /**
+     * Returns a worker's open tasks, most relevant first (`GET docBeeDocumentTask/recent`).
+     *
+     * Docbee ranks them by frequency and recency of the worker's own work logs.
+     *
+     * @param int      $workerId The user whose tasks are ranked.
+     * @param int|null $days     Look-back window in days; null uses the server's default.
+     * @param int|null $limit    Maximum number of tasks; null uses the server's default.
+     * @return list<DocBeeDocumentTaskDTO>
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function recent(int $workerId, ?int $days = null, ?int $limit = null): array
+    {
+        $query = array_filter(
+            ['worker' => $workerId, 'days' => $days, 'limit' => $limit, 'fields' => implode(',', self::ALL_FIELDS)],
+            fn($v) => $v !== null
+        );
+        $items = $this->http->get("{$this->endpoint}/recent?" . http_build_query($query))[$this->listKey] ?? [];
+
+        return array_values(array_map(
+            static fn(array $item): DocBeeDocumentTaskDTO => DocBeeDocumentTaskDTO::fromArray($item),
+            array_filter(is_array($items) ? $items : [], 'is_array')
+        ));
+    }
 }

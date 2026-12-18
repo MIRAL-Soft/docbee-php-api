@@ -10,7 +10,8 @@ use miralsoft\docbee\api\Query\QueryBuilder;
 use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
 
 /**
- * Read-only tests for the tenant-wide task list and its lookups. Only a 403 skips.
+ * Read-only tests for the tenant-wide task list, its lookups, recent tasks and the
+ * worker-add preview. Only a 403 skips.
  */
 final class DocumentTaskIntegrationTest extends IntegrationTestCase
 {
@@ -57,5 +58,26 @@ final class DocumentTaskIntegrationTest extends IntegrationTestCase
         foreach ($this->client->documentTasks()->findFinished($documentId) as $finished) {
             $this->assertTrue($finished->isFinished());
         }
+    }
+
+    public function testRecentTasksAndWorkerAddPreview(): void
+    {
+        foreach ($this->someTasks() as $task) {
+            $workers = $task->getWorkers() ?? [];
+            if ($workers === []) {
+                continue;
+            }
+            $worker = is_array($workers[0]) ? (int) ($workers[0]['id'] ?? 0) : (int) $workers[0];
+            foreach ($this->client->documentTasks()->recent($worker, limit: 3) as $recent) {
+                $this->assertInstanceOf(DocBeeDocumentTaskDTO::class, $recent);
+            }
+
+            $preview = $this->client->docBeeDocumentTasks((int) $task->getDocBeeDocument())
+                ->workerAddPreview((int) $task->getId());
+            $this->assertIsInt($preview['workerCount'] ?? null);
+            $this->assertIsArray($preview['planningTimes'] ?? null);
+            return;
+        }
+        $this->markTestSkipped('None of the first 50 tasks has workers.');
     }
 }

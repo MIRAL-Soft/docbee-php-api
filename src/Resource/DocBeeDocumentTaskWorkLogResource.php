@@ -22,4 +22,15 @@ final class DocBeeDocumentTaskWorkLogResource extends AbstractResource
         $this->endpoint = "docBeeDocument/{$docBeeDocumentId}/task/{$taskId}/workLog";
         parent::__construct($http);
     }
+
+    /**
+     * Moves a work log to another task of the same document
+     * (`PUT .../workLog/{id}/move/{targetTaskId}`) and returns it.
+     *
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function move(int $workLogId, int $targetTaskId): WorkLogDTO
+    {
+        return WorkLogDTO::fromArray($this->http->put("{$this->endpoint}/{$workLogId}/move/{$targetTaskId}", []));
+    }
 }

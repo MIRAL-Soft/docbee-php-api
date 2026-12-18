@@ -97,6 +97,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   similarity search.
 - `tickets()->suggestedOwners($ticketId)` and `tickets()->suggestedOwnersWithoutTicket()`: workers
   ranked by skill match, workload and fairness.
+- `documentTasks()->recent($workerId)`: a worker's open tasks, most relevant first.
+- `docBeeDocumentTasks($documentId)->workerAddPreview()` and `workerAddApply()`: add workers to a
+  task, optionally remove others and assign planning times, in one call.
+- `move()` on document task work logs (to another task) and on document travel logs (to another
+  document).
+- `PlanningTimeDTO::getOnlyForWorkers()`.
 - `erpCompanies()`: ERP companies of a multi-company ERP, with `ErpCompanyDTO`.
 - `agreementContentItems($agreementId)` and `agreementTemplateContentItems($agreementTemplateId)`: the
   text lines of an agreement and of an agreement template, with `AgreementContentItemDTO` and
