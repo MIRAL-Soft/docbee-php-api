@@ -30,11 +30,14 @@ abstract class IntegrationTestCase extends TestCase
     protected DocbeeClient $client;
 
     /**
-     * Wraps an API call so that 403 and 404 responses convert to skipped tests
-     * instead of failures. Use this for every live API call in subclass tests.
+     * Wraps an API call so that a 403 becomes a skipped test. Use this for every live API call
+     * in subclass tests.
      *
-     * - HTTP 403 = feature not licensed or API token lacks permissions on this tenant.
-     * - HTTP 404 = endpoint does not exist on this tenant (optional Docbee module).
+     * - HTTP 403: the feature is not licensed or the API token lacks the permission. Skipped.
+     * - HTTP 404: fails the test. A 404 from a list endpoint means the library calls a path
+     *   Docbee does not serve; treating it as an unlicensed module hid such paths until
+     *   2026-12-18. A test that looks up a record which may be missing uses
+     *   {@see callApiAllowingNotFound()} instead.
      */
     protected function callApi(callable $fn): mixed
     {
@@ -44,10 +47,28 @@ abstract class IntegrationTestCase extends TestCase
             $this->markTestSkipped(
                 'API returned HTTP 403, feature not available or insufficient permissions on this tenant.'
             );
-        } catch (NotFoundException) {
-            $this->markTestSkipped(
-                'API returned HTTP 404, endpoint not available on this tenant (optional module not licensed).'
+        } catch (NotFoundException $e) {
+            $this->fail(
+                'API returned HTTP 404 for ' . $e->getRequestUrl()
+                . ': the library calls a path Docbee does not serve, or a configured ID does not exist.'
             );
+        }
+    }
+
+    /**
+     * Like {@see callApi()}, but a 404 skips the test: for a lookup of a record that the
+     * tenant may not have, e.g. an ID from tests/.env.test.
+     */
+    protected function callApiAllowingNotFound(callable $fn): mixed
+    {
+        try {
+            return $fn();
+        } catch (AuthenticationException) {
+            $this->markTestSkipped(
+                'API returned HTTP 403, feature not available or insufficient permissions on this tenant.'
+            );
+        } catch (NotFoundException) {
+            $this->markTestSkipped('The record does not exist on this tenant (HTTP 404).');
         }
     }
 
