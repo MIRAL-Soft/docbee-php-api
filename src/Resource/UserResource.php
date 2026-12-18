@@ -187,4 +187,17 @@ final class UserResource extends AbstractResource
     {
         $this->http->put('user/me/register2FA', $data);
     }
+
+    /**
+     * Returns what a user may do and why (`GET user/{id}/effectivePermissions`): the
+     * permission group, the roles the user holds with their sources, the restricting groups
+     * and the areas of the role editor.
+     *
+     * @return array<string, mixed>
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function effectivePermissions(int $id): array
+    {
+        return $this->http->get("{$this->endpoint}/{$id}/effectivePermissions");
+    }
 }

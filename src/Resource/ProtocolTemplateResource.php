@@ -72,4 +72,22 @@ final class ProtocolTemplateResource extends AbstractResource
     {
         return $this->postGuess($entries, $similarity, $fields);
     }
+
+    /**
+     * Creates, updates and deletes the reactions of a protocol template's actions in one
+     * transaction (`PUT protocolTemplate/{templateId}/reactions`).
+     *
+     * @param array<int, array<string, mixed>> $reactions The reaction changes; see the API
+     *        specification of SaveProtocolTemplateReactions for their fields.
+     * @return array<int, mixed> One saved reaction per item of the request, in request order.
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function saveReactions(int $templateId, array $reactions): array
+    {
+        $payload  = ['reactions' => array_values($reactions)];
+        $response = $this->http->put("{$this->endpoint}/{$templateId}/reactions", $payload);
+        $saved    = $response['reactions'] ?? [];
+
+        return is_array($saved) ? array_values($saved) : [];
+    }
 }
