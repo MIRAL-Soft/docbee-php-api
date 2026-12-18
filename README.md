@@ -115,52 +115,66 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 
 | Method | Description |
 |--------|-------------|
-| `$client->agreements()` | Service agreements |
 | `$client->agreementCategories()` | Agreement categories |
+| `$client->agreements()` | Service agreements |
 | `$client->agreementTemplates()` | Agreement templates |
+| `$client->ai()` | AI text generation for mail messages and task descriptions |
 | `$client->aiAgentFunctions()` | Functions an AI agent can be allowed to call (read-only, string keys) |
+| `$client->auth()` | Login, logout and password reset |
 | `$client->away()` | Away / out-of-office entries |
 | `$client->awayReasons()` | Away reason types |
 | `$client->calendar()` | Calendar operations (`resolveReferences()`) |
+| `$client->calendarSiteConfig()` | Calendar site configuration |
 | `$client->companyData()` | Company master data |
 | `$client->confidentialTags()` | Confidential tags |
 | `$client->contingents()` | Service contingents |
 | `$client->costEstimations()` | Cost estimations |
 | `$client->costEstimationTemplates()` | Cost estimation templates |
 | `$client->customColors()` | Custom UI colours |
-| `$client->customFields()` | Custom field definitions |
-| `$client->customers()` | Customers |
 | `$client->customerContacts()` | Customer contacts |
 | `$client->customerLocations()` | Customer locations |
 | `$client->customerObjects()` | Customer objects / assets |
 | `$client->customerProfiles()` | Customer profiles |
+| `$client->customers()` | Customers |
+| `$client->customerSettings()` | Tenant-wide customer settings |
 | `$client->customerStatuses()` | Customer status types |
 | `$client->customerUsers()` | Customer portal users |
+| `$client->customFields()` | Custom field definitions |
 | `$client->dailyClosingConfigs()` | Daily closing configurations |
 | `$client->dashboards()` | Dashboards |
-| `$client->departments()` | Departments |
 | `$client->departmentProfiles()` | Department profiles |
-| `$client->documentRecurrences()` | Document recurrence rules |
+| `$client->departments()` | Departments |
 | `$client->docBeeScripts()` | Automation scripts |
+| `$client->documentMapViews()` | Map views of documents |
+| `$client->documentRecurrences()` | Document recurrence rules |
 | `$client->documents()` | Documents / protocols |
 | `$client->documentTasks()` | Document tasks |
+| `$client->documentTemplateProfiles()` | Document template profiles |
 | `$client->documentTemplates()` | Document templates |
 | `$client->dueDateColors()` | Due-date colour rules |
+| `$client->emailAddresses()` | E-mail addresses known to the tenant |
 | `$client->envVariables()` | Environment variables |
 | `$client->erpCompanies()` | ERP companies of a multi-company ERP |
 | `$client->errorLogs()` | Error logs |
 | `$client->exportProfiles()` | Export profiles |
 | `$client->invoices()` | Invoices |
+| `$client->mailParserConfigs()` | Mail parser configurations |
+| `$client->mandantSettings()` | Tenant settings and its working days |
 | `$client->materialItems()` | Material items / products |
+| `$client->messageBuckets()` | Message buckets |
 | `$client->messages()` | Outgoing message log (`list()`, `find()`, `failed()`, `resend()`) and `sendMail()` |
 | `$client->messageTemplates()` | Message templates |
+| `$client->mis()` | Charts of the management information system (MIS) |
+| `$client->mobileNumbers()` | Mobile numbers known to the tenant |
 | `$client->modules()` | Module settings, and `testAiConnection()` |
 | `$client->notes()` | Notes |
 | `$client->notifications()` | Notifications |
 | `$client->oauthServer()` | Pending OAuth authorization requests (`approve()`, `deny()`) |
 | `$client->oauthServerClients()` | Trusted applications of the OAuth authorization server |
 | `$client->objectCategories()` | Object categories |
+| `$client->objects()` | Objects |
 | `$client->observerCategories()` | Observer categories |
+| `$client->observers()` | Observers |
 | `$client->observerTypes()` | Observer types |
 | `$client->observerUsers()` | Observer (portal) users |
 | `$client->paymentProfiles()` | Payment profiles |
@@ -168,41 +182,62 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->permissionGroups()` | Permission groups |
 | `$client->presetProfiles()` | Preset profiles |
 | `$client->priorities()` | Priority levels |
+| `$client->protocolMapViews()` | Map views of protocols |
 | `$client->protocols()` | Protocols |
+| `$client->protocolSiteConfig()` | Protocol site configuration |
+| `$client->protocolTemplateEntries()` | Protocol template entries |
+| `$client->protocolTemplateProfiles()` | Protocol template profiles |
 | `$client->protocolTemplateReactionTypes()` | Reaction types of protocol template actions (read-only, string keys) |
 | `$client->protocolTemplates()` | Protocol templates |
+| `$client->protocolTemplateTypes()` | Protocol template types |
 | `$client->queues()` | Ticket queues |
+| `$client->rangePlanningTemplates()` | Range planning templates |
+| `$client->reports()` | Reports |
+| `$client->reportTrackers()` | Report trackers |
 | `$client->requestTypes()` | Request types |
 | `$client->ruleEngineActions()` | Rule engine actions |
 | `$client->ruleEngineTriggers()` | Rule engine triggers and their reaction types (read-only, string keys) |
+| `$client->schedulerSiteConfig()` | Scheduler site configuration |
+| `$client->search()` | Full-text search |
 | `$client->selectionCategories()` | Selection / dropdown categories |
 | `$client->serverData()` | Server version and the job-signing public key |
 | `$client->serviceProviders()` | Service providers |
 | `$client->serviceProviderUsers()` | Service provider users |
-| `$client->serviceTypes()` | Service types |
 | `$client->serviceTypeProfiles()` | Service type profiles |
+| `$client->serviceTypes()` | Service types |
 | `$client->skills()` | Technician skills |
 | `$client->slaProfiles()` | SLA profiles |
+| `$client->systemStatus()` | System status |
 | `$client->tableConfigStorages()` | Saved table view configurations |
+| `$client->tableConfigStorageSettings()` | Settings of the stored table configurations |
+| `$client->tableConfigStorageTypes()` | Types of the stored table configurations |
 | `$client->tags()` | Tags |
+| `$client->taskTemplateProfiles()` | Task template profiles |
 | `$client->taskTemplates()` | Task templates |
-| `$client->tickets()` | Support tickets |
-| `$client->ticketBoards()` | Kanban-style ticket boards |
 | `$client->ticketBoardProfiles()` | Ticket board profiles |
+| `$client->ticketBoards()` | Kanban-style ticket boards |
 | `$client->ticketCategories()` | Ticket categories |
 | `$client->ticketLinkTypes()` | Ticket link type definitions |
 | `$client->ticketMailParserConfigs()` | Ticket mail parser rules |
+| `$client->ticketMapViews()` | Map views of tickets |
 | `$client->ticketRecurrences()` | Ticket recurrence rules |
+| `$client->tickets()` | Support tickets |
+| `$client->ticketSiteConfig()` | Ticket site configuration |
 | `$client->ticketStatuses()` | Ticket status types |
+| `$client->ticketTemplateProfiles()` | Ticket template profiles |
 | `$client->ticketTemplates()` | Ticket templates |
-| `$client->timers()` | Running timers |
 | `$client->timeRecords()` | Time records |
+| `$client->timers()` | Running timers |
 | `$client->travelTypes()` | Travel type definitions |
+| `$client->usageStatistics()` | Usage statistics |
+| `$client->userAccessTokens()` | Access tokens of the current user |
 | `$client->userActivities()` | User activity logs |
 | `$client->userOAuthGrants()` | Applications the current user connected through OAuth (`revoke()`) |
 | `$client->userProfiles()` | User profiles |
 | `$client->users()` | System users |
+| `$client->usersAndQueues()` | Users and queues in one list, e.g. for an owner selection |
 | `$client->webhooks()` | Webhook subscriptions |
+| `$client->workingHolidays()` | Holidays of the tenant's working days |
 | `$client->workPipes()` | Work pipes |
 
 ### Sub-resources
@@ -260,6 +295,35 @@ Sub-resources are scoped to a parent record. Each call returns a fresh resource 
 | `$client->protocolGroup(int $protocolId)` | `v1/protocol/{id}/group/{templateGroupId}/…` |
 | `$client->protocolPlanningTimes(int $protocolId)` | `v1/protocol/{id}/planningTime` |
 | `$client->protocolTemplateEntryElements(int $entryId)` | `v1/protocolTemplateEntry/{id}/element` |
+| `$client->costEstimationSubTasks(int $costEstimationId, int $taskId)` | `v1/costEstimation/{costEstimationId}/task/{taskId}/subTask` |
+| `$client->costEstimationTemplateSubTasks(int $costEstimationTemplateId, int $taskId)` | `v1/costEstimationTemplate/{costEstimationId}/task/{taskId}/subTask` |
+| `$client->customerLinks(int $customerId)` | `v1/customer/{customerId}/link` |
+| `$client->exportProfileFields(int $exportProfileId)` | `v1/exportProfile/{exportProfileId}/field` |
+| `$client->mapViewFilters(string $mapViewType, int $mapViewId)` | `v1/{mapViewType}/{mapViewId}/filter` |
+| `$client->observerCategoryObserverTypes(int $observerCategoryId)` | `v1/observerCategory/{observerCategoryId}/observerType` |
+| `$client->paymentProfilePrices(int $paymentProfileId)` | `v1/paymentProfile/{paymentProfileId}/price` |
+| `$client->paymentProfilePriceCalculationBehaviors(int $paymentProfileId, int $priceId)` | `v1/paymentProfile/{paymentProfileId}/price/{priceId}/priceCalculationBehavior` |
+| `$client->protocolTemplateActions(int $templateId)` | `v1/protocolTemplate/{templateId}/action` |
+| `$client->protocolTemplateConditionCollections(int $templateId, int $actionId)` | `v1/protocolTemplate/{templateId}/action/{actionId}/conditionCollection` |
+| `$client->protocolTemplateConditions(int $templateId, int $actionId, int $conditionCollectionId)` | `v1/protocolTemplate/{templateId}/action/{actionId}/conditionCollection/{conditionCollectionId}/condition` |
+| `$client->protocolTemplateEntryMappings(int $templateId, int $groupId)` | `v1/protocolTemplate/{templateId}/group/{groupId}/entryMapping` |
+| `$client->protocolTemplateEntryStyles(int $templateId)` | `v1/protocolTemplate/{templateId}/entryStyle` |
+| `$client->protocolTemplateGroupContainers(int $templateId)` | `v1/protocolTemplate/{templateId}/groupContainer` |
+| `$client->protocolTemplateGroups(int $templateId)` | `v1/protocolTemplate/{templateId}/group` |
+| `$client->protocolTemplateGroupStyles(int $templateId)` | `v1/protocolTemplate/{templateId}/groupStyle` |
+| `$client->protocolTemplateReactions(int $templateId, int $actionId)` | `v1/protocolTemplate/{templateId}/action/{actionId}/reaction` |
+| `$client->rangePlanningTemplateItems(int $templateId)` | `v1/rangePlanningTemplate/{templateId}/item` |
+| `$client->rangePlanningTemplateItemElements(int $templateId, int $itemId)` | `v1/rangePlanningTemplate/{templateId}/item/{itemId}/element` |
+| `$client->reportElements(int $reportId)` | `v1/report/{reportId}/element` |
+| `$client->reportParameters(int $reportId)` | `v1/report/{reportId}/parameter` |
+| `$client->tableConfigStorageFields(int $storageId)` | `v1/tableConfigStorage/{storageId}/field` |
+| `$client->tableConfigStorageFilters(int $storageId)` | `v1/tableConfigStorage/{storageId}/filter` |
+| `$client->taskTemplateMaterialTemplates(int $taskTemplateId)` | `v1/taskTemplate/{taskTemplateId}/materialTemplate` |
+| `$client->taskTemplatePlanningTimeTemplates(int $taskTemplateId)` | `v1/taskTemplate/{taskTemplateId}/planningTimeTemplate` |
+| `$client->taskTemplateWorkLogTemplates(int $taskTemplateId)` | `v1/taskTemplate/{taskTemplateId}/workLogTemplate` |
+| `$client->ticketInwardLinks(int $ticketId)` | `v1/ticket/{ticketId}/inwardLink` |
+| `$client->ticketOutwardLinks(int $ticketId)` | `v1/ticket/{ticketId}/outwardLink` |
+| `$client->ticketReminders(int $ticketId)` | `v1/ticket/{ticketId}/reminder` |
 
 **Example:**
 
