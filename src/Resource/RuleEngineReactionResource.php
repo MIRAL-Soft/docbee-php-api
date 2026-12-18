@@ -19,6 +19,14 @@ final class RuleEngineReactionResource extends AbstractResource
     // The server answers {"reaction": [...]}, not "ruleEngineReaction" (live-verified 2026-11-05).
     protected string $listKey  = 'reaction';
 
+    // Without `fields` Docbee returns little more than id and link (live-verified 2026-12-18).
+    private const array ALL_FIELDS = [
+        'id', 'link', 'type', 'data', 'typeAvailable', 'typeInactiveModules',
+    ];
+
+    protected array $findFields        = self::ALL_FIELDS;
+    protected array $defaultListFields = self::ALL_FIELDS;
+
     public function __construct(HttpClientInterface $http, int $actionId)
     {
         $this->endpoint = "ruleEngineAction/{$actionId}/reaction";
