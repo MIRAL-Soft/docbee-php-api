@@ -22,4 +22,17 @@ final class DocBeeDocumentTravelLogResource extends AbstractResource
         $this->endpoint = "docBeeDocument/{$docBeeDocumentId}/travelLog";
         parent::__construct($http);
     }
+
+    /**
+     * Moves a travel log to another document (`PUT .../travelLog/{id}/move/{targetDocumentId}`)
+     * and returns it.
+     *
+     * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
+     */
+    public function move(int $travelLogId, int $targetDocumentId): TravelLogDTO
+    {
+        $path = "{$this->endpoint}/{$travelLogId}/move/{$targetDocumentId}";
+
+        return TravelLogDTO::fromArray($this->http->put($path, []));
+    }
 }

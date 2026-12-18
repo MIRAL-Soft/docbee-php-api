@@ -24,6 +24,11 @@ final class PlanningTimeDTO extends AbstractDTO
         private ?string $startDate,
         /** estimated time per worker */
         private ?int $estimate,
+        /**
+         * User IDs the planning time applies to; empty for all workers of the task
+         * @var array<int, int>|null
+         */
+        private ?array $onlyForWorkers = null
     ) {
     }
 
@@ -38,6 +43,9 @@ final class PlanningTimeDTO extends AbstractDTO
             endDate:      self::toString($data['endDate'] ?? null),
             startDate:    self::toString($data['startDate'] ?? null),
             estimate:     self::toInt($data['estimate'] ?? null),
+            onlyForWorkers: isset($data['onlyForWorkers']) && is_array($data['onlyForWorkers'])
+                ? array_values(array_map('intval', $data['onlyForWorkers']))
+                : null
         );
     }
 
@@ -47,6 +55,7 @@ final class PlanningTimeDTO extends AbstractDTO
         return array_filter([
             'startDate' => $this->startDate,
             'estimate'  => $this->estimate,
+            'onlyForWorkers' => $this->onlyForWorkers
         ], fn($v) => $v !== null);
     }
 
@@ -77,5 +86,12 @@ final class PlanningTimeDTO extends AbstractDTO
     public function getEstimate(): ?int
     {
         return $this->estimate;
+    }
+    /**
+     * @return array<int, int>|null
+     */
+    public function getOnlyForWorkers(): ?array
+    {
+        return $this->onlyForWorkers;
     }
 }
