@@ -18,12 +18,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   an optional group ID. Without it, the resource uses the action's root group, which it looks up
   with one extra request, so existing calls work again for actions without subgroups. Conditions
   in subgroups need the group ID.
-- **Conditions read from Docbee had no type and no data.** Docbee returns a condition flat
-  (`propertyType`, `domain`, `property`, `value`) but expects `type`, `comparator` and a nested
-  `data` object when it is written. `RuleEngineConditionDTO` read only the nested shape, so
-  `getType()` and `getData()` returned null for every condition read from Docbee. It now reads
-  both shapes; `toArray()` still gives the nested one. New: `getDomain()`, `getProperty()`,
-  `getValue()`, `getPropertyName()`, `getDomainName()`, `getPropertyEntityId()`.
+- **Conditions and property reactions could not be written, and conditions read from Docbee had
+  no type and no data.** The API specification nests `domain`, `property` and `value` in a
+  `data` object. Docbee does not: it returns them flat and rejects the nested shape on create
+  with HTTP 400 (conditions: "Property [Type] ... may not be empty", reactions: "Invalid domain
+  for trigger"), while it accepts the flat one. `RuleEngineConditionDTO` read only the nested
+  shape, so `getType()` and `getData()` returned null for every condition read from Docbee, and
+  `RuleEngineReactionDTO` lost `domain` and `property`. Both now read either shape, keep
+  `domain`, `property` and `value` in `getData()`, and `toArray()` gives the flat shape Docbee
+  accepts. New getters: on conditions `getDomain()`, `getProperty()`, `getValue()`,
+  `getPropertyName()`, `getDomainName()`, `getPropertyEntityId()`; on reactions `getDomain()`,
+  `getProperty()`, `getTypeName()`, `getPropertyType()`, `getPropertyName()`, `getDomainName()`,
+  `getSourceDomain()`, `getSourceProperty()`. A gated write test creates an inactive action
+  with conditions, a property reaction, a webhook and an action button, reads everything back
+  and deletes it.
 - **Rule-engine records were nearly empty.** Without a field list Docbee answers the rule-engine
   endpoints with little more than `id` and `link`: an action came back without its trigger,
   active flag, reactions or settings, a reaction without its type and data. Actions, condition
