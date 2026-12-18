@@ -17,7 +17,9 @@ final class DocBeeDocumentRecurrenceDTO extends AbstractDTO
         /** name */
         private ?string $name,
         private mixed $recurrence,
-        private mixed $template
+        private mixed $template,
+        /** ERP company identifier */
+        private readonly ?int $erpCompany = null
     ) {
     }
 
@@ -29,7 +31,8 @@ final class DocBeeDocumentRecurrenceDTO extends AbstractDTO
             link: self::toString($data['link'] ?? null),
             name: self::toString($data['name'] ?? null),
             recurrence: $data['recurrence'] ?? null,
-            template: $data['template'] ?? null
+            template: $data['template'] ?? null,
+            erpCompany: self::toInt($data['erpCompany'] ?? null)
         );
     }
 
@@ -62,5 +65,9 @@ final class DocBeeDocumentRecurrenceDTO extends AbstractDTO
     public function getTemplate(): mixed
     {
         return $this->template;
+    }
+    public function getErpCompany(): ?int
+    {
+        return $this->erpCompany;
     }
 }

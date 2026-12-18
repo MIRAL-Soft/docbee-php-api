@@ -145,6 +145,7 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->documentTemplates()` | Document templates |
 | `$client->dueDateColors()` | Due-date colour rules |
 | `$client->envVariables()` | Environment variables |
+| `$client->erpCompanies()` | ERP companies of a multi-company ERP |
 | `$client->errorLogs()` | Error logs |
 | `$client->exportProfiles()` | Export profiles |
 | `$client->invoices()` | Invoices |

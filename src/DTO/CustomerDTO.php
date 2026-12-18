@@ -41,7 +41,9 @@ final class CustomerDTO extends AbstractDTO
         /** Display warning message of customer. E.g if customer has terminated the contract */
         private ?string $warning,
         /** Wildcard email address. For Example "docbee.com" to automatically assign tickets to customer */
-        private ?string $wildcardAddress
+        private ?string $wildcardAddress,
+        /** ERP company identifier, see `erpCompanies()` */
+        private ?int $erpCompany = null
     ) {
     }
 
@@ -67,7 +69,8 @@ final class CustomerDTO extends AbstractDTO
             shortName: self::toString($data['shortName'] ?? null),
             syncToApp: isset($data['syncToApp']) ? self::toBool($data['syncToApp']) : null,
             warning: self::toString($data['warning'] ?? null),
-            wildcardAddress: self::toString($data['wildcardAddress'] ?? null)
+            wildcardAddress: self::toString($data['wildcardAddress'] ?? null),
+            erpCompany: self::toInt($data['erpCompany'] ?? null)
         );
     }
 
@@ -88,7 +91,8 @@ final class CustomerDTO extends AbstractDTO
             'shortName' => $this->shortName,
             'syncToApp' => $this->syncToApp,
             'warning' => $this->warning,
-            'wildcardAddress' => $this->wildcardAddress
+            'wildcardAddress' => $this->wildcardAddress,
+            'erpCompany' => $this->erpCompany
         ], fn($v) => $v !== null);
     }
 
@@ -158,5 +162,9 @@ final class CustomerDTO extends AbstractDTO
     public function getWildcardAddress(): ?string
     {
         return $this->wildcardAddress;
+    }
+    public function getErpCompany(): ?int
+    {
+        return $this->erpCompany;
     }
 }

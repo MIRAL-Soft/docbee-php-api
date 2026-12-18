@@ -45,7 +45,9 @@ final class TicketTemplateDTO extends AbstractDTO
         /** ticketCategory identifier */
         private ?int $ticketCategory,
         /** ticketStatus identifier */
-        private ?int $ticketStatus
+        private ?int $ticketStatus,
+        /** ERP company identifier */
+        private readonly ?int $erpCompany = null
     ) {
     }
 
@@ -70,7 +72,8 @@ final class TicketTemplateDTO extends AbstractDTO
             priority: self::toInt($data['priority'] ?? null),
             tags: isset($data['tags']) && is_array($data['tags']) ? $data['tags'] : null,
             ticketCategory: self::toInt($data['ticketCategory'] ?? null),
-            ticketStatus: self::toInt($data['ticketStatus'] ?? null)
+            ticketStatus: self::toInt($data['ticketStatus'] ?? null),
+            erpCompany: self::toInt($data['erpCompany'] ?? null)
         );
     }
 
@@ -169,5 +172,9 @@ final class TicketTemplateDTO extends AbstractDTO
     public function getTicketStatus(): ?int
     {
         return $this->ticketStatus;
+    }
+    public function getErpCompany(): ?int
+    {
+        return $this->erpCompany;
     }
 }
