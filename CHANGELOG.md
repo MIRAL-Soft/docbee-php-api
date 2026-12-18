@@ -46,6 +46,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   since removed that route; it answered 404 when checked on 2026-12-17. So in 2.0.0 the fix
   never took effect for conditions, and `create()`, `find()`, `update()` and `delete()` were
   affected as well, contrary to the entry. The entry for reactions and settings is correct.
+- **`documentTasks()` listed nothing.** It read the list key `docBeeDocumentTask`, but the server
+  sends `task`, so `list()`, `listAll()`, `cursor()`, `findByDocument()` and `findFinished()` returned
+  no tasks while `count()` reported thousands. The resource now reads `task` and requests every
+  field of the record; without a selection the server returns only `id`, `name`, `description`
+  and `link`.
+- **`documentTasks()->findByDocument()` and `findFinished()` filtered with parameters the server
+  ignores** (`docBeeDocument-eq`, `finished-eq`). With the list key fixed they would have returned
+  every task of the tenant. `findByDocument()` now filters with `docBeeDocumentIds` and reads all
+  pages; `findFinished()` keeps the finished tasks of the document. `DocBeeDocumentTaskDTO` gains
+  `getDocBeeDocument()`.
 
 ### Changed
 
