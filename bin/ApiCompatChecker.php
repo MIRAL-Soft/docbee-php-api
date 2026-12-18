@@ -807,8 +807,8 @@ final class ApiCompatChecker
                 foreach ($assignMatches[1] as $assignment) {
                     if (preg_match_all('/["\']([^"\']{4,})["\']/', $assignment, $strMatches) !== false) {
                         foreach ($strMatches[1] as $ep) {
-                            if (!str_contains($ep, '/')) {
-                                continue; // not a path string
+                            if (!str_contains($ep, '/') && preg_match('/^[a-zA-Z]+$/', $ep) !== 1) {
+                                continue; // neither a path nor a bare resource name
                             }
                             $ep = preg_replace('/\{\$[^}]+\}/', '*', $ep) ?? $ep;
                             if (!str_contains($ep, '$')) {
@@ -903,10 +903,119 @@ final class ApiCompatChecker
                 }
             }
 
+            // Any double-quoted literal built on the resource endpoint, wherever it is used:
+            //   $path = "{$this->endpoint}/{$id}/move/{$targetId}";
+            //   $this->postExportByIds("{$this->endpoint}/exportByIds/{$profileId}", $ids)
+            if ($baseEndpoint !== '' && preg_match_all('/"(\{\$this->endpoint\}[^"]*)"/', $src, $epMatches) !== false) {
+                foreach ($epMatches[1] as $path) {
+                    $path = self::wildcardPath(str_replace('{$this->endpoint}', $baseEndpoint, $path));
+                    if ($path !== null) {
+                        $paths[] = $path;
+                    }
+                }
+            }
+
+            // "{$this->endpoint}/" . rawurlencode($x) . '/suffix': the expression fills one segment.
+            if (
+                $baseEndpoint !== ''
+                && preg_match_all(
+                    '/"(\{\$this->endpoint\}[^"]*\/)"\s*\.\s*[^.;]+?\.\s*\'([^\']*)\'/',
+                    $src,
+                    $midMatches,
+                    PREG_SET_ORDER
+                ) !== false
+            ) {
+                foreach ($midMatches as $mm) {
+                    $path = self::wildcardPath(str_replace('{$this->endpoint}', $baseEndpoint, $mm[1]) . '*' . $mm[2]);
+                    if ($path !== null) {
+                        $paths[] = $path;
+                    }
+                }
+            }
+
+            // A literal API path passed to a helper method: $this->chart('mis/agreementChart', $params)
+            $literalPattern = '/\$this->(?!http\b)\w+\s*\(\s*\'([a-zA-Z][\w.-]*\/[\w\/.-]+)\'/';
+            if (preg_match_all($literalPattern, $src, $litMatches) !== false) {
+                foreach ($litMatches[1] as $path) {
+                    $paths[] = $path;
+                }
+            }
+
+            // The guess helper of AbstractResource posts to "{endpoint}/guess".
+            if ($baseEndpoint !== '' && str_contains($src, '$this->postGuess(')) {
+                $paths[] = $baseEndpoint . '/guess';
+            }
+
+            // Classes that do not extend AbstractResource keep their path in a constant:
+            //   private const string ENDPOINT = 'ruleEngineAction/trigger';
+            //   self::ENDPOINT . "/{$id}/revoke",  self::ENDPOINT . '/' . rawurlencode($key)
+            //   private function path(string $key): string { return self::ENDPOINT . '/' . ...; }
+            if (preg_match('/const\s+(?:string\s+)?ENDPOINT\s*=\s*\'([^\']+)\'/', $src, $constMatch) === 1) {
+                $constBase = $constMatch[1];
+                $paths[]   = $constBase;
+                $concatPattern = '/self::ENDPOINT\s*\.\s*(\'[^\']*\'|"[^"]*")(\s*\.)?/';
+                if (preg_match_all($concatPattern, $src, $concats, PREG_SET_ORDER) !== false) {
+                    foreach ($concats as $cm) {
+                        $suffix = substr($cm[1], 1, -1);
+                        if (($cm[2] ?? '') !== '' && str_ends_with($suffix, '/')) {
+                            $suffix .= '*';   // the expression that follows fills the segment
+                        }
+                        $path = self::wildcardPath($constBase . $suffix);
+                        if ($path !== null) {
+                            $paths[] = $path;
+                        }
+                    }
+                }
+                // Path helpers built on the constant, and the suffixes appended to them.
+                if (
+                    preg_match_all(
+                        '/function\s+(\w+)\s*\([^)]*\)\s*:\s*string\s*\{(?:(?!function\s).){0,800}?'
+                        . 'return\s+self::ENDPOINT\s*\.\s*\'\/\'\s*\./s',
+                        $src,
+                        $constHelpers
+                    ) !== false
+                ) {
+                    foreach ($constHelpers[1] as $helperName) {
+                        $helperBase = $constBase . '/*';
+                        $paths[]    = $helperBase;
+                        $hp         = preg_quote($helperName, '/');
+                        $suffixPattern = '/\$this->' . $hp . '\s*\([^)]*\)\s*\.\s*(\'[^\']*\'|"[^"]*")(\s*\.)?/';
+                        if (preg_match_all($suffixPattern, $src, $sfx, PREG_SET_ORDER) !== false) {
+                            foreach ($sfx as $sm) {
+                                $suffix = substr($sm[1], 1, -1);
+                                if (($sm[2] ?? '') !== '' && str_ends_with($suffix, '/')) {
+                                    $suffix .= '*';
+                                }
+                                $path = self::wildcardPath($helperBase . $suffix);
+                                if ($path !== null) {
+                                    $paths[] = $path;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             return $paths;
         } catch (\Throwable) {
             return [];
         }
+    }
+
+    /**
+     * Replaces `{$var}` interpolations with `*` and drops a query string; returns null when
+     * unresolved PHP expressions remain.
+     */
+    private static function wildcardPath(string $path): ?string
+    {
+        $path = preg_replace('/\{\$[^}]+\}/', '*', $path) ?? $path;
+        $query = strpos($path, '?');
+        if ($query !== false) {
+            $path = substr($path, 0, $query);
+        }
+        $path = rtrim($path, '/');
+
+        return ($path === '' || str_contains($path, '$')) ? null : $path;
     }
 
     // -------------------------------------------------------------------------
