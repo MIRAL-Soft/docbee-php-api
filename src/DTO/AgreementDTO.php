@@ -78,7 +78,16 @@ final class AgreementDTO extends AbstractDTO
         /** withinWorkingSla */
         private ?bool $withinWorkingSla,
         /** ERP company identifier. Not part of toArray(): only users with the role ROLE_ERP_CHANGE_COMPANY may set it; send it explicitly when needed */
-        private readonly ?int $erpCompany = null
+        private readonly ?int $erpCompany = null,
+        /** Whether all service types are included */
+        private ?bool $allServiceTypesInclusive = null,
+        /** Internal description */
+        private ?string $internalDescription = null,
+        /**
+         * IDs of the content items, ordered by creation; see `agreementContentItems()`
+         * @var array<int, int>|null
+         */
+        private readonly ?array $contentItems = null
     ) {
     }
 
@@ -115,7 +124,12 @@ final class AgreementDTO extends AbstractDTO
             timeEstimate: self::toFloat($data['timeEstimate'] ?? null),
             withInvoice: isset($data['withInvoice']) ? self::toBool($data['withInvoice']) : null,
             withinWorkingSla: isset($data['withinWorkingSla']) ? self::toBool($data['withinWorkingSla']) : null,
-            erpCompany: self::toInt($data['erpCompany'] ?? null)
+            erpCompany: self::toInt($data['erpCompany'] ?? null),
+            allServiceTypesInclusive: isset($data['allServiceTypesInclusive']) ? self::toBool($data['allServiceTypesInclusive']) : null,
+            internalDescription: self::toString($data['internalDescription'] ?? null),
+            contentItems: isset($data['contentItems']) && is_array($data['contentItems'])
+                ? array_values(array_map('intval', $data['contentItems']))
+                : null
         );
     }
 
@@ -146,7 +160,9 @@ final class AgreementDTO extends AbstractDTO
             'ticketSla' => $this->ticketSla,
             'timeEstimate' => $this->timeEstimate,
             'withInvoice' => $this->withInvoice,
-            'withinWorkingSla' => $this->withinWorkingSla
+            'withinWorkingSla' => $this->withinWorkingSla,
+            'allServiceTypesInclusive' => $this->allServiceTypesInclusive,
+            'internalDescription' => $this->internalDescription
         ], fn($v) => $v !== null);
     }
 
@@ -262,5 +278,20 @@ final class AgreementDTO extends AbstractDTO
     public function getErpCompany(): ?int
     {
         return $this->erpCompany;
+    }
+    public function isAllServiceTypesInclusive(): ?bool
+    {
+        return $this->allServiceTypesInclusive;
+    }
+    public function getInternalDescription(): ?string
+    {
+        return $this->internalDescription;
+    }
+    /**
+     * @return array<int, int>|null
+     */
+    public function getContentItems(): ?array
+    {
+        return $this->contentItems;
     }
 }

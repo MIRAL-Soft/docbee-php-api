@@ -204,6 +204,8 @@ Sub-resources are scoped to a parent record. Each call returns a fresh resource 
 | Factory method | Endpoint |
 |----------------|----------|
 | `$client->agreementComponents(int $agreementId)` | `v1/agreement/{id}/component` |
+| `$client->agreementContentItems(int $agreementId)` | `v1/agreement/{id}/contentItem` |
+| `$client->agreementTemplateContentItems(int $agreementTemplateId)` | `v1/agreementTemplate/{id}/contentItemTemplate` |
 | `$client->agreementPeriods(int $agreementId)` | `v1/agreement/{id}/period` |
 | `$client->agreementInvoices(int $agreementId)` | `v1/agreement/{id}/invoice` |
 | `$client->agreementComponentTemplates(int $agreementTemplateId)` | `v1/agreementTemplate/{id}/componentTemplate` |
