@@ -175,7 +175,7 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->objects()` | Objects |
 | `$client->observerCategories()` | Observer categories |
 | `$client->observers()` | Observers |
-| `$client->observerTypes()` | Observer types |
+| `$client->observerTypes()` | Deprecated, throws: Docbee has no such endpoint. Use `observerCategoryObserverTypes()` |
 | `$client->observerUsers()` | Observer (portal) users |
 | `$client->paymentProfiles()` | Payment profiles |
 | `$client->pdfLayouts()` | PDF layout configurations |
@@ -194,7 +194,7 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->rangePlanningTemplates()` | Range planning templates |
 | `$client->reports()` | Reports |
 | `$client->reportTrackers()` | Report trackers |
-| `$client->requestTypes()` | Request types |
+| `$client->requestTypes()` | Deprecated, throws: Docbee has no such endpoint |
 | `$client->ruleEngineActions()` | Rule engine actions |
 | `$client->ruleEngineTriggers()` | Rule engine triggers and their reaction types (read-only, string keys) |
 | `$client->schedulerSiteConfig()` | Scheduler site configuration |
@@ -262,11 +262,11 @@ Sub-resources are scoped to a parent record. Each call returns a fresh resource 
 | `$client->documentMessages(int $documentId)` | `v1/docBeeDocument/{id}/message` |
 | `$client->documentMessageDrafts(int $documentId)` | `v1/docBeeDocument/{id}/messageDraft` |
 | `$client->docBeeScriptParameters(int $scriptId)` | `v1/docBeeScript/{id}/param` |
-| `$client->paymentProfileMappings(int $paymentProfileId)` | `v1/paymentProfile/{id}/mapping` |
+| `$client->paymentProfileMappings()` | `v1/paymentProfileMapping`; filter by `getPaymentProfile()` |
 | `$client->presetValues(int $presetProfileId)` | `v1/presetProfile/{id}/value` |
 | `$client->protocolEntries(int $protocolId)` | `v1/protocol/{id}/protocolEntry` |
 | `$client->protocolGroupData(int $protocolId)` | `v1/protocol/{id}/groupData` |
-| `$client->protocolDocumentTemplates(int $protocolTemplateId)` | `v1/protocolTemplate/{id}/documentTemplate` |
+| `$client->protocolDocumentTemplates()` | `v1/protocolDocumentTemplate`; filter by `getProtocolTemplate()` |
 | `$client->ruleEngineConditionCollections(int $actionId)` | `v1/ruleEngineAction/{id}/conditionCollection` |
 | `$client->ruleEngineConditions(int $actionId, ?int $conditionCollectionId = null)` | `v1/ruleEngineAction/{id}/conditionCollection/{groupId}/condition`; without a group ID the action's root group |
 | `$client->ruleEngineReactions(int $actionId)` | `v1/ruleEngineAction/{id}/reaction` |

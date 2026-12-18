@@ -228,6 +228,7 @@ final class MisResource
      * @deprecated Docbee marks `GET mis/requestServiceTypeChartData` as deprecated and names no replacement;
      *             expect it to be removed from the API.
      */
+    #[\Deprecated(message: 'Docbee deprecated this endpoint and names no replacement', since: '2.1.0')]
     public function getRequestServiceTypeChartData(array $params = []): array
     {
         return $this->chart('mis/requestServiceTypeChartData', $params);
@@ -239,6 +240,7 @@ final class MisResource
      * @deprecated Docbee marks `GET mis/requestWorkerChartData` as deprecated and names no replacement;
      *             expect it to be removed from the API.
      */
+    #[\Deprecated(message: 'Docbee deprecated this endpoint and names no replacement', since: '2.1.0')]
     public function getRequestWorkerChartData(array $params = []): array
     {
         return $this->chart('mis/requestWorkerChartData', $params);

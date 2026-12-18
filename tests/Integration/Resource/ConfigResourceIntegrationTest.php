@@ -69,15 +69,26 @@ final class ConfigResourceIntegrationTest extends IntegrationTestCase
 
     // ── ObserverType ──────────────────────────────────────────────────────────
 
-    public function testObserverTypeListReturnsArray(): void
+    public function testObserverTypesHasNoEndpointAndThrows(): void
     {
-        $result = $this->callApi(fn() => $this->client->observerTypes()->list());
-        $this->assertIsArray($result);
+        // Docbee has no top-level observerType endpoint; observer types belong to a category.
+        $this->expectException(\BadMethodCallException::class);
+        set_error_handler(static fn(): bool => true, E_USER_DEPRECATED);
+        try {
+            $this->client->observerTypes();
+        } finally {
+            restore_error_handler();
+        }
     }
 
     public function testObserverTypeListItemsAreObserverTypeDTOs(): void
     {
-        $result = $this->callApi(fn() => $this->client->observerTypes()->list());
+        $categories = $this->callApi(fn() => $this->client->observerCategories()->list());
+        if ($categories === []) {
+            $this->markTestSkipped('The tenant has no observer categories.');
+        }
+        $categoryId = (int) $categories[0]->getId();
+        $result = $this->callApi(fn() => $this->client->observerCategoryObserverTypes($categoryId)->list());
         $this->assertIsArray($result);
         foreach ($result as $item) {
             $this->assertInstanceOf(ObserverTypeDTO::class, $item);

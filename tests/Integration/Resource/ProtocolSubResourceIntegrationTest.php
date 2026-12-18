@@ -18,7 +18,6 @@ use miralsoft\docbee\api\Tests\Integration\IntegrationTestCase;
  *   DOCBEE_TEST_PROTOCOL_SUB_PARENT_ID          : Protocol ID for entry/group/planningTime sub-tests
  *   DOCBEE_TEST_PROTOCOL_GROUP_PARENT_ID        : Protocol ID for protocolGroupEntries
  *                                                   (reuses PROTOCOL_SUB_PARENT_ID if not set separately)
- *   DOCBEE_TEST_PROTOCOL_TEMPLATE_DOC_PARENT_ID : ProtocolTemplate ID for protocolDocumentTemplates
  *   DOCBEE_TEST_PROTOCOL_TEMPLATE_ENTRY_ELEMENTS_PARENT_ID: ProtocolTemplateEntry ID for elements
  *   DOCBEE_TEST_PROTOCOL_GROUP_PROTOCOL_ID    : Protocol ID for protocolGroup tests
  *   DOCBEE_TEST_PROTOCOL_GROUP_TEMPLATE_ID    : TemplateGroup ID within that protocol
@@ -120,21 +119,13 @@ final class ProtocolSubResourceIntegrationTest extends IntegrationTestCase
 
     public function testProtocolDocumentTemplateListReturnsArray(): void
     {
-        $parentId = $this->optionalIntEnv('DOCBEE_TEST_PROTOCOL_TEMPLATE_DOC_PARENT_ID');
-        if ($parentId === null) {
-            $this->markTestSkipped('Set DOCBEE_TEST_PROTOCOL_TEMPLATE_DOC_PARENT_ID in tests/.env.test to enable.');
-        }
-        $result = $this->callApi(fn() => $this->client->protocolDocumentTemplates($parentId)->list());
+        $result = $this->callApi(fn() => $this->client->protocolDocumentTemplates()->list());
         $this->assertIsArray($result);
     }
 
     public function testProtocolDocumentTemplateListItemsAreProtocolDocumentTemplateDTOs(): void
     {
-        $parentId = $this->optionalIntEnv('DOCBEE_TEST_PROTOCOL_TEMPLATE_DOC_PARENT_ID');
-        if ($parentId === null) {
-            $this->markTestSkipped('Set DOCBEE_TEST_PROTOCOL_TEMPLATE_DOC_PARENT_ID in tests/.env.test to enable.');
-        }
-        $result = $this->callApi(fn() => $this->client->protocolDocumentTemplates($parentId)->list());
+        $result = $this->callApi(fn() => $this->client->protocolDocumentTemplates()->list());
         $this->assertIsArray($result);
         foreach ($result as $item) {
             $this->assertInstanceOf(ProtocolDocumentTemplateDTO::class, $item);

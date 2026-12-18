@@ -33,7 +33,14 @@ final class RuleEngineDTOTest extends TestCase
         $this->assertFalse($dto->isTimeTriggered());
         $this->assertTrue($dto->isTriggerAvailable());
         $this->assertSame(['SOME_MODULE'], $dto->getTriggerInactiveModules());
-        $this->assertNull($dto->getConditions(), 'Docbee no longer sends the flat condition list.');
+        // getConditions() is deprecated; PHP 8.4+ reports the call through #[\Deprecated].
+        set_error_handler(static fn(): bool => true, E_USER_DEPRECATED);
+        try {
+            $conditions = $dto->getConditions();
+        } finally {
+            restore_error_handler();
+        }
+        $this->assertNull($conditions, 'Docbee no longer sends the flat condition list.');
     }
 
     public function testActionToArrayLeavesOutReadOnlyGroupFields(): void

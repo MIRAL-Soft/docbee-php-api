@@ -94,13 +94,20 @@ final class UserResource extends AbstractResource
      *             (the API has no per-user password-*reset* endpoint).
      *             This alias will be removed in the next major version.
      */
+    #[\Deprecated(
+        message: 'it resets 2FA, not the password; use reset2FA() or changePassword() instead',
+        since: '2.0.0',
+    )]
     public function resetPasswordForUser(int $id): void
     {
-        @trigger_error(
-            'UserResource::resetPasswordForUser() is deprecated: it resets 2FA, not the password. '
-            . 'Use reset2FA() or changePassword() instead.',
-            E_USER_DEPRECATED,
-        );
+        // PHP 8.4 and newer report the deprecation through the #[\Deprecated] attribute.
+        if (PHP_VERSION_ID < 80400) {
+            @trigger_error(
+                'UserResource::resetPasswordForUser() is deprecated: it resets 2FA, not the password. '
+                . 'Use reset2FA() or changePassword() instead.',
+                E_USER_DEPRECATED,
+            );
+        }
         $this->reset2FA($id);
     }
 
@@ -187,6 +194,10 @@ final class UserResource extends AbstractResource
      * @deprecated Docbee marks `POST user/changePassword` as deprecated in favour of
      *             `user/me/changePassword`. Use {@see changeMyPassword()} instead.
      */
+    #[\Deprecated(
+        message: 'Docbee deprecated POST user/changePassword; use changeMyPassword() instead',
+        since: '2.1.0',
+    )]
     public function changePassword(array $data): void
     {
         $this->http->post("{$this->endpoint}/changePassword", $data);

@@ -46,6 +46,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   since removed that route; it answered 404 when checked on 2026-12-17. So in 2.0.0 the fix
   never took effect for conditions, and `create()`, `find()`, `update()` and `delete()` were
   affected as well, contrary to the entry. The entry for reactions and settings is correct.
+- **`paymentProfileMappings()` and `protocolDocumentTemplates()` always answered 404.** They took
+  a parent ID and called `paymentProfile/{id}/mapping` and `protocolTemplate/{id}/documentTemplate`,
+  which Docbee does not have; neither the current nor the 2025.3.0 API specification lists them.
+  The ID is now optional and both use the paths Docbee serves, `paymentProfileMapping` and
+  `protocolDocumentTemplate`. Docbee offers no filter by parent there, so passing an ID throws an
+  `InvalidArgumentException` that says to filter by `getPaymentProfile()` or
+  `getProtocolTemplate()`.
 - **Records read without a field list were nearly empty.** Without a `fields` parameter Docbee
   answers almost every endpoint with little more than `id` and `name` (checked live on every
   resource the tenant holds data for): a customer came back with 2 of its 19 fields, a ticket
@@ -154,6 +161,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - `RuleEngineActionDTO::getConditions()`: Docbee no longer sends the flat condition list, so it
   returns null. Use the condition groups instead.
+- `observerTypes()` and `requestTypes()`: Docbee has no `observerType` or `requestType` endpoint;
+  both answered 404, and neither API specification lists them. Creating either resource now throws a
+  `BadMethodCallException` that says so instead of failing on the first request. Observer types
+  belong to a category: use `observerCategoryObserverTypes($categoryId)`. Both will be removed in 3.0.
+- Every deprecated method, `RuleEngineActionDTO::getConditions()` included, now also carries PHP's
+  `#[\Deprecated]` attribute, so PHP 8.4 and newer
+  report a call at run time. PHP 8.3 ignores the attribute; the `@deprecated` notes stay.
 Docbee marks these operations as deprecated; the methods that call them are marked too.
 
 - `users()->changePassword()`: use `changeMyPassword()`. The endpoint changes the password of the

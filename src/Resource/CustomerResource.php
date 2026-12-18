@@ -115,6 +115,7 @@ final class CustomerResource extends AbstractResource
      * @return list<CustomerDTO>
      * @throws \miralsoft\docbee\api\Exception\DocbeeApiException
      */
+    #[\Deprecated(message: 'use search() instead, it matches both name and customer number', since: '2.0.0')]
     public function findByName(string $name): array
     {
         return $this->search($name);
