@@ -118,8 +118,10 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->agreements()` | Service agreements |
 | `$client->agreementCategories()` | Agreement categories |
 | `$client->agreementTemplates()` | Agreement templates |
+| `$client->aiAgentFunctions()` | Functions an AI agent can be allowed to call (read-only, string keys) |
 | `$client->away()` | Away / out-of-office entries |
 | `$client->awayReasons()` | Away reason types |
+| `$client->calendar()` | Calendar operations (`resolveReferences()`) |
 | `$client->companyData()` | Company master data |
 | `$client->confidentialTags()` | Confidential tags |
 | `$client->contingents()` | Service contingents |
@@ -152,8 +154,11 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->materialItems()` | Material items / products |
 | `$client->messages()` | Outgoing message log (`list()`, `find()`, `failed()`, `resend()`) and `sendMail()` |
 | `$client->messageTemplates()` | Message templates |
+| `$client->modules()` | Module settings, and `testAiConnection()` |
 | `$client->notes()` | Notes |
 | `$client->notifications()` | Notifications |
+| `$client->oauthServer()` | Pending OAuth authorization requests (`approve()`, `deny()`) |
+| `$client->oauthServerClients()` | Trusted applications of the OAuth authorization server |
 | `$client->objectCategories()` | Object categories |
 | `$client->observerCategories()` | Observer categories |
 | `$client->observerTypes()` | Observer types |
@@ -164,12 +169,14 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->presetProfiles()` | Preset profiles |
 | `$client->priorities()` | Priority levels |
 | `$client->protocols()` | Protocols |
+| `$client->protocolTemplateReactionTypes()` | Reaction types of protocol template actions (read-only, string keys) |
 | `$client->protocolTemplates()` | Protocol templates |
 | `$client->queues()` | Ticket queues |
 | `$client->requestTypes()` | Request types |
 | `$client->ruleEngineActions()` | Rule engine actions |
 | `$client->ruleEngineTriggers()` | Rule engine triggers and their reaction types (read-only, string keys) |
 | `$client->selectionCategories()` | Selection / dropdown categories |
+| `$client->serverData()` | Server version and the job-signing public key |
 | `$client->serviceProviders()` | Service providers |
 | `$client->serviceProviderUsers()` | Service provider users |
 | `$client->serviceTypes()` | Service types |
@@ -192,6 +199,7 @@ Access via the `DocbeeClient` instance. All resources support `find()`, `list()`
 | `$client->timeRecords()` | Time records |
 | `$client->travelTypes()` | Travel type definitions |
 | `$client->userActivities()` | User activity logs |
+| `$client->userOAuthGrants()` | Applications the current user connected through OAuth (`revoke()`) |
 | `$client->userProfiles()` | User profiles |
 | `$client->users()` | System users |
 | `$client->webhooks()` | Webhook subscriptions |
